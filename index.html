@@ -269,7 +269,7 @@ figure.tbl table,figure.tbl .scroll table{max-width:none;width:100%;margin:0}
 @media(min-width:700px) and (max-width:900px){.toc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.toc{grid-template-columns:1fr}}
 .pglay{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:36px;align-items:start}
-.sidenav{position:sticky;top:68px;max-height:calc(100vh - 84px);overflow-y:auto;overflow-x:hidden;padding:14px 16px;background:color-mix(in srgb,var(--bg) 65%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 2px 12px rgba(10,30,60,.06);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 15%,transparent) transparent}
+.sidenav{position:sticky;top:68px;height:fit-content;padding:14px 16px 24px;background:color-mix(in srgb,var(--bg) 65%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 2px 12px rgba(10,30,60,.06);align-self:start}
 .sidenav p{display:none}
 .sidenav a{display:flex;align-items:baseline;gap:0;padding:6px 0;text-decoration:none;color:var(--muted);font-size:13.5px;line-height:1.35;border-left:2px solid transparent;padding-left:12px;margin-left:-2px;transition:color .12s}
 .sidenav a .sn{flex:none;width:1.6em;font-weight:600;font-variant-numeric:tabular-nums}
@@ -456,14 +456,14 @@ figure.tbl.wide{max-width:min(940px,100%)}
 <div class="grpl">Research</div>
 <a class="row" href="#baseline"><span class="rn">1</span><span class="rmid"><span class="rt">Parking baseline and complaints</span><span class="rd">Current parking inventory, utilization patterns, and resident pain points</span><span class="ra">Kaylee Matteis, Campbell Raney, Grace Thrower, and Calum Girard</span></span><span class="rarr">→</span></a>
 <a class="row" href="#stakeholders"><span class="rn">2</span><span class="rmid"><span class="rt">Stakeholder engagement</span><span class="rd">What residents, businesses, and visitors say about Oceanfront parking</span><span class="ra">Kaylee Matteis, Campbell Raney, Grace Thrower, and Calum Girard</span></span><span class="rarr">→</span></a>
-<a class="row" href="#audit"><span class="rn">3</span><span class="rmid"><span class="rt">Parking Audit &amp; Benchmarking</span><span class="rd">How peer beach cities manage peak crowds, and where Virginia Beach's pricing falls short</span><span class="ra">Ava Krug, Owen McGrory, Isa Arango, and Madison Wall</span></span><span class="rarr">→</span></a>
+<a class="row" href="#audit"><span class="rn">3</span><span class="rmid"><span class="rt">Parking Audit &amp; Benchmarking</span><span class="rd">Parking audit, peer benchmarking, and a proposed 2027 park-and-ride pilot for the Fourth of July</span><span class="ra">Ava Krug, Owen McGrory, Isa Arango, and Madison Wall</span></span><span class="rarr">→</span></a>
 </div>
 
 <div class="grp2">
 <div class="grpl">Strategy</div>
 <a class="row" href="#kpis"><span class="rn">4</span><span class="rmid"><span class="rt">Goals and KPIs</span><span class="rd">The metrics that will determine whether proposed changes are working</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
 <a class="row" href="#fixes"><span class="rn">5</span><span class="rmid"><span class="rt">Short-term parking fixes</span><span class="rd">Low-cost interventions the city can pilot within a single season</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
-<a class="row" href="#mobility"><span class="rn">6</span><span class="rmid"><span class="rt">Mobility and multimodal design</span><span class="rd">Moving visitors to the Oceanfront without adding cars to Atlantic Avenue</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
+<a class="row" href="#mobility"><span class="rn">6</span><span class="rmid"><span class="rt">Mobility and multimodal design</span><span class="rd">A shuttle-based mobility strategy funded through a Special Service District and managed by a Business Improvement District</span><span class="ra">Kemi, Lauren, Owen, and Eloise</span></span><span class="rarr">→</span></a>
 </div>
 
 <div class="grp2">
@@ -994,69 +994,89 @@ figure.tbl.wide{max-width:min(940px,100%)}
 <div class="chhead"><div>
 <div class="who"><b>Parking Audit &amp; Benchmarking</b></div>
 <h2>New 2026 pricing speeds turnover on ordinary days, but on the Fourth of July visitors stay all day and the closest garages still fill</h2>
-<p class="meta2">Authors: Ava Krug, Owen McGrory, Isa Arango, and Madison Wall<br>November 3, 2026</p>
+<p class="meta2">Authors: Ava Krug, Owen McGrory, Isa Arango, and Madison Wall<br>December 3, 2026</p>
 </div></div>
 
 <h3 class="sh">Purpose</h3>
-<p>This memo has two objectives: (1) benchmark how comparable coastal destinations manage parking and transportation during peak tourism crowds, and (2) audit Virginia Beach's existing Oceanfront parking prices, parking inventory, and transit infrastructure to manage tourism demands from Memorial Day to Labor Day. Our research serves as the foundation for wider recommendations to improve the utilization of existing municipal infrastructure to respond to influx of tourism demands on parking.</p>
+<p>This memo has two objectives: (1) benchmark how comparable coastal destinations manage parking and transportation during peak tourism crowds, and (2) audit Virginia Beach's existing Oceanfront parking prices, parking inventory, and transit infrastructure to manage tourism demands from Memorial Day to Labor Day. Our research serves as the foundation for wider recommendations to improve the utilization of existing municipal infrastructure to respond to influx of tourism demands on parking. The Fourth of July serves as a peak-demand case study for evaluating strategies that could also be applied to other major events and periods of high seasonal tourism demand.</p>
 
 <h3 class="sh">Bottom line</h3>
 <ul class="k">
-<li>Virginia Beach's new 2026 progressive rate system is built to speed up turnover on normal days, but on the Fourth of July most visitors arrive early and stay all day, so pricing alone does not keep the closest garages from filling.</li>
+<li>Virginia Beach's new 2026 progressive rate system is designed to encourage turnover on ordinary days, but its effect on Fourth of July behavior has not been measured. Most visitors arrive early and stay all day, so pricing alone is unlikely to keep the closest garages from filling.</li>
 <li>The strongest peer practice is Ocean City, MD's remote park-and-ride with an event shuttle. Virginia Beach already has the pieces (Convention Center/Sports Center lots and VB Wave trolley) but does not package them as a July 4th program.</li>
-<li>Peer cities also use location-tiered pricing (Wrightsville Beach, Myrtle Beach) and demand-based price adjustments (San Francisco) to push drivers toward under-used spaces.</li>
+<li>Peer cities also use location-tiered pricing (Wrightsville Beach, Myrtle Beach) to push drivers toward under-used spaces. Published rates and mapping capabilities do not by themselves establish a measured reduction in circling.</li>
 </ul>
 
 <h3 class="sh">Background: the Fourth of July problem</h3>
 <p>The Oceanfront Stars &amp; Stripes Celebration is one of the city's largest single-day events. City officials estimated around 100,000 visitors over the holiday weekend in 2018<sup>[8]</sup>. In 2023, every city-owned lot and garage at the Oceanfront was full by roughly 5 p.m., and the city sent drivers to private lots near the Convention Center<sup>[5][21]</sup>. For 2026, the city's own event plan expected the 25th and 31st Street garages to hit capacity<sup>[7]</sup>.</p>
+<p>The City's June 30, 2026 advisory anticipated slow traffic, possible I-264 diversions from about 7 to 11:30 p.m., and outbound Atlantic Avenue restrictions after the 9:30 p.m. fireworks. HRT separately warned that Oceanfront bus and trolley routes could experience delays and impromptu detours. A remote lot therefore needs a dependable way home as well as a way to the event.</p>
 <p>The city already uses several crowd-control tools on July 4th<sup>[6]</sup>:</p>
 <ul class="k">
+<li>Resident permit-only parking near the Oceanfront is enforced 24 hours a day from July 2 (6 p.m.) to July 6 (6 a.m.).</li>
 <li>Eastbound I-264 traffic may be turned around at Parks Avenue starting around 7 p.m.</li>
 <li>Atlantic Avenue closes to outbound traffic from about 15th to 25th Street after the fireworks.</li>
-<li>Resident permit-only parking near the Oceanfront is enforced 24 hours a day from July 2 (6 p.m.) to July 6 (6 a.m.).</li>
 <li>A Waze partnership and the VB Go app give drivers real-time traffic and parking information.</li>
 </ul>
 <p>Oceanfront parking runs as an enterprise fund, meaning it must pay for itself without property-tax support<sup>[1]</sup>. Any recommendation that cuts parking revenue needs a way to make it up.</p>
 
 <h3 class="sh">Comparison cities and why we chose them</h3>
-<p>We selected three coastal destinations facing similar challenges with seasonal tourism, peak parking demand, and traffic congestion, along with San Francisco as a supplementary case study of demand-responsive parking management. Although these cities differ in size and scale, each offers relevant practices for evaluating Virginia Beach's parking challenges.</p>
+<p>We selected five coastal destinations facing similar challenges with seasonal tourism, peak parking demand, and traffic congestion. Although these cities differ in size and scale, each offers relevant practices for evaluating Virginia Beach's parking challenges. Prices below are per vehicle unless identified as transit fares.</p>
+<p class="small muted">Clearwater's evidence concerns spring break, not July 4. Peer practices support the pilot design; Virginia Beach's local outcomes must be measured.</p>
 <div class="scroll" data-title="Comparison cities"><table class="stack"><thead><tr><th>City</th><th>Why it's a useful comparison</th></tr></thead><tbody>
 <tr><td><b>Ocean City, MD</b></td><td>Mid-Atlantic beach resort with a single, highway-fed entry point and large July 4th crowds; runs a city-owned park-and-ride.</td></tr>
+<tr><td><b>Clearwater Beach, FL</b></td><td>Beach access from inland parking. The 2026 spring-break program offered free weekend parking and transit; a later funding report records over 56,000 boardings and a $152,146 city contribution.</td></tr>
+<tr><td><b>Wilmington, NC</b></td><td>Waterfront-event departures. The 2026 July 4 plan listed $10 parking after 4 p.m. at specified decks, free meters, and north/south departure routes. Wilmington and Wrightsville Beach are separate jurisdictions.</td></tr>
 <tr><td><b>Wrightsville Beach, NC</b></td><td>Regional beach town with about 1,800 managed spaces, tiered (premium vs. regular) pricing, and recent public data on how rate changes affected behavior.</td></tr>
-<tr><td><b>Myrtle Beach / North Myrtle Beach, SC</b></td><td>Large Southeast beach-tourism economy that prices oceanfront access higher than spaces farther away.</td></tr>
-<tr><td><b>San Francisco, CA (SFpark)</b></td><td>Not a beach town, but the most-studied U.S. example of demand-based parking pricing, with peer-reviewed results.</td></tr>
+<tr><td><b>Myrtle Beach / North Myrtle Beach, SC</b></td><td>Large Southeast beach-tourism economy that prices oceanfront access higher than spaces farther away. Keep Myrtle Beach and North Myrtle Beach tariffs separate; North Myrtle's daytime payment window (9 a.m.–5 p.m.) is not a comparable price for a full evening of fireworks parking.</td></tr>
+
 </tbody></table></div>
 
 <h3 class="sh">Benchmarking findings</h3>
-<p><b>Peer case: Ocean City, Maryland.</b> For July 4, 2025, Ocean City charged $6/hour to park directly at its Inlet Lot near the beach and boardwalk, while offering free parking at its 700+ space West Ocean City Park &amp; Ride lot just outside the resort area, with a $4 all-day transit pass during major events to travel into Ocean City and back. Visitors can park without driving into the congested Ocean City resort area, then take the shuttle across. Its holiday communications also described limited parking and post-event delays. This is an operationally comparable coastal example, but does not establish a measured congestion reduction.<sup>[5]</sup></p>
+<p><b>Peer case: Ocean City, Maryland.</b> July 4, 2026 guidance offered free West Ocean City parking and a $4 ride-all-day shuttle fare per standard-fare rider. A 2025 draft municipal inventory lists 695 spaces. The program establishes an operating precedent; event-specific congestion savings remain unverified.<sup>[11][12][13]</sup></p>
 <div class="scroll" data-title="Peer strategies and fit for Virginia Beach"><table class="stack"><thead><tr><th>Strategy</th><th>City</th><th>How it works</th><th>Reported results</th><th>Fit for VB</th></tr></thead><tbody>
-<tr><td><b>Remote park-and-ride + event shuttle</b></td><td>Ocean City, MD</td><td>West Ocean City Park &amp; Ride offers 700+ free spaces west of the Route 50 bridge<sup>[12]</sup>. The shuttle is free most days; on July 4th weekend and other big events it costs $4 and doubles as an all-day bus pass<sup>[11]</sup>.</td><td>City warns of high rider demand on July 4th, showing the lot is heavily used as a release valve<sup>[13]</sup>.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--teal)"/></svg> <b>High.</b> VB has large inland lots (Convention Center/Sports Center) and existing trolley service.</td></tr>
-<tr><td><b>Splitting the crowd across two sites</b></td><td>Ocean City, MD</td><td>Runs two fireworks displays at the same time, at opposite ends of town<sup>[13]</sup>.</td><td>Spreads arrivals and departures between two areas instead of one.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> VB already has a second show at Mount Trashmore; could promote it harder.</td></tr>
-<tr><td><b>Tiered (premium) pricing</b></td><td>Wrightsville Beach, NC</td><td>About 541 of 1,800 spaces are 'premium' oceanfront spots priced higher than regular spaces<sup>[14]</sup>.</td><td>$7.9M in 2025 parking revenue. After daily rates rose to $30/$35, only 44,000 daily passes sold vs. 555,000 hourly sessions, so the town cut daily rates by $5 for 2026<sup>[15]</sup>.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--teal)"/></svg> <b>High.</b> Garages nearest 24th St. could carry a higher event rate.</td></tr>
-<tr><td><b>Real-time availability + plate-reader enforcement</b></td><td>Wrightsville Beach, NC</td><td>Adding a real-time parking availability map for 2026; uses license-plate recognition for enforcement<sup>[14][15]</sup>.</td><td>Aims to cut circling by sending drivers straight to open spaces.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15A7 7 0 0 0 8 1Z" fill="var(--teal)"/><path d="M8 1A7 7 0 0 1 15 8L8 8Z" fill="var(--teal)"/></svg> <b>Medium-High.</b> VB Go app provides parking availability; live garage counts on I-264 signs would extend it.</td></tr>
-<tr><td><b>Price gradient pushing drivers to lots</b></td><td>Myrtle Beach &amp; North Myrtle Beach, SC</td><td>Myrtle Beach charges $3/hr ($15 daily max) at oceanfront access points and $2/hr in other zones<sup>[16]</sup>. North Myrtle added $2/hr side-street parking to move people into oceanfront lots<sup>[17]</sup>.</td><td>Uses price differences to shift where drivers park.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> Similar logic could protect side streets near Atlantic Ave.</td></tr>
-<tr><td><b>Demand-based pricing</b></td><td>San Francisco, CA</td><td>Prices rise on full blocks and fall on empty ones to hold occupancy near 60-80%<sup>[18][19]</sup>.</td><td>Blocks in the target range rose 31%; time blocks were too full fell 16%; average meter price actually dropped slightly<sup>[18]</sup>. Cruising fell about 50% on the worst blocks<sup>[20]</sup>.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> Could improve parking availability, but high implementation costs and visitor frustration with fluctuating rates may limit feasibility.</td></tr>
+<tr><td><b>Remote park-and-ride + event shuttle</b></td><td>Ocean City, MD</td><td>West Ocean City Park &amp; Ride: 695 published spaces west of the Route 50 bridge<sup>[12]</sup>. The shuttle fare is $4 per rider all day during major events (a per-person transit fare, not a per-vehicle parking rate)<sup>[11]</sup>.</td><td>City warns of high rider demand on July 4th, showing the lot is heavily used as a release valve<sup>[13]</sup>. Event-specific congestion savings remain unverified.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--teal)"/></svg> <b>High.</b> VB has large inland lots (Convention Center/Sports Center) and existing trolley service.</td></tr>
+<tr><td><b>Splitting the crowd across two sites</b></td><td>Ocean City, MD</td><td>Ocean City scheduled simultaneous 9:30 p.m. displays on July 4, 2026 at North Division Street and Northside Park, approximately seven miles apart<sup>[13]</sup>.</td><td>Creates two distinct viewing destinations. The reviewed sources do not measure how many visitors changed destinations or quantify traffic reduction.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> VB already has a separate Mount Trashmore celebration. Promote it as a planned destination with its own access information rather than directing overflow there after the Oceanfront fills.</td></tr>
+<tr><td><b>Funded beach shuttle</b></td><td>Clearwater Beach, FL</td><td>2026 spring-break program offered free weekend parking and transit with 15-minute advertised service. City share capped at $154,325, matched equally by PSTA; actual city contribution was $152,146.</td><td>Over 56,000 boardings reported. The staff report's boarding subtotals are internally inconsistent (56,062 vs. 56,512) and require reconciliation. Boardings show use, not cars removed.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15A7 7 0 0 0 8 1Z" fill="var(--teal)"/><path d="M8 1A7 7 0 0 1 15 8L8 8Z" fill="var(--teal)"/></svg> <b>Medium-High.</b> Supplies an operating and financing precedent. Budget extra service and define who pays.</td></tr>
+<tr><td><b>Tiered (premium) pricing</b></td><td>Wrightsville Beach, NC</td><td>About 541 of 1,800 spaces are 'premium' oceanfront spots priced higher than regular spaces. Non-premium: $5/hr or $25/day; premium: $6/hr or $30/day<sup>[14]</sup>.</td><td>$7.9M in 2025 parking revenue. After daily rates rose to $30/$35, only 44,000 daily passes sold vs. 555,000 hourly sessions, so the town cut daily rates by $5 for 2026<sup>[15]</sup>.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--teal)"/></svg> <b>High.</b> Garages nearest 24th St. could carry a higher event rate.</td></tr>
+<tr><td><b>Real-time availability + plate-reader enforcement</b></td><td>Wrightsville Beach, NC</td><td>Adding a real-time parking availability map for 2026; uses license-plate recognition for enforcement. PivotGO estimates possible availability from payment transactions, not individual vacant spaces<sup>[14][15]</sup>.</td><td>Aims to cut circling by sending drivers straight to open spaces. Published rates and mapping capabilities do not establish a measured reduction in circling.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15A7 7 0 0 0 8 1Z" fill="var(--teal)"/><path d="M8 1A7 7 0 0 1 15 8L8 8Z" fill="var(--teal)"/></svg> <b>Medium-High.</b> VB Go app provides parking availability; live garage counts on I-264 signs would extend it.</td></tr>
+<tr><td><b>Price gradient pushing drivers to lots</b></td><td>Myrtle Beach &amp; North Myrtle Beach, SC</td><td>Myrtle Beach: $3/hr ($15 daily max) at beach access, $2/hr ($10 daily) on secondary streets, $2/hr (no daily cap) in core business district<sup>[16]</sup>. North Myrtle: $4/hr most areas; Seaview Lot $2/hr. Paid hours 9 a.m.–5 p.m., Mar. 1–Oct. 31<sup>[17]</sup>.</td><td>Uses price differences to shift where drivers park. Use duration-specific comparisons: eight hours in Myrtle Beach's core costs $16, more than the $15 beach-access cap; hourly prices alone can mislead.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> Similar logic could protect side streets near Atlantic Ave.</td></tr>
+
 </tbody></table></div>
 
 <h3 class="sh">Existing public parking inventory</h3>
 <div class="fig memofig"><svg id="fig1" role="img" aria-label="Figure 1: schematic corridor diagram of municipal parking from Rudee Loop to 31st Street, performance parks at 17th, 24th and 30th Streets, and the fireworks barge near 24th Street"></svg></div>
 <p class="cap">Figure 1. Schematic corridor diagram, not a navigation map or to scale. Locations and capacity labels from City of Virginia Beach parking pages; event locations from June 30, 2026 city advisory. [1–3]</p>
-<table class="mini" data-title="Published municipal parking spaces"><thead><tr><th>Municipal facility</th><th class="n">Published spaces</th></tr></thead><tbody>
-<tr><td>9th Street Garage</td><td class="n">532</td></tr><tr><td>25th Street Garage</td><td class="n">344</td></tr><tr><td>31st Street Garage</td><td class="n">610</td></tr><tr><td>2nd Street Lot</td><td class="n">101</td></tr><tr><td>Rudee Loop Lot</td><td class="n">152</td></tr><tr><td>4th Street Lot</td><td class="n">65</td></tr>
+<table class="mini" data-title="Published public-space inventory"><thead><tr><th>Facility</th><th class="n">Published spaces</th><th>Planning qualification</th></tr></thead><tbody>
+<tr><td>9th Street Garage</td><td class="n">532</td><td>Traditional municipal garage</td></tr>
+<tr><td>25th Street Garage</td><td class="n">344</td><td>Traditional municipal garage</td></tr>
+<tr><td>31st Street Garage</td><td class="n">610</td><td>Traditional municipal garage</td></tr>
+<tr><td>Baltic Garage, Atlantic Park</td><td class="n">876</td><td>Public only; residential spaces excluded</td></tr>
+<tr><td>20th Street Garage, Atlantic Park</td><td class="n">90</td><td>Public only; residential spaces excluded</td></tr>
+<tr><td>2nd Street Lot</td><td class="n">101</td><td>Published surface-lot count</td></tr>
+<tr><td>Rudee Loop Lot</td><td class="n">152</td><td>Published surface-lot count</td></tr>
+<tr><td>4th Street Lot</td><td class="n">65</td><td>Verify oversized-vehicle allocation</td></tr>
+<tr><td>21st Street Lot</td><td class="n">40</td><td>Year-round paid; verify event allocation</td></tr>
+<tr><td style="border-top:2px solid var(--rule)"><b>Arithmetic subtotal</b></td><td class="n" style="border-top:2px solid var(--rule)"><b>2,810</b></td><td style="border-top:2px solid var(--rule)">Published sum; not event-available supply</td></tr>
+<tr><td>Convention/Sports Center campus</td><td class="n">2,478</td><td>Shared campus; verify event allocation</td></tr>
 </tbody></table>
-<p class="cap">Sources: City parking garage and lot webpages [1–2]. These individually listed capacities sum to 1,804; do not treat that as a reconciled citywide inventory. The garage webpage separately describes more than 1,670 garage spaces, inconsistent with its three facility counts.</p>
+<p class="cap">Sources: City parking garage and lot webpages [1–2]. The three traditional garage counts total 1,486, although the City's introductory text says more than 1,670. Confirm the nine-facility subtotal of 2,810 against operator records. Keep the shared campus separate until its event allocation is confirmed. Do not treat the arithmetic subtotal as event-available supply.</p>
+
+<div id="supBars" style="margin:18px 0 24px"></div>
 
 <h3 class="sh">Peak-pricing audit: Virginia Beach Oceanfront</h3>
-<p><b>Current rates (2026).</b> City Council approved a new progressive rate system in December 2025, effective April 1, 2026<sup>[1]</sup>:</p>
-<div class="scroll" data-title="Current Oceanfront parking rates (2026)"><table class="stack"><thead><tr><th>Location</th><th>Rate structure</th><th>Daily max</th></tr></thead><tbody>
-<tr><td>Municipal garages &amp; surface lots</td><td>$1 first hour, $2 second hour, $3/hr from hour 3 on</td><td class="nw">$24</td></tr>
-<tr><td>On-street meters</td><td>$1, $2, $3 for hours 1-3; $6/hr for hours 4-5; $7/hr for hours 6-7; $8/hr for 8+</td><td>None listed</td></tr>
-<tr><td>Residents</td><td>$50 free annual voucher (app-based); reload $50 for $25. Old $3-after-5 p.m. discount removed.</td><td>-</td></tr>
+<p><b>Current ordinary rates (2026).</b> City Council approved a new progressive rate system in December 2025, effective April 1, 2026<sup>[1]</sup>. Special-event flat pricing remains available; actual July 4 tariffs and transaction records should be obtained before changing prices.</p>
+<div class="scroll" data-title="Ordinary Oceanfront parking rates (2026)"><table class="stack"><thead><tr><th>Facility group</th><th>Posted ordinary schedule</th><th class="n">Eight-hour charge</th></tr></thead><tbody>
+<tr><td>9th / 25th / 31st St garages</td><td>$1 first hour, $2 second, then $3/hour; $24 cap</td><td class="n">$21</td></tr>
+<tr><td>Atlantic Park garages</td><td>Hours 1–7: $1, $2, $3, $4, $4, $5, $5; $24 cap</td><td class="n">$24</td></tr>
+<tr><td>On-street meters</td><td>Hours 1–3: $1, $2, $3; hours 4–5: $6; hours 6–7: $7; hours 8+: $8</td><td class="n">$40</td></tr>
+<tr><td>Convention/Sports Center</td><td>Scheduled from April 1, 2027: $1, $2, $3, $4; $10 cap</td><td class="n">$10</td></tr>
+<tr><td>Residents</td><td colspan="2">$50 annual voucher (app-based); reload $50 for $25. Former $3-after-5 p.m. rate eliminated in 2026.</td></tr>
 </tbody></table></div>
+<p class="small muted">Eight-hour amounts are calculated from the posted facility schedules and the City's meter-rate announcement. The actual July 4 event tariff must be confirmed with Parking Management.</p>
 <p><b>Previous approach.</b> Before 2026, the city charged a flat $2/hr but switched to a daily flat rate during weekends and special events<sup>[3]</sup>, with peak maximums of $15 to $22<sup>[2]</sup>. For example, Memorial Day weekend 2023 used a $15 flat daily rate<sup>[4]</sup>.</p>
 <div class="scroll" data-title="Peer rate comparison"><table class="stack"><thead><tr><th>City</th><th>Prime-location rate</th><th>Daily cap / pass</th><th>Remote option</th></tr></thead><tbody>
 <tr><td>Virginia Beach (2026)</td><td>$1-$3/hr garages; up to $8/hr on-street</td><td>$24 garages</td><td>No packaged July 4th park-and-ride</td></tr>
-<tr><td>Ocean City, MD</td><td>n/a (park-and-ride focus)</td><td>$4 all-day bus pass</td><td>700+ free spaces + shuttle</td></tr>
+<tr><td>Ocean City, MD</td><td>n/a (park-and-ride focus)</td><td>$4/rider all-day transit fare</td><td>695 published spaces + shuttle</td></tr>
 <tr><td>Wrightsville Beach, NC</td><td>$6/hr premium; $5/hr regular</td><td>$30 premium / $25 regular (2026)</td><td>None</td></tr>
 <tr><td>Myrtle Beach, SC</td><td>$3/hr oceanfront access</td><td>$15 (oceanfront access)</td><td>None</td></tr>
 </tbody></table></div>
@@ -1064,7 +1084,7 @@ figure.tbl.wide{max-width:min(940px,100%)}
 <div class="ex"><div class="exl">Figure 2</div>
 <div class="ext">A garage stay is capped at $24 by hour nine, so an all-day Fourth of July visitor faces a known, modest price</div>
 <div class="fig" style="min-height:300px"><svg id="px" role="img" aria-label="Cumulative cost by hours parked: garages reach the $24 cap at hour nine; on-street meters reach $56 at hour ten"></svg></div>
-<p class="cap">Cumulative cost calculated from the published 2026 hourly rates [1].</p>
+<p class="cap">Cumulative cost calculated from the published 2026 ordinary hourly rates [1]. Event-specific rates may differ.</p>
 </div>
 <div class="ex"><div class="exl">Figure 3</div>
 <div class="ext">Virginia Beach's $24 cap sits mid-pack among peers, and it is the only one without a remote option</div>
@@ -1073,15 +1093,15 @@ figure.tbl.wide{max-width:min(940px,100%)}
 <div class="bar"><span class="l">Wrightsville regular</span><span class="t"><i class="q" style="width:83%"></i></span><span class="v">$25</span></div>
 <div class="bar"><span class="l"><b>Virginia Beach garages</b></span><span class="t"><i style="width:80%"></i></span><span class="v">$24</span></div>
 <div class="bar"><span class="l">Myrtle Beach oceanfront</span><span class="t"><i class="q" style="width:50%"></i></span><span class="v">$15</span></div>
-<div class="bar"><span class="l">Ocean City bus pass</span><span class="t"><i class="q" style="width:13%"></i></span><span class="v">$4</span></div>
+<div class="bar"><span class="l">Ocean City transit fare</span><span class="t"><i class="q" style="width:13%"></i></span><span class="v">$4/rider</span></div>
 </div>
-<p class="cap">Daily maximum or all-day pass. Ocean City pairs its $4 event pass with 700+ free park-and-ride spaces. Myrtle Beach rates date from 2022.</p>
+<p class="cap">Daily maximum or all-day pass. Ocean City's $4 fare is per rider, not per vehicle; it pairs with free remote parking. Myrtle Beach rates date from 2022.</p>
 </div>
 </div>
 <p><b>Audit findings</b></p>
 <ul class="k">
-<li><b>Pricing is tuned for turnover, not surge.</b> The progressive structure discourages long stays, but July 4th visitors stay from midday through the 9:30 p.m. fireworks. A $24 cap is a predictable cost for an all-day stay, so it does little to shift demand away from the closest garages.</li>
-<li><b>Event-day rate is unclear for 2026.</b> We could not confirm whether the old special-event flat rate still applies under the new system. Action: confirm with VB Parking Management.</li>
+<li><b>Pricing is designed for turnover, not surge.</b> The progressive structure is intended to discourage long stays, but July 4th visitors stay from midday through the 9:30 p.m. fireworks. A $24 cap is a predictable cost for an all-day stay, so it does little to shift demand away from the closest garages. The performance of progressive pricing during this event remains to be measured.</li>
+<li><b>Event-day rate is unconfirmed.</b> Special-event flat pricing remains available, but we could not confirm the actual July 4 tariff under the new system. Obtain actual tariffs and transaction records before changing prices.</li>
 <li><b>No location tiering.</b> Garages next to the fireworks site cost the same as garages farther away, unlike Wrightsville Beach's premium spaces or Myrtle Beach's price gradient.</li>
 <li><b>Remote parking is reactive.</b> In 2023, drivers were pointed to Convention Center-area lots only after the Oceanfront filled. Ocean City advertises its park-and-ride ahead of time as the default.</li>
 <li><b>Strengths to keep.</b> Resident permit protection, I-264 diversion, the Waze partnership, and the VB Go app are already in place and match peer practice.</li>
@@ -1089,18 +1109,43 @@ figure.tbl.wide{max-width:min(940px,100%)}
 
 <h3 class="sh">Existing mobility assets to build on</h3>
 <ul class="k">
-<li>VB Wave trolley (Hampton Roads Transit) carried more than 280,000 riders in summer 2025<sup>[9]</sup>.</li>
-<li>Freebee free ride-share pilot provided 91,951 rides in its first year (2022-23), about $5 per ride in city cost<sup>[10]</sup>. Current 2026 status should be confirmed.</li>
+<li>VB Wave trolley (Hampton Roads Transit) reported summer ridership on routes 30, 31 and 35 of 174,212 (2023), 277,724 (2024, +59.4%), and 281,507 (2025, +1.4%)<sup>[9]</sup>. Seasonal ridership includes repeated trips; it does not establish unique visitors, cars displaced or available seats after fireworks.</li>
+<li>Freebee free ride-share pilot provided 91,951 rides in its first year (2022-23), about $5 per ride in city cost<sup>[10]</sup>. The Freebee pilot ended October 31, 2024 and is not treated as an available July 4 shuttle resource.</li>
 </ul>
 
 <h3 class="sh">Best practices most transferable to Virginia Beach</h3>
 <ol class="k">
-<li><b>July 4th park-and-ride.</b> Use Convention Center/Sports Center lots as the advertised default, with a dedicated VB Wave or contracted shuttle loop to 17th, 24th, and 31st Streets. Model: Ocean City.</li>
-<li><b>Event-day tiered pricing.</b> Charge a higher flat event rate at garages closest to 24th St. and a low or free rate at remote lots, which also protects enterprise-fund revenue. Models: Wrightsville Beach, Myrtle Beach.</li>
-<li><b>Upstream real-time information.</b> Push live garage status to VB Go, Waze, and message signs on I-264 before drivers reach the Oceanfront. Models: Wrightsville Beach, SFpark.</li>
-<li><b>Promote the second site.</b> Market Mount Trashmore as a full alternative to split crowds. Model: Ocean City's two-site fireworks.</li>
-<li><b>Designated rideshare pickup and drop-off zones.</b> Evaluate whether clearly marked rideshare locations outside the busiest Oceanfront streets could reduce vehicle conflicts with pedestrians and improve post-fireworks traffic flow.</li>
+<li><b>July 4th park-and-ride.</b> Use Convention Center/Sports Center lots as the advertised default, with a dedicated VB Wave or contracted shuttle to the Oceanfront. Start with one remote boarding area and one approved transfer point with a safe, accessible walking connection; add stops only if the timed route demonstrates sufficient capacity. Model: Ocean City.</li>
+<li><b>Event-day tiered pricing.</b> Charge a higher flat event rate at garages closest to 24th St. and a low or free rate at remote lots, which also protects enterprise-fund revenue. Evaluate the event-specific price relationship between close-in parking and the remote offer using observed July 4 occupancy, length of stay and revenue. Models: Wrightsville Beach, Myrtle Beach.</li>
+<li><b>Upstream real-time information.</b> Push live garage status to VB Go, Waze, and message signs on I-264 before drivers reach the Oceanfront. Model: Wrightsville Beach.</li>
+<li><b>Promote the second site.</b> Virginia Beach already offers a separate Mount Trashmore celebration. Its June 30, 2026 advisory warned of limited parking, a $20 cash charge and possible Edwin Drive closures. Promote it to appropriate audiences as a planned destination with its own access information — treat it as another capacity-constrained event, rather than directing overflow there after the Oceanfront fills. Model: Ocean City's two-site fireworks (simultaneous displays approximately seven miles apart).</li>
+<li><b>Designated rideshare pickup and drop-off zones.</b> Mark rideshare loading separately from shuttle queues and pedestrian crossings to reduce vehicle conflicts and improve post-fireworks traffic flow.</li>
 </ol>
+
+<h3 class="sh">Preliminary feasibility assessment</h3>
+<p>The following assessment uses planning inputs and assumptions, not confirmed operational capacity. Operations should proceed only after usable parking, a closure-compatible route, return-trip capacity, an affordable total trip price and a capped funding agreement are confirmed.</p>
+
+<p><b>Parking availability.</b> The Convention Center's January 2026 user guide identifies 2,478 spaces shared with the Sports Center. This is a campus total, not an allocation available to this project. Obtain a signed block of spaces after accounting for concurrent events, reserved areas, accessible parking, bus loading and staff operations.</p>
+
+<p><b>Route and return-trip capacity.</b> Regular 2026 VB Wave schedules advertise approximately 15-, 20- and 30-minute service on routes 30, 31 and 35. These frequencies are not an event-service commitment. Procure additional vehicles and drivers, confirm accessible boarding and stage the return operation before fireworks end. Select the transfer location with police after testing closure scenarios.</p>
+<p>The following illustration shows how route time controls the number of cars that can be admitted. Assumptions: 2.5 shuttle users per parked car; 25 usable passenger places per vehicle; all users returning within a two-hour clearing period. These are planning inputs, not observed demand or an approved service standard.</p>
+<table class="stack"><thead><tr><th class="n">Cars admitted</th><th class="n">Return passengers</th><th class="n">Vehicles at 30-min cycle</th><th class="n">Vehicles at 45-min cycle</th></tr></thead><tbody>
+<tr><td class="n">250</td><td class="n">625</td><td class="n">7</td><td class="n">10</td></tr>
+<tr><td class="n">400</td><td class="n">1,000</td><td class="n">10</td><td class="n">15</td></tr>
+</tbody></table>
+<p class="small muted">Calculation: round up [(cars × 2.5 × cycle minutes) ÷ (25 × 120)]. A cycle includes outbound and return travel, loading and turnaround. This aggregate capacity check excludes spare vehicles and disruption recovery; the operator must validate dispatch timing, usable loads and queue space.</p>
+<p>Set the parking admission limit from the slower tested cycle, the approved clearing period and the contracted fleet. Publish the return boarding location, last departure and accessible-service arrangements. Monitor queues and retain a funded backup vehicle/driver plan.</p>
+
+<p><b>Visitor affordability.</b> The City currently schedules paid Convention Center/Sports Center parking to begin April 1, 2027, with a $10 ordinary daily maximum and possible special-event rates. HRT's current fare is $2 each way or $4.50 all day; children 17 and under ride free with a paying adult. A remote lot cannot be assumed to remain free next July.</p>
+<table class="stack"><thead><tr><th>Illustrative party</th><th class="n">$10 parking + two one-way rides</th><th class="n">$10 parking + day fares</th></tr></thead><tbody>
+<tr><td>Two fare-paying adults</td><td class="n">$18 total</td><td class="n">$19 total</td></tr>
+<tr><td>Four fare-paying adults</td><td class="n">$26 total</td><td class="n">$28 total</td></tr>
+</tbody></table>
+<p class="small muted">Research-team arithmetic using current HRT fares and the scheduled ordinary lot cap. Excludes discounts and event overrides. The current ordinary Oceanfront garage cap is $24; the actual July 4 tariff must be confirmed.</p>
+<p>Test a shuttle subsidy or parking-and-shuttle bundle that gives the intended visitor groups a clear total-price advantage. Confirm the close-in event tariff and resident-voucher treatment before selecting a pilot price. Compare cost and convenience together, including the walk and the expected return queue.</p>
+
+<p><b>Financial feasibility.</b> Virginia Beach describes Oceanfront parking as an enterprise fund that must support its facilities without real estate or personal property taxes. The pilot therefore needs an explicit funding source. Clearwater's approved 2026 agreement capped its city share at $154,325, matched equally by PSTA; its later report put the actual city contribution at $152,146. This is a funding precedent, not a Virginia Beach price quote or an HRT commitment.</p>
+<p>The costed proposal should identify vehicle-hours and driver time; loading and traffic staff; lot preparation; accessible operations; signage and data collection; contingency; and any parking income displaced by the offer. Offset these costs only with attributable additional receipts, fare revenue actually retained by the City, and confirmed outside contributions. Record each cost or revenue item once.</p>
 
 <h3 class="sh">Proposed KPIs and next steps</h3>
 <ul class="k">
@@ -1110,11 +1155,37 @@ figure.tbl.wide{max-width:min(940px,100%)}
 <li>Parking citations and complaints in resident permit zones</li>
 <li>Whether the I-264 diversion is activated, and when</li>
 <li>Event-day parking revenue compared with prior years</li>
+<li>Remote vehicle count and passenger boardings (counted separately)</li>
+<li>Arrival and return waits, maximum queue length, accessible boarding performance</li>
+<li>Route cycle time and final passenger clearance</li>
+<li>Net City cost against the approved funding ceiling</li>
 </ul>
-<p>Design options: park-and-ride site selection and signage plan, tiered event rate proposal, and a pre-event communications plan.</p>
+
+<p><b>Data required before launch:</b></p>
+<table class="stack"><thead><tr><th>Owner</th><th>Records to obtain</th><th>Decision supported</th></tr></thead><tbody>
+<tr><td>Parking Management / garage operators</td><td>July 4, 2023–2026 entries, exits and occupancy by facility and 15-minute interval; hourly/flat tariffs, revenue, voucher use and reserved spaces.</td><td>Reconciled supply, fill times, demand by duration and net revenue exposure.</td></tr>
+<tr><td>HRT / selected operator</td><td>July 4 boardings by route, direction, hour and stop; passenger loads, denied boardings, vehicle-hours, actual running times and full summer 2026 totals.</td><td>Fleet size, return capacity and the true operating cost.</td></tr>
+<tr><td>Convention / Sports Center</td><td>July 2027 bookings, contractual parking commitments, loading areas and public/accessible-space allocation.</td><td>A signed, usable block of remote parking.</td></tr>
+<tr><td>Police / Traffic Engineering / VDOT</td><td>Actual diversion times, closure logs, queue measurements, incident records and feasible shuttle access.</td><td>Route reliability, safe loading and upstream information.</td></tr>
+<tr><td>Finance / procurement</td><td>Operator quote, proposed contribution agreement, incremental labor and lot costs, attributable revenue effects.</td><td>A funding ceiling and responsibility for any shortfall.</td></tr>
+</tbody></table>
+
+<p><b>Decision milestones:</b></p>
+<table class="stack"><thead><tr><th>Proposed deadline</th><th>Accountable lead</th><th>Required decision or deliverable</th></tr></thead><tbody>
+<tr><td>January–February 2027</td><td>Parking Management + venues</td><td>Reconcile space counts and event bookings; obtain historical parking and transit records.</td></tr>
+<tr><td>March–April 2027</td><td>HRT/operator + Traffic Engineering + police</td><td>Cost and time the route; approve loading, accessibility, staffing and closure contingencies.</td></tr>
+<tr><td>By May 31, 2027</td><td>City project sponsor + Finance</td><td>Approve the admission cap, full-trip price, funding ceiling and service thresholds; otherwise defer.</td></tr>
+<tr><td>June / July 4 / by July 31</td><td>Joint operating team / Parking Management</td><td>Dry run and publish guidance; operate the pilot; report results and a recommendation on repetition.</td></tr>
+</tbody></table>
+
+<p>Design options: park-and-ride site selection and signage plan, tiered event rate proposal, and a pre-event communications plan. Use one consistent pre-event page and coordinated venue, hotel, VB Go and roadside messages showing the total price, lot status, walking connection and return plan.</p>
 
 <h3 class="sh">Limitations</h3>
-<p>Some figures are older (the 100,000-visitor estimate is from 2018; Myrtle Beach's oceanfront rates are from 2022) and should be updated if newer numbers are available. We did not find published July 4th occupancy counts for Virginia Beach; the baseline dataset should fill that gap.</p>
+<p>Some figures are older (the 100,000-visitor estimate is from 2018) and should be updated if newer numbers are available. We did not find published July 4th occupancy counts for Virginia Beach; the baseline dataset should fill that gap.</p>
+<p><b>Evidence qualifications.</b> Clearwater's retrospective reports 56,062 boardings, while its PSTA and Jolley Trolley figures (20,004 and 36,508) sum to 56,512. This memo uses the defensible description "over 56,000" and requests reconciliation. These are repeated boarding events over spring break, not a count of unique people or July 4 users.</p>
+<p>Virginia Beach's Freebee pilot ended October 31, 2024. Coast RTA says its Myrtle Beach Entertainment Shuttle ceased in June 2026. Wilmington's Port City Trolley schedule excludes Independence Day. None is treated as an available July 4 shuttle resource in this recommendation.</p>
+<p>Self-reported substitution should be labeled as such; total boardings alone cannot establish cars removed. A successful pilot must meet its service commitments and funding ceiling and provide enough evidence to justify repetition.</p>
+<p class="small muted">Research cutoff: December 3, 2026. Sources are municipal governments, public transit agencies and an official planning repository. Historical observations, current policies, future scheduled changes and proposed pilot assumptions are identified separately throughout the memo.</p>
 
 
 <h3 class="sh nonum">Sources</h3>
@@ -1136,12 +1207,10 @@ figure.tbl.wide{max-width:min(940px,100%)}
 <li><a href="https://www.wect.com/2026/02/13/wrightsville-beach-lowers-parking-rates-adds-real-time-availability-system">WECT, Wrightsville lowers rates, adds real-time system (2026)</a></li>
 <li><a href="https://www.postandcourier.com/myrtle-beach/news/north-myrtle-beach-considers-parking-fee-hike-sc/article_6496125e-cf2a-11ee-a68c-9bf859d9848b.html">Post and Courier, Myrtle Beach rate summary</a></li>
 <li><a href="https://digital-release.wbtw.com/?p=192935">WBTW, North Myrtle Beach parking changes</a></li>
-<li><a href="https://www.urbanland.uli.org/infrastructure-transit/sfpark-solving-parking-traffic-problems-pricing">Urban Land Institute, SFpark</a></li>
-<li><a href="https://escholarship.org/uc/item/2h76j73j">Pierce and Shoup, Getting the Prices Right (2013)</a></li>
-<li><a href="https://walkerconsultants.com/less-circling-living/">Walker Consultants, Less Circling, More Living</a></li>
 <li><a href="https://digital-release.wavy.com/living-local/holidays/july-4th/parking-is-full-at-the-oceanfront/amp">WAVY, City-owned parking full (July 4, 2023)</a></li>
 </ol></div>
 </div></section>
+
 
 <!-- CH 4 KPIs -->
 <section class="band ch page" id="kpis"><div class="wrap">
@@ -1170,13 +1239,89 @@ This team's deliverable will be added here.
 <!-- CH 6 MOBILITY -->
 <section class="band ch page" id="mobility"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Mobility and multimodal design</b><br>Authors: <span class="muted">to come</span></div>
-<h2>Mobility and multimodal design</h2>
+<div class="who"><b>Mobility and multimodal design</b><br>Authors: Kemi, Lauren, Owen, and Eloise</div>
+<h2>Rethinking peak transportation in Virginia Beach</h2>
+<p class="meta2">Week 6 deliverable: A shuttle-based mobility strategy funded through a Special Service District and managed by a Business Improvement District.</p>
 </div></div>
-<!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
-<div class="slot"><script type="text/markdown" class="md-src">
-This team's deliverable will be added here.
-</script></div>
+
+<h3 class="sh">Overview</h3>
+<p>This presentation proposes a dedicated Oceanfront shuttle system to move visitors from remote parking to the beach corridor without adding cars to Atlantic Avenue. The funding model pairs a Special Service District (SSD) — which gives the city authority to levy an additional property assessment — with a Business Improvement District (BID) that gives local businesses a voice in route design, service hours, and marketing.</p>
+<p><b>Objective:</b> Develop a transportation system that (1) reduces Oceanfront parking inefficiencies, (2) improves access to local businesses and attractions, and (3) provides increased transport during summer, festivals and sporting events.</p>
+<p><b>Strategy:</b> Use a district-based funding model, research similar cities' microtransit systems, and provide increased transport capacity during peak periods.</p>
+
+<h3 class="sh">What is a BID and SSD?</h3>
+<p><b>Business Improvement District (BID):</b> Businesses and commercial property owners collectively fund services that benefit their area of operation. A BID gives local businesses a say in shuttle routes, hours, marketing, and service priorities.</p>
+<p><b>Special Service District (SSD):</b> A defined area within the city where the local government offers additional services that benefit the area. The SSD defines the service-receiving area and provides the city with the ability to collect additional property tax revenue.</p>
+<p><b>How the models work together:</b></p>
+<ul class="k">
+<li><b>SSD (funding):</b> defines the service-receiving area and provides the city with the ability to collect additional property tax revenue.</li>
+<li><b>BID (approach):</b> offers local businesses a say in shuttle routes, hours, marketing, and service priorities.</li>
+</ul>
+
+<h3 class="sh">SSD funding in Virginia Beach</h3>
+<p>State law in Virginia (Code 15.2-2403) says localities can establish SSDs that finance:</p>
+<ul class="k">
+<li>Public transportation systems serving the district</li>
+<li>Transportation management services</li>
+<li>Economic development</li>
+<li>Business and retail promotion</li>
+<li>Public parking</li>
+<li>Additional public services that improve convenience and well-being</li>
+</ul>
+<p><b>This code also allows the locality to collaborate with non-state or governmental organizations to offer these services.</b> Virginia Beach has experience with property-based special assessments.</p>
+
+<p><b>Prior Virginia Beach microtransit financials.</b> In June 2022, the city launched a microtransit pilot called "FreeBee" — an on-demand, fare-free electric shuttle in the Oceanfront resort area. The city spent $550,000 for one year of service with a five-vehicle fleet, delivering over 91,900 free rides in year one and averaging roughly $5.98 per ride. The shuttle operated 12 hours per day, 7 days per week. The team's proposed $360,000 budget for three shuttle vehicles is viable, falling within 9% of the prior pilot's cost.</p>
+
+<h3 class="sh">Proposed shuttle system</h3>
+<p>The proposed system includes three complementary shuttle services covering the Oceanfront corridor:</p>
+
+<div class="ex"><div class="exl">Figure 1</div>
+<div class="ext">Three shuttle opportunities connecting remote parking, the Oceanfront corridor and flexible on-demand service</div>
+<img src="shuttle-map.png" alt="Virginia Beach: Three Shuttle Opportunities — concept map showing Oceanfront Shuttle, Parking Connector, and Flexible Shuttle service areas" style="width:100%;border-radius:8px;margin:8px 0">
+<p class="cap">Concept map. Proposed service, not a surveyed route. AI-generated concept map created with ChatGPT, OpenAI, December 3, 2026, based on the team's proposed shuttle routes.</p>
+</div>
+
+<p><b>1. Oceanfront Shuttle — Up and down the beach.</b> Operates along Atlantic Avenue, connecting hotels, restaurants, shops, and attractions from the southern Oceanfront to 40th Street. This already exists as the seasonal VB Wave trolley — the proposal expands it rather than creating a competing service.</p>
+<p><b>2. Parking Connector — From parking lots to the beach.</b> Runs between the Convention Center/Sports Center parking area, ViBe district, Atlantic Park, and the Oceanfront. This is the new fixed route being proposed.</p>
+<p><b>3. Flexible Shuttle — Fills in the gaps.</b> Smaller vehicles that people request through an app or phone. Customizable with no fixed path.</p>
+
+<h3 class="sh">SSD boundaries</h3>
+<p>The proposed SSD would cover:</p>
+<ul class="k">
+<li><b>3rd–40th Streets (Oceanfront Corridor):</b> hotels, restaurants, and attractions serviced by the shuttle.</li>
+<li><b>Convention Center / Sports Center:</b> beneficiaries of the parking connector.</li>
+<li><b>ViBe District and Atlantic Park Area:</b> areas served by the connector and flexible route.</li>
+</ul>
+
+<h3 class="sh">Funding</h3>
+<p><b>Who pays:</b></p>
+<ul class="k">
+<li>Property owners within the SSD: ~$1.2 million (from assessed value of qualifying properties, theoretical).</li>
+<li>City of Virginia Beach (annual budget appropriation): ~$300,000.</li>
+</ul>
+
+<h3 class="sh">Comparable cities</h3>
+<table class="stack"><thead><tr><th>City</th><th>Program</th><th>Relevance</th></tr></thead><tbody>
+<tr><td>Ocean City, Maryland</td><td>Park-and-Ride</td><td>Offers free remote parking connected to the resort area by seasonal shuttle service.</td></tr>
+<tr><td>San Diego, California</td><td>Beach Bug</td><td>An electric shuttle pilot supported by local parking meter revenue and a regional transportation partnership.</td></tr>
+<tr><td>Virginia Beach Town Center</td><td>SSD</td><td>An existing district-based property tax supporting parking and enhanced public services.</td></tr>
+</tbody></table>
+
+<h3 class="sh">Implementation and next steps</h3>
+<p><b>Months 1–6:</b></p>
+<ul class="k">
+<li>Define the boundaries of the SSD and tax base.</li>
+<li>Hampton Roads Transit: find out operating costs, set routes and schedules.</li>
+<li>Collect input from hotels, businesses, and residents.</li>
+</ul>
+<p><b>Months 6–12:</b></p>
+<ul class="k">
+<li>Secure pilot funding and parking agreements.</li>
+<li>Test the Convention Center → Oceanfront connector during tourist months.</li>
+<li>Dependent on results, move to SSD approval and continue.</li>
+</ul>
+<p><b>Goals for next meeting:</b> (1) Finalize cost estimates and property values. (2) Confirm parking capacity, routes, and seasonal schedules. (3) Review the SSD approval process and continue to monitor support from local businesses. (4) Produce a final budget, route map, and timeline for implementation.</p>
+
 </div></section>
 
 <!-- WEEKS 7-10 -->
@@ -1249,9 +1394,6 @@ This team's deliverable will be added here.
 <li><a href="https://www.wect.com/2026/02/13/wrightsville-beach-lowers-parking-rates-adds-real-time-availability-system">WECT, Wrightsville lowers rates, adds real-time system (2026)</a></li>
 <li><a href="https://www.postandcourier.com/myrtle-beach/news/north-myrtle-beach-considers-parking-fee-hike-sc/article_6496125e-cf2a-11ee-a68c-9bf859d9848b.html">Post and Courier, Myrtle Beach rate summary</a></li>
 <li><a href="https://digital-release.wbtw.com/?p=192935">WBTW, North Myrtle Beach parking changes</a></li>
-<li><a href="https://www.urbanland.uli.org/infrastructure-transit/sfpark-solving-parking-traffic-problems-pricing">Urban Land Institute, SFpark</a></li>
-<li><a href="https://escholarship.org/uc/item/2h76j73j">Pierce and Shoup, Getting the Prices Right (2013)</a></li>
-<li><a href="https://walkerconsultants.com/less-circling-living/">Walker Consultants, Less Circling, More Living</a></li>
 <li><a href="https://digital-release.wavy.com/living-local/holidays/july-4th/parking-is-full-at-the-oceanfront/amp">WAVY, City-owned parking full (July 4, 2023)</a></li>
 </ol></div>
 </div></section>
@@ -1358,8 +1500,7 @@ const bm=[
 ["Splitting the crowd across two sites","Ocean City, MD","Two simultaneous fireworks displays at opposite ends of town","Spreads arrivals and departures",.5,"Medium","Second show at Mount Trashmore could be promoted harder"],
 ["Tiered premium pricing","Wrightsville Beach, NC","About 541 of 1,800 spaces priced as premium oceanfront","$7.9M 2025 revenue; at $30/$35 daily only 44,000 passes sold vs. 555,000 hourly sessions, so daily rates were cut $5 for 2026",1,"High","Garages nearest 24th St. could carry an event rate"],
 ["Real-time availability and plate readers","Wrightsville Beach, NC","Live availability map for 2026; license-plate enforcement","Aims to cut circling",.75,"Medium-high","VB Go plus live counts on I-264 signs"],
-["Price gradient toward lots","Myrtle Beach and North Myrtle, SC","$3/hr ($15 max) at oceanfront access vs. $2/hr elsewhere; $2/hr side streets push drivers into lots","Shifts where drivers park",.5,"Medium","Could protect side streets near Atlantic Ave."],
-["Demand-based pricing","San Francisco (SFpark)","Prices rise on full blocks, fall on empty ones, targeting 60–80% occupancy","In-target blocks up 31%; cruising down about 50% on worst blocks; average price fell slightly",.5,"Medium","Costly to run; fluctuating rates may frustrate visitors"]];
+["Price gradient toward lots","Myrtle Beach and North Myrtle, SC","$3/hr ($15 max) at oceanfront access vs. $2/hr elsewhere; $2/hr side streets push drivers into lots","Shifts where drivers park",.5,"Medium","Could protect side streets near Atlantic Ave."]];
 const bmEl=document.getElementById('bm');if(bmEl)bmEl.innerHTML=bm.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="hb" style="color:var(--teal)">${hb(r[4])}${r[5]}</span><br><span class="small muted">${r[6]}</span></td></tr>`).join('');
 
 /* Exhibit 2 supply bars */
@@ -1441,19 +1582,21 @@ const maxV=10,n=cats.length,bw=Math.min(28,cw/n*.38),gap=cw/n;
 let o=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">`;
 // grid lines
 for(let i=0;i<=maxV;i+=2){const y=mt+ch-ch*(i/maxV);o+=`<line x1="${ml}" y1="${y}" x2="${W-mr}" y2="${y}" stroke="#e0e0e0" stroke-width=".5"/>`;o+=`<text x="${ml-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#888">${i}</text>`}
-// bars
+// bars – stacked: added sits on top of plan
 cats.forEach((c,i)=>{
-const x=ml+gap*i+gap/2;
+const cx=ml+gap*i+gap/2;
 const h1=ch*(plan[i]/maxV),h2=ch*(added[i]/maxV);
 const y1=mt+ch-h1;
-o+=`<rect x="${x-bw}" y="${y1}" width="${bw}" height="${h1}" rx="2" fill="#1e3a5f"/>`;
-o+=`<rect x="${x}" y="${mt+ch-h1-h2}" width="${bw}" height="${h2}" rx="2" fill="#3fb8af"/>`;
+// plan (bottom)
+if(h1>0)o+=`<rect x="${cx-bw/2}" y="${y1}" width="${bw}" height="${h1}" rx="2" fill="#1e3a5f"/>`;
+// added (stacked on top)
+if(h2>0)o+=`<rect x="${cx-bw/2}" y="${y1-h2}" width="${bw}" height="${h2}" rx="2" fill="#3fb8af"/>`;
 // total label
 const total=plan[i]+added[i];
-if(total>0)o+=`<text x="${x}" y="${mt+ch-h1-h2-6}" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a5f">${total}</text>`;
+if(total>0)o+=`<text x="${cx}" y="${y1-h2-6}" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a5f">${total}</text>`;
 // category label
 const lines=c.split('\n');
-lines.forEach((ln,li)=>{o+=`<text x="${x}" y="${mt+ch+14+li*13}" text-anchor="middle" font-size="10" fill="#666">${ln}</text>`});
+lines.forEach((ln,li)=>{o+=`<text x="${cx}" y="${mt+ch+14+li*13}" text-anchor="middle" font-size="10" fill="#666">${ln}</text>`});
 });
 // legend
 o+=`<rect x="${ml}" y="2" width="12" height="12" rx="2" fill="#1e3a5f"/><text x="${ml+16}" y="12" font-size="11" fill="#444">From plan document (22)</text>`;
