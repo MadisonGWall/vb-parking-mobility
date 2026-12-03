@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oceanfront Parking &amp; Mobility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a strategy-firm client report, calm and exact, one chapter per team contribution
+   IDEA   a bound consulting report: navy cover, numbered chapters, action titles, numbered exhibits with source lines
+   PICTURE the Oceanfront corridor drawn as a schematic: garages, lost spaces, the inland lots, boardwalk and ocean
+   COLOUR white ground, deep harbour navy, ocean teal, one coral accent for what matters; sand panels
+   TYPE   Inter throughout; weight and size carry hierarchy
+   LAYOUT cover band with title above a full-width corridor exhibit; chapters below with text beside exhibits; stack under 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07142e);--ink:light-dark(#0b1f45,#eef3f7);--muted:light-dark(#55657a,#a4b3c3);
+--rule:light-dark(#d6dde4,#1f3a55);--sand:light-dark(#f6f1e7,#0d2540);--teal:light-dark(#00808f,#3cc3d2);
+--aqua:#48c6d6;--coral:light-dark(#d94a2f,#ff7a5c);--navy:light-dark(#215296,#0d2350);--sea:light-dark(#d9f1f4,#0b3550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(26px,3.2vw,38px)}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.tint{background:var(--sand)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:none;height:60px}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:60px}
+nav b{font-family:Inter,system-ui,sans-serif;font-size:17px;white-space:nowrap;padding:0;line-height:60px}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;height:60px;align-items:center}
+nav .scroll a{flex:none;color:#cfe3ec;text-decoration:none;font-size:14px;padding:0 10px;height:60px;display:inline-flex;align-items:center;position:relative;border-bottom:none}
+nav .scroll a::after{content:'';position:absolute;bottom:8px;left:10px;right:10px;height:2px;background:transparent;transition:background .15s}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:#fff;outline:none}
+nav .scroll a:hover::after,nav .scroll a:focus-visible::after{background:var(--aqua)}
+nav .scroll{overflow:visible}
+@media(max-width:1340px){nav b{display:none}nav .scroll{margin-left:0}}
+/* cover */
+.cover{background:var(--navy);color:#fff;--ink:#fff;--muted:#bcd0e8;--rule:#ffffff38;--sea:#173f80;position:relative;overflow:hidden}
+
+.cover h1{display:none}
+.cover .lede{display:none}
+.waves{position:absolute;right:-40px;top:-20px;width:520px;height:260px;opacity:.5;pointer-events:none}
+@media(max-width:700px){.waves{display:none}}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.cover svg text{stroke:var(--navy)}
+.cover svg text.onsea{stroke:var(--sea)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border-top:1px solid var(--rule);margin-top:28px}
+.kf div{padding:18px 18px 4px 0;border-right:1px solid var(--rule);padding-left:18px}
+.kf div:first-child{padding-left:0}
+.kf div:last-child{border-right:0}
+.kf strong{display:block;font-family:Inter,system-ui,sans-serif;font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1.1;white-space:nowrap}
+.kf span{font-size:14px;color:var(--muted);display:block}
+@media(max-width:600px){.kf div{border-right:0;padding-left:0;border-bottom:1px solid var(--rule)}}
+/* exhibit */
+.ex{margin:28px 0 8px}
+.exl{font-size:14px;font-weight:600;color:var(--teal);margin-bottom:4px}
+.ext{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:600;line-height:1.25;margin-bottom:14px;max-width:60ch}
+.src{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+/* summary */
+.scr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}
+.scr h3{font-size:19px;color:var(--teal);font-family:Inter,sans-serif;font-weight:600;letter-spacing:0}
+.scr p{font-size:16px}
+@media(max-width:800px){.scr{grid-template-columns:1fr}}
+.recs{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;margin-top:8px;border-top:2px solid var(--ink)}
+.recs div{padding:18px 20px 18px 0;border-bottom:1px solid var(--rule)}
+.recs b{display:block;font-size:17px;margin-bottom:4px}
+/* chapter */
+.ch{border-top:1px solid var(--rule)}
+.chhead{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-bottom:28px}
+.num{font-family:Inter,system-ui,sans-serif;font-size:clamp(56px,7vw,96px);line-height:.85;color:var(--teal);font-weight:400}
+.who{font-size:15px;color:var(--muted);margin-bottom:10px}
+.who b{color:var(--ink);font-weight:600}
+.chhead h2{margin-bottom:12px}
+.chhead p{font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.two.w{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media(max-width:860px){.two,.two.w{grid-template-columns:1fr}}
+ul.k{padding-left:18px;margin:0 0 14px}
+ul.k li{margin-bottom:8px;max-width:66ch}
+.call{background:var(--bg);border:1px solid var(--rule);padding:18px 22px;margin:18px 0}
+.call b{color:var(--teal)}
+.flag{border-left:3px solid var(--coral);padding:4px 0 4px 16px;margin:16px 0}
+.flag b{color:var(--coral)}
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+th{text-align:left;font-weight:600;font-size:14px;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{font-weight:600}
+.nw{white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:13px}.stack td:empty{display:none}}
+/* bars */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--sand)}
+.bar .t i{display:block;height:100%;background:var(--teal)}
+.bar .t i.c{background:var(--coral)}
+.bar .t i.q{background:var(--rule)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+@media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar .l{grid-column:1/-1}}
+.stackbar{display:flex;height:34px;margin:8px 0 6px}
+.stackbar span{display:flex;align-items:center;padding-left:8px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+/* harvey */
+.hb{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600}
+.hb svg{flex:none}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.card{border-top:2px solid var(--ink);padding-top:14px}
+.card h3{font-size:19px}
+.card dl{margin:0;font-size:15px}
+.card dt{color:var(--muted);font-size:13px;margin-top:10px}
+.card dd{margin:0}
+details{border-top:1px solid var(--rule);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
+summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+details>div{padding:4px 0 18px}
+ol.q{columns:2 320px;column-gap:40px;padding-left:24px;font-size:15px}
+ol.q li{break-inside:avoid;margin-bottom:6px}
+.ql{font-weight:600;margin:14px 0 4px}
+blockquote{margin:12px 0;padding:14px 18px;background:var(--bg);border:1px solid var(--rule);font-family:Inter,system-ui,sans-serif;font-size:16px;font-style:normal;max-width:66ch}
+.logo{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:34px}
+.logo img{height:clamp(40px,5vw,56px);width:auto}
+.logo span{font-size:16px;font-weight:600;line-height:1.4;color:#fff;border-left:1px solid #ffffff50;padding-left:24px}
+@media(max-width:600px){.logo span{border:0;padding:0}}
+.team{font-size:15px;margin-top:22px;color:#dce7f5}
+.tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin:0 0 26px}
+.tk p{padding:14px 18px 14px 0;margin:0;font-size:15px;border-bottom:1px solid var(--rule)}
+.tk p b{display:block;color:var(--teal);font-size:14px;margin-bottom:2px}
+@media(max-width:800px){.tk{grid-template-columns:1fr}}
+.thread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;font-size:14px;color:var(--muted);margin-top:30px;padding-top:12px;border-top:1px solid var(--rule)}
+.thread b{color:var(--ink)}
+@media(max-width:600px){.thread{grid-template-columns:1fr}}
+.md{max-width:76ch}
+.md h3{margin-top:20px}
+.md table{display:block;overflow-x:auto}
+.slot{border:1px dashed var(--rule);padding:4px 22px 10px;margin-top:8px}
+.slot>p.small{margin-top:12px}
+.mapcta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(20px,4vw,56px);align-items:center;border:1px solid var(--rule);padding:clamp(20px,3vw,36px)}
+.mapcta h2{margin-bottom:10px}.mapcta svg{width:100%;height:auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none;margin-top:6px}
+.btn:hover,.btn:focus-visible{background:var(--teal);outline:none}
+.btn.light{background:#fff;color:#215296;margin-top:20px}.btn.light:hover,.btn.light:focus-visible{background:var(--aqua);color:#0b1f45}
+@media(max-width:700px){.mapcta{grid-template-columns:1fr}}
+.page{display:none}.page.on{display:block}
+#close{display:none}body.home #close{display:block}
+.src-page ol{font-size:14px;padding-left:28px;columns:2 380px;column-gap:40px}
+.src-page ol li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+footer.site{background:var(--navy);color:#dce7f5;padding-block:28px}
+
+
+
+
+
+
+.tn{font-family:Inter,system-ui,sans-serif;font-size:40px;line-height:1;color:var(--teal)}
+
+
+
+.crumb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;margin-bottom:26px;color:var(--muted)}
+.crumb a{font-weight:600;text-decoration:none;padding:10px 0}
+#pn .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:16px;border-top:1px solid var(--rule)}
+#pn a{display:block;text-decoration:none;padding:12px 0;color:var(--ink)}
+#pn a span{display:block;font-size:13px;color:var(--muted)}
+#pn a b{font-size:16px;font-weight:600}
+#pn a:hover b{color:var(--teal)}
+#pn .nx{text-align:right}
+.lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;border-left:2px solid var(--rule);font-size:14px}
+.toc p{margin:0 0 8px 14px;font-weight:600;color:var(--muted);font-size:13px}
+.toc a{display:block;padding:7px 10px 7px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink);text-decoration:none;line-height:1.3}
+.toc a:hover,.toc a:focus-visible{color:var(--teal);outline:none}
+.toc a.on{border-left-color:var(--teal);color:var(--teal);font-weight:600}
+h3.sh{font-size:clamp(24px,2.4vw,30px);margin:52px 0 16px;padding-top:22px;border-top:1px solid var(--rule);scroll-margin-top:72px}
+.main>h3.sh:first-child{margin-top:0;border-top:0;padding-top:0}
+.main{padding-bottom:24px}
+.srcs ol{font-size:14px;padding-left:28px;columns:2 380px;column-gap:40px}.srcs li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+.toc a i{font-style:normal;color:var(--muted);display:inline-block;min-width:1.6em}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.toc{position:static;max-height:none;border:0;border-top:2px solid var(--navy);border-bottom:1px solid var(--rule);background:var(--bg);border:1px solid var(--rule);padding:12px 16px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.toc p{grid-column:1/-1;margin:0 0 6px}.toc a{border:0;margin:0;padding:8px 0;font-size:14px}.toc a.on{border:0}}
+@media(max-width:480px){.toc{grid-template-columns:1fr}}
+nav .scroll a[aria-current]{color:#fff}
+nav .scroll a[aria-current]::after{background:var(--aqua)}
+
+
+
+
+
+
+
+.logo .wv{width:clamp(120px,16vw,200px);height:auto;margin-left:auto;opacity:.85}
+@media(max-width:600px){.logo .wv{display:none}}
+/* memo-style density */
+th{background:var(--navy);color:#fff;border-bottom:0;padding:7px 10px;font-size:13px}
+td{padding:7px 10px;font-size:14px}
+tbody tr:nth-child(even) td{background:light-dark(#e9eff8,#0f2550)}
+td.n,th.n{padding-right:12px}
+.ch{font-size:15px}
+.ch p,.ch li{font-size:15px}
+.ch .chhead h2{font-size:clamp(24px,2.6vw,32px)}
+.ch .chhead p{font-size:16px}
+.main{}
+h3.sh{font-size:20px;margin:38px 0 12px;padding-top:16px;color:var(--navy)}
+:root[data-theme=dark] h3.sh{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h3.sh{color:var(--ink)}}
+.main>h3.sh::before{content:none}
+.ch .ex{margin:18px 0 6px}
+.ch .exl{font-size:12px}
+.ch .ext{font-size:15px;margin-bottom:10px}
+.ch .src{font-size:12px}
+.ch .fig{min-height:260px!important}
+.ch .card h3{font-size:16px}
+.ch .card{padding-top:10px}
+.ch .tk p{font-size:14px}
+.ch .kf strong{font-size:26px}
+.ch .call{padding:12px 16px;font-size:14px}
+.ch .bar{font-size:13px}.ch .bar .t{height:16px}
+.ch table{max-width:900px}
+td{line-height:1.4}
+table.mini{max-width:460px}
+@media(max-width:600px){tbody tr:nth-child(even) td{background:none}.stack tr:nth-child(even){background:light-dark(#e9eff8,#0f2550)}.stack td{padding-inline-start:7.5em}}
+.ch .memofig{min-height:440px!important;max-width:760px}
+.cap{font-size:12px!important;color:var(--muted);max-width:760px;margin-top:6px}
+sup{font-size:10px;color:var(--muted);line-height:0}
+table.memohead{margin-top:14px;max-width:760px}table.memohead td{background:none!important;border-bottom:1px solid var(--rule)}table.memohead td:first-child{width:5em;color:var(--muted)}
+ol.k{padding-left:22px}
+.main>h3.sh.nonum::before{content:none;counter-increment:none}
+.xpw{position:relative}
+.xp{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;margin:4px 0 6px;font:600 13px Inter,sans-serif;color:var(--navy);background:var(--bg);border:1px solid var(--rule);cursor:pointer}
+.xp:hover,.xp:focus-visible{border-color:var(--teal);color:var(--teal);outline:none}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(5,15,35,.72);display:none;align-items:center;justify-content:center;padding:16px}
+#ov.on{display:flex}
+#ov .pn{background:var(--bg);color:var(--ink);width:min(1240px,100%);max-height:92vh;overflow:auto;padding:clamp(16px,3vw,32px);position:relative}
+#ov .hd{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:14px}
+#ov .hd b{font-size:18px;line-height:1.3}
+#ov .x{flex:none;min-width:44px;min-height:44px;font:600 22px Inter,sans-serif;background:var(--navy);color:#fff;border:0;cursor:pointer}
+#ov table{max-width:none!important;font-size:16px}#ov td{font-size:16px;padding:10px 12px}#ov th{font-size:14px}
+#ov svg{width:100%;height:auto;display:block}
+@media(max-width:600px){#ov .pn{max-height:96vh;padding:12px}}
+.ch td{font-size:13px;padding:5px 8px;line-height:1.35}
+.ch th{font-size:12px;padding:6px 8px}
+.ch table{max-width:820px;margin:4px 0 8px}
+.ch td b{font-weight:600}
+.xp{min-height:28px;padding:3px 9px;font-size:12px;margin:2px 0 4px;border-color:transparent;color:var(--muted);background:none}
+.xp:hover,.xp:focus-visible{border-color:var(--rule)}
+figure.tbl{max-width:min(620px,88%);margin:22px auto 26px}@media(max-width:600px){figure.tbl{max-width:100%}}
+figure.tbl figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px}
+figure.tbl .xp{margin:0;flex:none}
+figure.tbl table,figure.tbl .scroll table{max-width:none;width:100%;margin:0}
+.ch .memofig{margin-inline:auto}.ch .cap{margin-inline:auto}
+.meta2{font-size:14px!important;color:var(--muted);margin-top:4px}
+.toc a{display:flex}.toc a i{flex:none;min-width:1.8em}
+@media(max-width:900px){.toc{background:none;border-top:1px solid var(--rule);padding:10px 0 8px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.toc p{font-size:12px}.toc a{font-size:13px;padding:4px 0}}
+@media(min-width:700px) and (max-width:900px){.toc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.toc{grid-template-columns:1fr}}
+.pglay{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:36px;align-items:start}
+.sidenav{position:sticky;top:68px;max-height:calc(100vh - 84px);overflow-y:auto;overflow-x:hidden;padding:14px 16px;background:color-mix(in srgb,var(--bg) 65%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 2px 12px rgba(10,30,60,.06);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 15%,transparent) transparent}
+.sidenav p{display:none}
+.sidenav a{display:flex;align-items:baseline;gap:0;padding:6px 0;text-decoration:none;color:var(--muted);font-size:13.5px;line-height:1.35;border-left:2px solid transparent;padding-left:12px;margin-left:-2px;transition:color .12s}
+.sidenav a .sn{flex:none;width:1.6em;font-weight:600;font-variant-numeric:tabular-nums}
+.sidenav a .sl{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sidenav a:hover,.sidenav a:focus-visible{color:var(--ink);outline:none}
+.sidenav a.on{color:var(--teal);border-left-color:var(--teal);font-weight:600}
+@media(prefers-reduced-motion:reduce){.sidenav a{transition:none}}
+#mbar{display:none}
+@media(max-width:900px){.pglay{grid-template-columns:1fr;padding-bottom:56px}.sidenav{display:none}
+#mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;align-items:center;gap:8px;padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-top:1px solid var(--rule);font-size:13px;font-weight:600}
+#mbar .mn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mbar .mp{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer;border-radius:6px}
+#mbar .mp:hover,.mp:focus-visible{border-color:var(--teal);color:var(--teal);outline:none}
+}
+body.home #mbar{display:none}
+body.sources #mbar{display:none}
+figure.tbl.wide{max-width:min(940px,100%)}
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:600px){}
+
+
+
+
+
+
+
+.auhead{background:var(--sand);padding:28px 32px;border-radius:8px;margin-bottom:32px}
+@media(max-width:600px){.auhead{padding:20px 16px}}
+
+
+
+
+
+
+
+
+
+.ph:first-child{padding-top:0}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ndrop{flex:none;color:#cfe3ec;font-size:14px;padding:0 10px;height:60px;display:inline-flex;align-items:center;position:relative;cursor:default;white-space:nowrap}
+.ndrop .caret{display:inline-flex;align-items:center;width:10px;height:10px;margin-left:4px}
+.ndrop .dd2{display:none;position:absolute;top:100%;left:0;z-index:10;min-width:220px;padding:8px 0;background:color-mix(in srgb,var(--navy) 85%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid #ffffff18;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);flex-direction:column}
+.ndrop:hover .dd2,.ndrop:focus-within .dd2,.ndrop.open .dd2{display:flex;flex-direction:column}
+.dd2 a{display:block;padding:10px 18px;color:#cfe3ec;text-decoration:none;font-size:13.5px;white-space:nowrap}
+.dd2 a:hover,.dd2 a:focus-visible{background:#ffffff12;color:#fff;outline:none;border-radius:4px}
+
+
+
+
+@media(max-width:800px){.hpg{grid-template-columns:1fr}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hp{background:var(--navy);color:#fff;padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(32px,4.5vw,56px)}
+.hp .wrap{max-width:960px}
+.hpbar{display:flex;align-items:center;gap:16px;margin-bottom:clamp(24px,3.5vw,40px);opacity:.85}
+.hpbar img{height:36px;width:auto}
+.hpbar span{font-size:13px;font-weight:500;border-left:1px solid #ffffff50;padding-left:16px}
+.hp h1{font-size:clamp(32px,4.4vw,48px);color:#fff;margin-bottom:14px;max-width:22ch}
+.hp .hpsub{font-size:clamp(15px,1.5vw,17px);color:#bcd0e8;max-width:52ch;margin:0}
+.startbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;margin-top:16px;background:none;color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;border-bottom:1px solid #ffffff50;padding-bottom:4px;transition:border-color .15s}
+.startbtn:hover,.startbtn:focus-visible{border-bottom-color:var(--aqua);outline:none}
+.toc2{max-width:860px;}
+
+
+
+
+
+
+
+
+.hb{vertical-align:middle;margin-right:6px;flex:none}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.grp2{border:1px solid var(--rule);border-radius:12px;padding:20px 24px;margin-bottom:20px}
+.grpl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) 24px;column-gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);transition:background .12s}
+.row:last-child{border-bottom:none}
+.row:hover{background:var(--sand);margin:0 -12px;padding-left:12px;padding-right:12px;border-radius:8px}
+.row:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.rn{font-size:20px;font-weight:600;color:var(--navy);text-align:center}
+.rmid{display:block}
+.rt{font-size:15px;font-weight:700;line-height:1.3;display:block}
+.rd{font-size:13px;color:var(--muted);margin-top:3px;display:block}
+.ra{font-size:12px;color:var(--muted);margin-top:4px;display:block}
+.rarr{color:var(--muted);font-size:16px;text-align:center;transition:color .12s}
+.row:hover .rarr{color:var(--teal)}
+@media(max-width:600px){.grp2{padding:16px}}
+.smat{border:1px solid var(--rule);border-radius:8px;margin:24px 0}
+.smat summary{padding:14px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px;list-style:none}
+.smat summary::-webkit-details-marker{display:none}
+.smat summary::before{content:"▸ ";color:var(--muted)}
+.smat[open] summary::before{content:"▾ "}
+.smat summary:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.sdoc{max-height:480px;overflow-y:auto;padding:0 18px 18px;border-top:1px solid var(--rule);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 15%,transparent) transparent}
+.sq{padding-left:28px;font-size:14px;line-height:1.5;margin:0 0 8px}
+.sq li{margin-bottom:6px}
+.ql{font-size:14px;margin:16px 0 6px}
+.ql:first-child{margin-top:14px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="Report sections"><div class="wrap">
+<b>Oceanfront Parking &amp; Mobility</b>
+<div class="scroll">
+<a href="#home">Overview</a>
+<span class="ndrop">Research <span class="caret"><svg viewBox="0 0 10 6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span><div class="dd2"><a href="#baseline">Parking Baseline</a><a href="#stakeholders">Stakeholder Engagement</a><a href="#audit">Parking Audit &amp; Benchmarking</a></div></span>
+<span class="ndrop">Strategy <span class="caret"><svg viewBox="0 0 10 6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span><div class="dd2"><a href="#kpis">Goals and KPIs</a><a href="#fixes">Short-term Fixes</a><a href="#mobility">Mobility Design</a></div></span>
+<span class="ndrop">Implementation <span class="caret"><svg viewBox="0 0 10 6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span><div class="dd2"><a href="#w7">Funding Package</a><a href="#w8">Pilot Launch</a><a href="#w9">Feedback</a><a href="#w10">Roadmap</a></div></span>
+</div></div></nav>
+
+<div class="page" id="home">
+<header class="hp band">
+<div class="wrap">
+<div class="hpbar">
+<img alt="Duke MMS" src="data:image/png;base64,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">
+<span>MMS 450 Final Project, Fall 2026</span>
+</div>
+<h1>Virginia Beach Oceanfront Parking &amp; Mobility</h1>
+<p class="hpsub">An analysis of Virginia Beach's Oceanfront parking supply, peer practices, and near-term improvements</p>
+<a class="startbtn" href="#baseline">Start reading →</a>
+</div>
+</header>
+
+<section class="band" id="teams"><div class="wrap toc2">
+
+<div class="grp2">
+<div class="grpl">Research</div>
+<a class="row" href="#baseline"><span class="rn">1</span><span class="rmid"><span class="rt">Parking baseline and complaints</span><span class="rd">Current parking inventory, utilization patterns, and resident pain points</span><span class="ra">Kaylee Matteis, Campbell Raney, Grace Thrower, and Calum Girard</span></span><span class="rarr">→</span></a>
+<a class="row" href="#stakeholders"><span class="rn">2</span><span class="rmid"><span class="rt">Stakeholder engagement</span><span class="rd">What residents, businesses, and visitors say about Oceanfront parking</span><span class="ra">Kaylee Matteis, Campbell Raney, Grace Thrower, and Calum Girard</span></span><span class="rarr">→</span></a>
+<a class="row" href="#audit"><span class="rn">3</span><span class="rmid"><span class="rt">Parking Audit &amp; Benchmarking</span><span class="rd">How peer beach cities manage peak crowds, and where Virginia Beach's pricing falls short</span><span class="ra">Ava Krug, Owen McGrory, Isa Arango, and Madison Wall</span></span><span class="rarr">→</span></a>
+</div>
+
+<div class="grp2">
+<div class="grpl">Strategy</div>
+<a class="row" href="#kpis"><span class="rn">4</span><span class="rmid"><span class="rt">Goals and KPIs</span><span class="rd">The metrics that will determine whether proposed changes are working</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
+<a class="row" href="#fixes"><span class="rn">5</span><span class="rmid"><span class="rt">Short-term parking fixes</span><span class="rd">Low-cost interventions the city can pilot within a single season</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
+<a class="row" href="#mobility"><span class="rn">6</span><span class="rmid"><span class="rt">Mobility and multimodal design</span><span class="rd">Moving visitors to the Oceanfront without adding cars to Atlantic Avenue</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
+</div>
+
+<div class="grp2">
+<div class="grpl">Implementation</div>
+<a class="row" href="#w7"><span class="rn">7</span><span class="rmid"><span class="rt">Policy and funding package</span><span class="rd">What each recommendation costs and how to pay for it</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
+<a class="row" href="#w8"><span class="rn">8</span><span class="rmid"><span class="rt">Pilot launch</span><span class="rd">Putting the recommendations into practice with controlled measurement</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
+<a class="row" href="#w9"><span class="rn">9</span><span class="rmid"><span class="rt">Communication and feedback</span><span class="rd">Resident and visitor response to the pilot programs</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
+<a class="row" href="#w10"><span class="rn">10</span><span class="rmid"><span class="rt">Evaluation and roadmap</span><span class="rd">Final assessment and a 6–18 month implementation roadmap</span><span class="ra">Authors to come</span></span><span class="rarr">→</span></a>
+</div>
+
+</div></section>
+</div><!-- /home -->
+
+
+<!-- CH 2 STAKEHOLDERS -->
+<section class="band ch page" id="baseline"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Parking baseline and complaints</b><br>Authors: Kaylee Matteis, Campbell Raney, Grace Thrower, and Calum Girard</div>
+<h2>Parking baseline and complaints</h2>
+</div></div>
+
+<h3 class="sh">Interactive parking map</h3>
+<p>An interactive map comparing public parking supply with food-and-beverage and retail activity across Virginia Beach: 55 parking locations, rates, capacities, and resident-pass filters. Price calculator by date and length of stay; filters for resident voucher, senior permit, and seasonal permit.</p>
+<p style="text-align:center;padding:1rem 0"><a href="https://campbellr1.github.io/vb-parking-map/" target="_blank" rel="noopener" style="display:inline-block;padding:12px 28px;background:var(--navy);color:#fff;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px">Open Interactive Parking Map ↗</a></p>
+
+
+<h3 class="sh">Objective</h3>
+<p>Establish a factual baseline of current parking supply, utilization, and pain points before any design work begins.</p>
+<p><b>Key deliverables:</b> Parking map website, compiled complaint log and public map comments, baseline and supply summary, and comparison-city practices.</p>
+
+<div style="background:color-mix(in srgb,var(--navy) 6%,transparent);border:1px solid var(--rule);border-radius:8px;padding:16px 20px;margin-bottom:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="flex:1;min-width:200px">
+<b style="font-size:14px">Weeks 1–2 Master Workbook</b>
+<p class="small muted" style="margin:4px 0 0">15 tabs: baseline supply, complaint log (35 entries), comparison cities, stakeholder map, surveys, session guide, and sources. All formulas and cross-references intact.</p>
+</div>
+<a href="https://docs.google.com/spreadsheets/d/1hYW0gbBHiP2bja5fdNX4cJNpIbebz0Cj/edit?usp=sharing&ouid=103646730616891012933&rtpof=true&sd=true" target="_blank" rel="noopener" style="flex:none;display:inline-block;padding:10px 22px;background:var(--navy);color:#fff;border-radius:6px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap">View Excel Workbook ↗</a>
+</div>
+
+
+<h3 class="sh">Baseline supply and pricing snapshot</h3>
+<p class="small muted">Resort Area supply and pricing as of Nov. 2026. Blue values in the workbook are hardcoded inputs from cited sources; black values are formulas.</p>
+
+<table class="stack"><thead><tr><th>Item</th><th>Current status</th><th>Source</th></tr></thead><tbody>
+<tr><td>Municipal supply</td><td>City statement: 3 garages (1,486 spaces) and 3 surface lots (318 spaces), plus on-street meters. Voucher FAQ lists four participating garages (9th, 20th, 25th and Baltic Ave.), so confirm current inventory. Garages open 24/7.</td><td>[B1][B4][B14]</td></tr>
+<tr><td>Paid-parking season</td><td>Meters and surface lots: April 1 – Oct. 31. Free off-season, plus free two-hour parking on Atlantic Ave. (5th–38th St.) Nov. 1 – Mar. 31.</td><td>[B1]</td></tr>
+<tr><td>2026 rate structure</td><td>Progressive, cumulative pricing began in 2026, replacing the prior flat $2/hour. Council-approved rates reported as $1 first hour and $2 for two hours, rising after that, with a reported cap of $3/hour after hour three and a $24 daily maximum. Three-hour on-street limit eliminated.</td><td>[B1][B2][B3][B14]</td></tr>
+<tr><td>Resident programs</td><td>$50 annual resident voucher via HONK Mobile app (garages, surface lots, designated meters); $50 reload for $25. Virginia Beach resident rate ($3 after 5 p.m.) eliminated in 2026. $100 Seasonal Parking Permit for unlimited re-entry at the seven surface lots.</td><td>[B1][B14]</td></tr>
+<tr><td>Other passes</td><td>Monthly reserved space $150 and non-dedicated $100 (both increased in 2026); accessible parking free for first four hours at on-street meters.</td><td>[B1][B14]</td></tr>
+<tr><td>Payment methods</td><td>Mobile pay apps, text-to-pay, and credit/debit cards at all locations and meters.</td><td>[B1]</td></tr>
+</tbody></table>
+
+<h3 class="sh">Supply reconciliation</h3>
+<table class="stack"><thead><tr><th>Measure</th><th>Value</th><th>Basis</th><th>Note</th></tr></thead><tbody>
+<tr><td>City statement: garage spaces (3 garages)</td><td>1,486</td><td>City statement via WAVY</td><td>Input</td></tr>
+<tr><td>City statement: surface lot spaces (3 lots)</td><td>318</td><td>City statement via WAVY</td><td>Input</td></tr>
+<tr><td>City statement: municipal garages + lots</td><td><b>1,804</b></td><td>Calculated</td><td>Plan document cites ~1,800 city-owned spaces</td></tr>
+<tr><td>Plan Background: garage spaces (9th, 25th, 31st)</td><td>1,670</td><td>Plan document ('roughly 1,670')</td><td>Input</td></tr>
+<tr><td>Plan Background: garages + lots</td><td>1,988</td><td>Calculated</td><td>Uses 318 lot spaces</td></tr>
+<tr><td>9th Street Garage</td><td>532</td><td>City garages page, Dec. 3, 2026</td><td>Matches older listing</td></tr>
+<tr><td>25th Street Garage</td><td>344</td><td>City garages page, Dec. 3, 2026</td><td>Older listing and headline imply ~532</td></tr>
+<tr><td>31st Street Garage</td><td>610</td><td>City garages page, Dec. 3, 2026</td><td>Matches older listing</td></tr>
+<tr><td>Per-garage listing total</td><td><b>1,486</b></td><td>Calculated</td><td>Equals city statement once 25th St is 344</td></tr>
+<tr><td>Variance: Plan Background vs. city statement</td><td>184</td><td>Calculated</td><td>Reconcile with Parking Management</td></tr>
+<tr><td>Variance: per-garage listing vs. city statement</td><td>0</td><td>Calculated</td><td>Zero once 25th St is entered as 344</td></tr>
+<tr><td>On-street metered spaces (approx.)</td><td>~680</td><td>City statement via WAVY</td><td>Approximate</td></tr>
+</tbody></table>
+
+<h3 class="sh">Key figures from complaint research</h3>
+<table class="stack"><thead><tr><th>Measure</th><th>Value</th><th>Note</th></tr></thead><tbody>
+<tr><td>City-issued summer tickets, 2024</td><td>~6,400</td><td>Police tickets excluded</td></tr>
+<tr><td>City-issued summer tickets, 2025</td><td>~10,500</td><td>Police tickets excluded</td></tr>
+<tr><td>Change in tickets, 2024→2025</td><td><b>+4,100 (+64%)</b></td><td></td></tr>
+<tr><td>Voucher applications received (May 18, 2026)</td><td>11,961</td><td></td></tr>
+<tr><td>Voucher applications denied</td><td>3,153</td><td>Inadequate documentation</td></tr>
+<tr><td>Denial rate</td><td><b>26%</b></td><td></td></tr>
+<tr><td>Spaces lost on Atlantic Park property (approx.)</td><td>~900</td><td>Councilman statement</td></tr>
+<tr><td>Estimated total supply incl. private (approx.)</td><td>~10,000</td><td>Includes private/non-municipal</td></tr>
+</tbody></table>
+
+<h3 class="sh">Complaint log</h3>
+<p>35 entries logged (22 from the plan document, 13 added in research). Complaints are compiled from news and city sources, not a survey.</p>
+
+<div id="complaintChart" style="margin:20px 0 24px"></div>
+
+<details class="smat" open>
+<summary>Complaint summary by category</summary>
+<div class="sdoc">
+<table class="stack"><thead><tr><th>Category</th><th>Total</th><th>From plan</th><th>Added</th><th>Complaints</th></tr></thead><tbody>
+<tr><td>Cost &amp; Pricing</td><td>9</td><td>6</td><td>3</td><td>8</td></tr>
+<tr><td>Neighborhood Overflow</td><td>7</td><td>5</td><td>2</td><td>7</td></tr>
+<tr><td>Enforcement &amp; Ticketing</td><td>6</td><td>5</td><td>1</td><td>5</td></tr>
+<tr><td>Availability &amp; Supply</td><td>3</td><td>2</td><td>1</td><td>1</td></tr>
+<tr><td>Events &amp; Peak Season</td><td>3</td><td>2</td><td>1</td><td>1</td></tr>
+<tr><td>Construction Impacts</td><td>3</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>Program Access &amp; Awareness</td><td>2</td><td>1</td><td>1</td><td>2</td></tr>
+<tr><td>Workers &amp; Employees</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>Payment &amp; Congestion</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+</tbody></table>
+
+<table class="stack" style="margin-top:16px"><thead><tr><th>Area</th><th>Total</th><th>From plan</th><th>Added</th></tr></thead><tbody>
+<tr><td>Oceanfront (general)</td><td>18</td><td>14</td><td>4</td></tr>
+<tr><td>Atlantic Park / 17th–21st St</td><td>3</td><td>1</td><td>2</td></tr>
+<tr><td>Sandbridge</td><td>2</td><td>1</td><td>1</td></tr>
+<tr><td>Oceanfront neighborhoods</td><td>2</td><td>0</td><td>2</td></tr>
+<tr><td>Chic's Beach</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Shore Drive</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>North End</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>North End (Cavalier Shores)</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Convention / Sports Center</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>Other</td><td>5</td><td>2</td><td>3</td></tr>
+</tbody></table>
+</div>
+</details>
+
+<details class="smat">
+<summary>Full complaint log (35 entries)</summary>
+<div class="sdoc">
+<table class="stack"><thead><tr><th>ID</th><th>Category</th><th>Area</th><th>Summary</th><th>Response</th></tr></thead><tbody>
+<tr><td>C01</td><td>Cost &amp; Pricing</td><td>Oceanfront</td><td>Atlantic Avenue Association says the two main complaints are that people can't find a space, or that parking is too expensive.</td><td>City points to ~1,500 garage spaces, 300+ lot spaces and ~680 meters.</td></tr>
+<tr><td>C02</td><td>Cost &amp; Pricing</td><td>Oceanfront</td><td>Residents should be able to park free at their own beach because they already pay taxes toward the garages.</td><td>City later adopted $50 resident voucher (approved Dec. 9, 2025).</td></tr>
+<tr><td>C03</td><td>Cost &amp; Pricing</td><td>Oceanfront</td><td>Oceanfront development has cut available parking and pushed up prices in private lots.</td><td>City says it has no authority over private-lot pricing.</td></tr>
+<tr><td>C04</td><td>Cost &amp; Pricing</td><td>Oceanfront</td><td>Long-time resident says he has paid 'a million dollars' in parking fees over the years.</td><td></td></tr>
+<tr><td>C05</td><td>Cost &amp; Pricing</td><td>Oceanfront</td><td>2026 package did not end the cost debate: resident rate removed, monthly rates raised, progressive hourly rates charge more for longer stays.</td><td>City says progressive rates encourage turnover for businesses.</td></tr>
+<tr><td>C06</td><td>Program Access</td><td>Oceanfront</td><td>Voucher process friction: 11,961 applications, 3,153 denied for inadequate documentation (26% denial rate).</td><td>Applications reviewed by city staff; approved vouchers loaded to HONK app.</td></tr>
+<tr><td>C07</td><td>Counterpoint</td><td>Oceanfront</td><td>Out-of-town visitor found Oceanfront parking rates reasonable.</td><td></td></tr>
+<tr><td>C08</td><td>Supply</td><td>Oceanfront</td><td>Association calls for 600 new public spaces between 17th and 21st streets by mid-2026 and 600 more by mid-2027.</td><td>City disputes supply is short.</td></tr>
+<tr><td>C09</td><td>Construction</td><td>Atlantic Park</td><td>Surf park construction: city stood to lose 500+ Oceanfront spaces (19th St lots).</td><td>City reconsidered a zoning rule to allow temporary lots.</td></tr>
+<tr><td>C10</td><td>Supply</td><td>Oceanfront</td><td>City concedes summer crowds leave fewer spaces for residents.</td><td></td></tr>
+<tr><td>C11</td><td>Overflow</td><td>Chic's Beach</td><td>Visitors fill narrow streets. Fire chief warned large apparatus need room. Nearby lots charge high prices, pushing people onto streets.</td><td>City said it would step up enforcement.</td></tr>
+<tr><td>C12</td><td>Overflow</td><td>Shore Drive</td><td>2014: resident regularly sees people parking where they shouldn't.</td><td></td></tr>
+<tr><td>C13</td><td>Overflow</td><td>Sandbridge</td><td>Residents battling crowded side streets as the city changed public parking; safety concerns.</td><td></td></tr>
+<tr><td>C14</td><td>Ticketing</td><td>Oceanfront</td><td>City parking staff issued 10,500+ summer tickets in 2025 vs. ~6,400 in 2024.</td><td>City blamed new gateless garages tied to Atlantic Park.</td></tr>
+<tr><td>C15</td><td>Ticketing</td><td>Oceanfront</td><td>Resident ticketed ($20) after stepping out ~5 minutes to check the waves.</td><td></td></tr>
+<tr><td>C16</td><td>Ticketing</td><td>Oceanfront</td><td>Frequent visitor called the ticket count excessive.</td><td></td></tr>
+<tr><td>C17</td><td>Ticketing</td><td>8th St</td><td>During free off-season, four cars towed after a sign's no-parking hours were not visible.</td><td>City said sign had been tampered with; promised reimbursement.</td></tr>
+<tr><td>C18</td><td>Ticketing</td><td>Residential</td><td>When fines doubled from $35 to $70, beachgoers still parked in reserved resident spaces because the fine was cheaper than private lots.</td><td></td></tr>
+<tr><td>C19</td><td>Overflow</td><td>Cavalier Shores</td><td>Residents asked to extend temporary permit program; hotel and construction workers take on-street spaces.</td><td>Contractor said workers are told to find parking on their own.</td></tr>
+<tr><td>C20</td><td>Overflow</td><td>North End</td><td>Some homeowners posted unauthorized 'no parking' signs; city called it a constant yearly battle.</td><td></td></tr>
+<tr><td>C21</td><td>Events</td><td>Oceanfront</td><td>2026 event season draws 10,000+ people/day; city warned garages would be at capacity for Memorial Day, Jackalope Fest, sand soccer, July 4.</td><td>Advice: carpool, ride share, bus, or park farther out.</td></tr>
+<tr><td>C22</td><td>Events</td><td>Oceanfront</td><td>July 4 weekend is one of the busiest for towing companies in the resort area.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C23</td><td>Supply</td><td>Atlantic Park</td><td>Councilman: Atlantic Park's two taxpayer-funded decks ($44M+) did not fully replace the ~900 spaces lost.</td><td>Development Authority issued RFP for new parking structure at 19th St.</td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C24</td><td>Construction</td><td>Atlantic Park</td><td>Resident worried construction workers and employees would overwhelm residential streets.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C25</td><td>Cost &amp; Pricing</td><td>Convention Ctr</td><td>Planned paid parking at Convention and Sports Centers drew pushback; postponed in March 2026.</td><td>City will use voucher data; decision ~March 2027.</td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C26</td><td>Program Access</td><td>Oceanfront</td><td>A month after paid parking began, ~9,000 had applied for the voucher (~4,000 approved); many residents still unaware.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C27</td><td>Cost &amp; Pricing</td><td>Oceanfront</td><td>Regular visitor says paying to park is his biggest frustration; costs add up quickly.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C28</td><td>Cost &amp; Pricing</td><td>Private lots</td><td>Private Oceanfront garages set their own prices; city has no authority over private pricing.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C29</td><td>Workers</td><td>Neighborhoods</td><td>Workers complained after employee permit rose from $25/year to $20/month; city later cut cost by 50%.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C30</td><td>Overflow</td><td>Neighborhoods</td><td>Resident said employers, not residents, should provide worker parking.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C31</td><td>Events</td><td>Oceanfront</td><td>Before Something in the Water festival, business owners worried where attendees would park and how workers would reach jobs.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C32</td><td>Construction</td><td>17th St</td><td>$30M road project widening Virginia Beach Blvd / 17th St would remove parking spaces for businesses.</td><td>Project manager planned one-on-one meetings.</td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C33</td><td>Overflow</td><td>Sandbridge</td><td>Petition (1,000+ signatures) asks city to stop expanding public parking onto private property. Narrow streets become one-way; concern about emergency access.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C34</td><td>Payment</td><td>Citywide</td><td>City official said cashiering at lots causes long lines and 45-minute delays. Proposal: flat $4 rate with validation for locals.</td><td></td></tr>
+<tr style="background:color-mix(in srgb,var(--teal) 8%,transparent)"><td>C35</td><td>Ticketing</td><td>Oceanfront</td><td>Residents and business owners fed up after a towing company towed cars from lots where businesses gave permission during the Santa Race.</td><td></td></tr>
+</tbody></table>
+<p class="small muted">Green-highlighted rows (C23–C35) were added in research, not in the original plan document.</p>
+</div>
+</details>
+
+<h3 class="sh">Western Bayfront Parking Study comments</h3>
+<p>14 comments from the city's online engagement map (Chic's Beach, Baylake Beach, Ocean Park), read from screenshots on Dec. 1, 2026. Wording is paraphrased. The survey was hosted on PublicCoordinate, open until Dec. 11, 2026.</p>
+<p class="small muted">Managed by Public Works / Traffic Engineering, not Parking Management. 4 of 14 comments flagged safety or emergency-access concerns.</p>
+
+<table class="stack"><thead><tr><th>ID</th><th>Date</th><th>Summary</th><th>Issue</th><th>Safety</th></tr></thead><tbody>
+<tr><td>W01</td><td>11/16</td><td>People park on private lawns to drop off passengers; some stay for long stretches.</td><td>Overflow</td><td></td></tr>
+<tr><td>W02</td><td>11/16</td><td>Agrees: vehicles occupy space for long periods, slowing traffic in and out of the neighborhood.</td><td>Overflow</td><td></td></tr>
+<tr><td>W03</td><td>11/16</td><td>Nonresident cars on steep yard areas gouged the ground, exposed a buried FiOS line. Verizon had to re-bury it.</td><td>Overflow</td><td>Yes</td></tr>
+<tr><td>W04</td><td>11/16</td><td>Says the area gets overcrowded too easily.</td><td>Overflow</td><td></td></tr>
+<tr><td>W05</td><td>11/17</td><td>Visitor says parking has always been hard; suggests two city garages could serve beach parking and ease tension.</td><td>Supply</td><td></td></tr>
+<tr><td>W06</td><td>11/18</td><td>A restaurant of this size does not have enough parking; patrons park on streets not suited to curb parking.</td><td>Overflow</td><td></td></tr>
+<tr><td>W07</td><td>11/18</td><td>Stopped going to American Brew after the city began charging; a 50+ capacity restaurant has only ~11 close-in spaces.</td><td>Cost</td><td></td></tr>
+<tr><td>W08</td><td>11/18</td><td>Boat trailers make u-turns despite signs, park in the street, and have pulled down overhead power lines.</td><td>Overflow</td><td>Yes</td></tr>
+<tr><td>W09</td><td>11/18</td><td>Illegal parking is rarely enforced; would need constant ticketing Memorial Day through Labor Day; emergency vehicles need clear roads.</td><td>Enforcement</td><td>Yes</td></tr>
+<tr><td>W10</td><td>11/18</td><td>Some homeowners have planted in the right-of-way to stop parking on grass, reducing available parking.</td><td>Enforcement</td><td></td></tr>
+<tr><td>W11</td><td>11/18</td><td>In summer, people waiting for spots back up traffic and block driveways; frustrated drivers speed through.</td><td>Overflow</td><td></td></tr>
+<tr><td>W12</td><td>11/19</td><td>Illegal parking is constant; a fire truck or ambulance could not get past some vehicles in summer.</td><td>Overflow</td><td>Yes</td></tr>
+<tr><td>W13</td><td>11/26</td><td>Resident of Lookout Rd objects to adding parking; area packed in summer, getting in and out very difficult.</td><td>Overflow</td><td></td></tr>
+<tr><td>W14</td><td>11/27</td><td>Junk cars left for months at the Lee/Fentress intersection, making it hard to enter or exit the street.</td><td>Enforcement</td><td></td></tr>
+</tbody></table>
+
+<h3 class="sh">Near-term supply changes</h3>
+<p class="small muted">Week 1, Day 5 deliverable (draft from public sources). Confirm with Parking Management and Planning before sign-off.</p>
+<table class="stack"><thead><tr><th>Item</th><th>Spaces</th><th>Effect</th><th>Detail</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>Atlantic Park property: public spaces lost</td><td>~900</td><td>Loss</td><td>Councilman says the two taxpayer-funded decks ($44M+) did not fully replace the ~900 spaces; many deck spaces go to Atlantic Park businesses, residents, and retailers.</td><td>Medium</td></tr>
+<tr><td>Atlantic Park: spaces city stood to lose (2023)</td><td>500+</td><td>Overlap</td><td>19th St lots at Pacific Ave. Likely part of the ~900 above.</td><td>Low</td></tr>
+<tr><td>19th St &amp; Parks Ave: existing surface lot</td><td>109</td><td>Loss when built</td><td>City-owned lot serving Convention Center, Sports Center, Vibe District; 1.73 acres. Replaced by the garage.</td><td>High</td></tr>
+<tr><td>19th St &amp; Parks Ave garage (low est.)</td><td>859</td><td>Gain (proposed)</td><td>WAVY: replaces the lot with 859 new spaces plus retail; extends Parks Ave to 18th St.</td><td>Medium</td></tr>
+<tr><td>19th St &amp; Parks Ave garage (high est.)</td><td>950+</td><td>Gain (proposed)</td><td>WTKR: 'more than 950' spaces. Gap from 859 may reflect design changes.</td><td>Medium</td></tr>
+<tr><td>35th St garage (Hyatt Place site): public spaces</td><td>200</td><td>Gain (proposed)</td><td>348 total spaces, 148 reserved for hotel. Status unknown.</td><td>Low</td></tr>
+</tbody></table>
+
+<table class="stack" style="margin-top:16px"><thead><tr><th>Calculated measure</th><th>Value</th></tr></thead><tbody>
+<tr><td>Net public gain, 19th St garage (low)</td><td>750</td></tr>
+<tr><td>Net public gain, 19th St garage (high)</td><td>841</td></tr>
+<tr><td>Pipeline net gain incl. 35th St (low)</td><td>950</td></tr>
+<tr><td>Pipeline net gain incl. 35th St (high)</td><td>1,041</td></tr>
+<tr><td>Low pipeline gain as % of city garage + lot spaces</td><td>53%</td></tr>
+<tr><td>Pipeline gain (low) minus ~900 lost on Atlantic Park</td><td>50</td></tr>
+</tbody></table>
+
+<h3 class="sh">Timeline</h3>
+<table class="stack"><thead><tr><th>Event</th><th>Date</th><th>Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Atlantic Park construction threatens 19th St lots</td><td>2023</td><td>Happened</td><td>City stood to lose 500+ spaces; mayor acknowledged need for quick fix.</td></tr>
+<tr><td>Council approves resident voucher and progressive pricing</td><td>Dec. 9, 2025</td><td>Happened</td><td></td></tr>
+<tr><td>Paid parking at Convention and Sports Centers postponed</td><td>Mar. 4, 2026</td><td>Happened</td><td>City said voucher and usage data will inform later decisions.</td></tr>
+<tr><td>Voucher plan begins</td><td>Apr. 1, 2026</td><td>Happened</td><td></td></tr>
+<tr><td>City selects preferred proposal for 19th &amp; Parks garage</td><td>Spring 2026</td><td>Happened</td><td>From third-party summary of Nov. 12 hearing.</td></tr>
+<tr><td>Council authorizes pre-development work on the garage</td><td>May 19, 2026</td><td>Happened</td><td>No contract award at that meeting.</td></tr>
+<tr><td>Planning Commission hearing covers the garage</td><td>Nov. 12, 2026</td><td>Happened</td><td></td></tr>
+<tr><td>City decision on 19th St deck and area parking</td><td>~Mar. 2027</td><td>Expected</td><td>Stated in March 2026 reporting; may shift.</td></tr>
+</tbody></table>
+
+<h3 class="sh">Comparison cities</h3>
+<table class="stack"><thead><tr><th>City</th><th>Takeaway for Virginia Beach</th></tr></thead><tbody>
+<tr><td>Ocean City, MD</td><td>Distinguishes ocean-block pricing from downtown; moved fully to app-based payment (kiosks removed town-wide). Rates are seasonal with special-event surcharges. Free park-and-ride with shuttle serves the west side (700+ spaces, every 20 min in summer).</td></tr>
+<tr><td>Wilmington, NC</td><td>Similar mid-Atlantic family-vacation market. 2,600+ on-street meters and 3,346 off-street downtown spaces. Downtown/riverfront system (beaches are in separate towns), so treat as a parking-management comparison.</td></tr>
+<tr><td>Myrtle Beach, SC</td><td>Likely the closest demographic match. Beach-access spaces $3/hour or $15/day; $50 seven-day visitor pass and resident decals. Year-round paid parking began Nov. 2023 but free winter parking returned for Nov. 2025–Feb. 2026.</td></tr>
+<tr><td>Charleston, SC</td><td>Large festival calendar like Virginia Beach. Garages $1 per 20 min with $24 daily max; metered lots $3/hour with two-hour limit. Free DASH shuttle links garages to destinations. Hospitality Worker Parking Pilot ($15 permit).</td></tr>
+</tbody></table>
+
+<h3 class="sh">Best practices from peer cities</h3>
+<p class="small muted">'Successful' means established or adopted by the city; outcome data were found for few of them. Complaint IDs refer to the complaint log above (C) and Western Bayfront comments (W).</p>
+
+<details class="smat" open>
+<summary>Full best practices table (10 practices)</summary>
+<div class="sdoc">
+<table class="stack"><thead><tr><th>City</th><th>What they do</th><th>How VB could use it</th><th>Addresses</th><th>Evidence</th><th>Effort</th></tr></thead><tbody>
+<tr><td>Ocean City (park-and-ride)</td><td>700+ free spaces with free seasonal shuttle (every 20 min, 6am–2am). $4 ride-all-day pass for special events. On big event weekends, town closes some lots to public parking.</td><td>Pilot event-day park-and-ride from Convention Center / Sports Center lots (~2,430 sensor-monitored spaces). Flat all-day shuttle pass.</td><td>C21, C31</td><td>Long-running; relied on for 2026 events. No ridership data.</td><td>Med-High</td></tr>
+<tr><td>Ocean City (event pricing)</td><td>Ocean-block rates vary by season and day. 2026 resolution designates specific event dates with enhanced rates and penalties.</td><td>Add published event-date calendar with higher rates and matching signage, so surges are priced in advance.</td><td>C05, C14, C17, C21</td><td>In use for 2026. No revenue data.</td><td>Low-Med</td></tr>
+<tr><td>Ocean City (trailers)</td><td>No trailer/oversized-vehicle parking on any street or public lot May–Oct without a permit.</td><td>Add wayfinding and no-street-trailer rule on affected blocks near boat ramps.</td><td>W08, C11</td><td>Rule in place. No compliance data.</td><td>Low-Med</td></tr>
+<tr><td>Myrtle Beach (resident decal)</td><td>Free decal for residents with vehicle registration and city property tax paid. $50 seven-day visitor pass.</td><td>Test whether VB's vehicle registration or property tax records could pre-verify voucher applicants (current 26% denial rate).</td><td>C06, C26</td><td>Established. No statistics.</td><td>Medium</td></tr>
+<tr><td>N. Myrtle Beach (plate as permit)</td><td>Dropped decals in 2022: license plate is the digital permit, checked with LPR. Paid season Mar.–Oct., free after hours.</td><td>Enroll resident plates once a year to remove per-visit steps and reduce wrong-payment tickets.</td><td>C06, C15, C26</td><td>In use since 2022, renewed 2026.</td><td>Med-High</td></tr>
+<tr><td>Myrtle Beach (season policy)</td><td>Year-round paid parking began Nov. 2023, but free winter parking returned Nov. 2025.</td><td>Use occupancy data before changing season dates. Cautionary example: policy reversed within ~2 years.</td><td>C17, C25</td><td>Cautionary.</td><td>Low</td></tr>
+<tr><td>Charleston (evening flat rates)</td><td>$7 flat fee after 3pm, $5 after 5pm. Free DASH shuttle links garages to destinations.</td><td>Test a flat evening rate at the garage with the most spare capacity on non-event nights.</td><td>C05, C28, W05</td><td>In use. No usage data.</td><td>Low</td></tr>
+<tr><td>Charleston (worker pilot)</td><td>Hospitality Worker Parking Pilot: $15 permit, first-come first-served.</td><td>Run employer-sponsored pilot (employer applies, flat fee, assigned garage or remote lot with shuttle).</td><td>C19, C29, C30, C31</td><td>Pilot; results not found.</td><td>Medium</td></tr>
+<tr><td>Wilmington (residential-block pilot)</td><td>12-month pilot starting Jan. 2027: non-permit drivers pay $7/hour on 11 residential blocks. Permit program since 1996.</td><td>Try time-limited test on overflow streets (Chic's Beach, Sandbridge, North End). Engage residents first — Sandbridge petitioned against expanding public parking.</td><td>C11, C13, C33, W01–W03</td><td>Not yet started (Jan. 2027).</td><td>High</td></tr>
+</tbody></table>
+</div>
+</details>
+
+<p style="margin-top:16px"><b>Where Virginia Beach already has an advantage:</b> Charleston relies on third-party apps to find open spaces. Virginia Beach already has real-time garage occupancy in VB Go and stall-level sensors in the new Oceanfront garage and convention-center lots.</p>
+
+<p><b>Suggested order:</b> (1) Low-cost changes first: pre-verified voucher eligibility, event-date price calendar, signage audit. (2) Pilots needing occupancy data: event-day park-and-ride, evening flat garage rate. (3) Longer-term: plate-based permits, residential-block pricing.</p>
+
+<h3 class="sh">Open items to reconcile</h3>
+<table class="stack"><thead><tr><th>#</th><th>Issue</th><th>Detail</th><th>Suggested action</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td>Garage capacity</td><td>Plan Background lists ~1,670 spaces; city statement cites 1,486. The gap (188) is the 25th St Garage: 344 itemized vs. ~532 implied by the headline.</td><td>Ask Parking Management which 25th St figure is current and whether 20th St and Baltic Ave. garages exist as city facilities.</td><td>In progress</td></tr>
+<tr><td>2</td><td>Rate structure</td><td>Plan Background describes flat $2/hour; city pages now describe progressive cumulative structure that began in 2026.</td><td>Confirm the live schedule; update Background and Week 3 audit scope.</td><td>Open</td></tr>
+<tr><td>3</td><td>Resident rate and time limits</td><td>Older city pages and signs may still show the $3 resident rate or three-hour on-street limit, both eliminated in 2026.</td><td>Audit signage and web pages for legacy rates.</td><td>Open</td></tr>
+<tr><td>4</td><td>Supply totals</td><td>The ~10,000-spot figure includes private/non-municipal supply; keep separate from ~1,800 city-owned spaces.</td><td>Label the two figures separately in the dataset.</td><td>Open</td></tr>
+<tr><td>5</td><td>Facility counts across sources</td><td>Another article cites 5 garages with 2,613 spaces, 358 lot spaces and 644 metered spaces. City statement cites 3 garages and 318 lot spaces.</td><td>Ask Parking Management for a facility-by-facility list with capacities and open dates.</td><td>Open</td></tr>
+</tbody></table>
+
+<h3 class="sh nonum">Assumptions and limits</h3>
+<ul style="font-size:14px;color:var(--tx2)">
+<li>Figures come from news reports and the RFP, not Parking Management records. Where sources disagree, both are shown.</li>
+<li>The ~900 and 500+ loss figures describe the same area and likely overlap. Only the ~900 is used in calculations.</li>
+<li>Only the 200 public spaces at 35th St are counted, not the 148 hotel-guest spaces.</li>
+<li>No completion dates were found for any proposed garage. Proposed gains are not current supply.</li>
+<li>The number of spaces in the two Atlantic Park decks was not found. Request it from Parking Management.</li>
+<li>Most sources were read as search excerpts or third-party summaries. Verify before quoting.</li>
+<li>Complaints are compiled from news and city sources, not a survey. Public complaint logs (VB311, ticket and tow data) are still to be pulled from the city.</li>
+<li>Free parking runs Nov. 1 – Mar. 31, so any December occupancy sample will understate summer demand.</li>
+</ul>
+
+<h3 class="sh">Sources</h3>
+
+<details class="smat">
+<summary>Plan document sources (P1–P16)</summary>
+<div class="sdoc">
+<table class="stack"><thead><tr><th>Ref</th><th>Title</th><th>Publisher</th><th>Date</th></tr></thead><tbody>
+<tr><td>P1</td><td><a href="https://www.wtkr.com/news/in-the-community/virginia-beach/vb-oceanfront-parking-violations-increased-this-summer" target="_blank" rel="noopener">VB Oceanfront parking violations increased this summer</a></td><td>WTKR</td><td>Oct. 2025</td></tr>
+<tr><td>P2</td><td><a href="https://virginiabeach.gov/connect/blog/resident-parking-voucher-plan-faqs" target="_blank" rel="noopener">Resident Parking Voucher Plan FAQs</a></td><td>City of Virginia Beach</td><td>May 21, 2026</td></tr>
+<tr><td>P3</td><td><a href="https://virginiabeach.gov/connect/blog/oceanfront-event-season-part1" target="_blank" rel="noopener">2026 Oceanfront Event Season</a></td><td>City of Virginia Beach</td><td>May 2026</td></tr>
+<tr><td>P4</td><td><a href="https://13newsnow.com/article/news/local/mycity/virginia-beach/virginia-beach-atlantic-parking-oceanfront/291-e72fd755-38e5-48c7-9239-20f952a3925a" target="_blank" rel="noopener">Parking sign fixed at Oceanfront after towing</a></td><td>13News Now</td><td>n/s</td></tr>
+<tr><td>P5</td><td><a href="https://13newsnow.com/article/news/local/mycity/virginia-beach/local-organization-pushes-virginia-beach-to-take-up-free-parking/291-5618b38b-6fd0-4b5d-a912-95b84e24ff5c" target="_blank" rel="noopener">Local organization pushes free parking</a></td><td>13News Now</td><td>2024</td></tr>
+<tr><td>P6</td><td><a href="https://digital-release.wavy.com/?p=2478017" target="_blank" rel="noopener">Atlantic Avenue Association parking plan / City statement on supply</a></td><td>WAVY</td><td>2024</td></tr>
+<tr><td>P7</td><td><a href="https://wtkr.com/news/in-the-community/virginia-beach/free-temporary-parking-coming-to-virginia-beach-oceanfront" target="_blank" rel="noopener">Free temporary parking coming to the Oceanfront</a></td><td>WTKR</td><td>Nov. 2024</td></tr>
+<tr><td>P8</td><td><a href="https://www.wtkr.com/news/in-the-community/virginia-beach/virginia-beach-considers-50-in-free-oceanfront-parking-for-residents" target="_blank" rel="noopener">Virginia Beach considers $50 in free Oceanfront parking</a></td><td>WTKR</td><td>Nov./Dec. 2025</td></tr>
+<tr><td>P9</td><td><a href="https://wtkr.com/news/in-the-community/virginia-beach/chics-beach-residents-worried-about-overcrowded-visitor-road-parking" target="_blank" rel="noopener">Chic's Beach residents worried about overcrowded parking</a></td><td>WTKR</td><td>n/s</td></tr>
+<tr><td>P10</td><td><a href="https://www.wtkr.com/2014/08/20/parking-along-virginia-beachs-shore-drive-a-hot-topic" target="_blank" rel="noopener">Shore Drive parking (2014)</a></td><td>WTKR</td><td>Aug. 2014</td></tr>
+<tr><td>P11</td><td><a href="https://www.wtkr.com/news/sandbridge-residents-battle-crowded-side-streets-as-city-changes-public-parking" target="_blank" rel="noopener">Sandbridge residents and crowded side streets</a></td><td>WTKR</td><td>n/s</td></tr>
+<tr><td>P12</td><td><a href="https://wtkr.com/2013/10/15/certain-oceanfront-parking-fines-doubled" target="_blank" rel="noopener">Certain Oceanfront parking fines doubled (2013)</a></td><td>WTKR</td><td>Oct. 2013</td></tr>
+<tr><td>P13</td><td><a href="https://wtvr.com/2017/07/21/va-beach-residents-putting-up-illegal-no-parking-signs" target="_blank" rel="noopener">Illegal "no parking" signs (2017)</a></td><td>WTVR / WTKR</td><td>July 2017</td></tr>
+<tr><td>P14</td><td><a href="https://www.pressreader.com/usa/daily-press/20230413/281612424688262" target="_blank" rel="noopener">Virginia Beach has a parking problem (2023)</a></td><td>Daily Press</td><td>Apr. 2023</td></tr>
+<tr><td>P15</td><td><a href="https://www.pressreader.com/usa/daily-press/20210303/281586653331675" target="_blank" rel="noopener">Cavalier Shores parking (2021)</a></td><td>Daily Press</td><td>Mar. 2021</td></tr>
+<tr><td>P16</td><td><a href="https://www.yahoo.com/news/rules-towed-virginia-beach-oceanfront-161500975.html" target="_blank" rel="noopener">Follow the rules or get towed at the Oceanfront</a></td><td>Yahoo News</td><td>n/s</td></tr>
+</tbody></table>
+</div>
+</details>
+
+<details class="smat">
+<summary>Plan document background sources (B1–B14)</summary>
+<div class="sdoc">
+<table class="stack"><thead><tr><th>Ref</th><th>Title</th><th>URL</th></tr></thead><tbody>
+<tr><td>B1 [1]</td><td>City of Virginia Beach: Resort Area Parking</td><td><a href="https://pw.virginiabeach.gov/parking/resort-area-parking" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B2 [2]</td><td>WTKR: Council approves progressive pricing, $50 parking vouchers</td><td><a href="https://www.wtkr.com/news/in-the-community/virginia-beach/vb-city-council-approves-progressive-pricing-50-parking-vouchers-for-residents" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B3 [3]</td><td>WHRO: Virginia Beach may offer vouchers for free resort parking</td><td><a href="https://www.whro.org/local-government/2025-12-02/virginia-beach-may-offer-vouchers-for-free-resort-parking-to-residents" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B4 [4]</td><td>WAVY: City statement on Oceanfront parking supply</td><td><a href="https://digital-release.wavy.com/?p=2478017" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B5 [5]</td><td>Ocean City, MD: Where to Park</td><td><a href="https://www.oceancity.com/parking/" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B6 [6]</td><td>Ocean City: App-based parking for 2026 season</td><td><a href="https://www.oceancity.com/?p=193930" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B7 [7]</td><td>Coast TV: Ocean City to phase out parking kiosks</td><td><a href="https://www.coasttv.com/news/update-ocean-city-to-phase-out-parking-kiosks/article_2bebd176-b7d4-11ef-9608-f7884c518d91.html" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B8 [8]</td><td>Town of Ocean City: Parking information (park-and-ride)</td><td><a href="https://oceancitymd.gov/oc/?p=3347" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B9 [9]</td><td>City of Wilmington, NC: Parking</td><td><a href="https://www.wilmingtonnc.gov/Services/Parking" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B10 [10]</td><td>Visit Myrtle Beach: Parking</td><td><a href="https://www.visitmyrtlebeach.com/plan/maps-transportation/parking" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B11 [11]</td><td>Sun News: Free parking in Myrtle Beach set to end</td><td><a href="https://www.aol.com/articles/free-parking-myrtle-beach-set-100000892.html" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B12 [12]</td><td>City of Charleston: Where to Park</td><td><a href="https://charleston-sc.gov/1025/Where-to-Park" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B13 [13]</td><td>Charleston Today: Mobile parking app services</td><td><a href="https://chstoday.6amcity.com/charleston-sc-mobile-parking-app-services" target="_blank" rel="noopener">Link</a></td></tr>
+<tr><td>B14 [14]</td><td>City of Virginia Beach: Resident Parking Voucher Plan FAQs</td><td><a href="https://virginiabeach.gov/connect/blog/resident-parking-voucher-plan-faqs" target="_blank" rel="noopener">Link</a></td></tr>
+</tbody></table>
+</div>
+</details>
+
+<details class="smat">
+<summary>Added in research (N1–N40)</summary>
+<div class="sdoc">
+<table class="stack"><thead><tr><th>Ref</th><th>Title</th><th>Publisher</th><th>Date</th></tr></thead><tbody>
+<tr><td>N1</td><td><a href="https://www.wtkr.com/news/in-the-community/virginia-beach/9-000-apply-in-first-month-of-vb-50-parking-voucher-program" target="_blank" rel="noopener">9,000 apply in first month of VB $50 voucher program</a></td><td>WTKR</td><td>2026</td></tr>
+<tr><td>N2</td><td><a href="https://www.yahoo.com/news/articles/paid-parking-plan-postponed-vb-215230240.html" target="_blank" rel="noopener">Paid parking plan postponed for VB convention, sports centers</a></td><td>WAVY via Yahoo</td><td>2026</td></tr>
+<tr><td>N3</td><td><a href="https://www.whro.org/2026-03-04/virginia-beach-holds-off-on-charging-for-parking-at-convention-and-sports-centers" target="_blank" rel="noopener">VB holds off on charging for parking at convention and sports centers</a></td><td>WHRO</td><td>Mar. 4, 2026</td></tr>
+<tr><td>N4</td><td><a href="https://www.yahoo.com/news/articles/virginia-beach-seeks-parking-solutions-015017072.html" target="_blank" rel="noopener">Virginia Beach looking to add more Oceanfront parking</a></td><td>WAVY via Yahoo</td><td>n/s</td></tr>
+<tr><td>N5</td><td><a href="https://wydaily.com/local/2019/07/10/private-parking-garages-on-the-oceanfront-can-charge-whatever-they-want/" target="_blank" rel="noopener">Private parking garages can charge whatever they want</a></td><td>Southside Daily</td><td>July 2019</td></tr>
+<tr><td>N6</td><td><a href="https://www.wtkr.com/2016/03/08/parking-at-the-oceanfront-is-getting-more-expensive-for-some-people" target="_blank" rel="noopener">Cost of parking increases for some at VB Oceanfront</a></td><td>WTKR</td><td>Mar. 2016</td></tr>
+<tr><td>N7</td><td><a href="https://wydaily.com/story/2016/04/20/employee-parking-at-oceanfront-now-50-percent-cheaper/" target="_blank" rel="noopener">Employee parking at Oceanfront now 50% cheaper</a></td><td>Southside Daily</td><td>Apr. 2016</td></tr>
+<tr><td>N8</td><td><a href="https://13newsnow.com/article/news/local/mycity/virginia-beach/optimism-but-also-an-age-old-concern-where-will-everyone-park-at-the-oceanfront-during-the-pharrell-thing/291-8b237897-3908-4d6c-aecc-c437ee556391" target="_blank" rel="noopener">Where will everyone park (Something in the Water)</a></td><td>13News Now</td><td>Mar. 2019</td></tr>
+<tr><td>N9</td><td><a href="https://www.pressreader.com/usa/daily-press/20210325/281552293637109" target="_blank" rel="noopener">Road project concerns VB business owners</a></td><td>Daily Press</td><td>Mar. 2021</td></tr>
+<tr><td>N10</td><td><a href="https://13newsnow.com/article/news/local/mycity/virginia-beach/side-streets-impassable-in-sandbridge-residents-fed-up/291-56426f30-cf27-43ba-aaf4-4d352eeb60b5" target="_blank" rel="noopener">Side streets impassable in Sandbridge</a></td><td>13News Now</td><td>n/s</td></tr>
+<tr><td>N11</td><td><a href="https://www.change.org/p/virginia-beach-city-council-sandbridge-beach-no-cars-in-our-yards" target="_blank" rel="noopener">Petition: Sandbridge Beach, No Cars in Our Yards</a></td><td>Change.org</td><td>n/s</td></tr>
+<tr><td>N12</td><td><a href="https://www.wavy.com/news/local-news/virginia-beach/virginia-beach-looking-to-overhaul-oceanfront-and-sandbridge-parking-fees-validate-limited-parking-for-locals/amp/" target="_blank" rel="noopener">VB looking to overhaul Oceanfront and Sandbridge parking fees</a></td><td>WAVY</td><td>n/s</td></tr>
+<tr><td>N13</td><td><a href="https://wydaily.com/local-news/2017/07/20/parking-wars-clashing-opinions-on-virginia-beachs-north-end-nws/" target="_blank" rel="noopener">Parking wars, clashing opinions on VB's North End</a></td><td>Southside Daily</td><td>July 2017</td></tr>
+<tr><td>N14</td><td><a href="https://www.wtkr.com/2014/12/21/residents-and-business-owners-fed-up-with-virginia-beach-towing-company" target="_blank" rel="noopener">Residents and business owners fed up with VB towing company</a></td><td>WTKR</td><td>Dec. 2014</td></tr>
+<tr><td>N17</td><td><a href="https://www.yesvirginiabeach.com/_assets/Documents/Resources/rfp/RFP-For-Structured-Public-Parking-at-19th-and-Parks.pdf" target="_blank" rel="noopener">RFP: Public structured parking at 19th St and Parks Ave</a></td><td>VB Development Authority</td><td>2025</td></tr>
+<tr><td>N18</td><td><a href="https://www.wtkr.com/news/in-the-community/virginia-beach/proposed-oceanfront-garage-would-replace-100-spaces-with-nearly-1-000" target="_blank" rel="noopener">Proposed Oceanfront garage would replace 100 spaces with ~1,000</a></td><td>WTKR</td><td>n/s</td></tr>
+<tr><td>N19</td><td><a href="https://www.wavy.com/news/local-news/virginia-beach/new-parking-garage-with-retail-space-planned-for-virginia-beach-oceanfront/amp/" target="_blank" rel="noopener">New parking garage with retail planned for VB Oceanfront (859 spaces)</a></td><td>WAVY</td><td>n/s</td></tr>
+<tr><td>N23</td><td><a href="https://engage.publiccoordinate.com/en/project/western-bayfront-parking-study" target="_blank" rel="noopener">Western Bayfront Parking Study (engagement map)</a></td><td>City of VB / PublicCoordinate</td><td>Nov. 2026</td></tr>
+<tr><td>N24</td><td><a href="https://pw.virginiabeach.gov/parking/resort-area-parking/parking-garages" target="_blank" rel="noopener">Resort Area Parking Garages page</a></td><td>City of VB Public Works</td><td>Dec. 3, 2026</td></tr>
+<tr><td>N25</td><td><a href="https://pw.virginiabeach.gov/parking/resort-area-parking" target="_blank" rel="noopener">Resort Area Parking page</a></td><td>City of VB Public Works</td><td>Dec. 3, 2026</td></tr>
+<tr><td>N26</td><td><a href="https://campbellr1.github.io/vb-parking-map/" target="_blank" rel="noopener">Virginia Beach Parking Map (group member's tool)</a></td><td>Group member</td><td>Nov. 12, 2026</td></tr>
+<tr><td>N27</td><td><a href="https://oceancitymd.gov/oc/?p=21851" target="_blank" rel="noopener">West Ocean City Park-n-Ride</a></td><td>Town of Ocean City</td><td>n/s</td></tr>
+<tr><td>N28</td><td><a href="https://oceancitymd.gov/oc/?p=83710" target="_blank" rel="noopener">Air Show travel advisory (Resolution 2026-10)</a></td><td>Town of Ocean City</td><td>June 2026</td></tr>
+<tr><td>N29</td><td><a href="https://visitmarylandscoast.org/stories/post/parking-info-to-know" target="_blank" rel="noopener">Parking info to know (shuttle, trailer parking)</a></td><td>Visit Maryland's Coast</td><td>n/s</td></tr>
+<tr><td>N30</td><td><a href="https://www.oceancity.com/parking" target="_blank" rel="noopener">Parking in Ocean City guide</a></td><td>OceanCity.com</td><td>2026</td></tr>
+<tr><td>N31</td><td><a href="https://cityofmyrtlebeach.com/services/parking_meters/" target="_blank" rel="noopener">Parking Meters &amp; Non-Resident Decal Options</a></td><td>City of Myrtle Beach</td><td>n/s</td></tr>
+<tr><td>N32</td><td><a href="https://www.aol.com/articles/free-parking-myrtle-beach-set-100000892.html" target="_blank" rel="noopener">Free parking in Myrtle Beach set to end</a></td><td>Sun News</td><td>Early 2026</td></tr>
+<tr><td>N33</td><td><a href="https://nmb.us/545/Parking-Registration-Information" target="_blank" rel="noopener">Parking Registration (license plate as permit)</a></td><td>City of N. Myrtle Beach</td><td>2026</td></tr>
+<tr><td>N34</td><td><a href="https://www.charleston-sc.gov/3138/Hospitality-Worker-Parking-Pilot-Program" target="_blank" rel="noopener">Hospitality Worker Parking Pilot Program</a></td><td>City of Charleston</td><td>n/s</td></tr>
+<tr><td>N35</td><td><a href="https://charleston-sc.gov/1025/Where-to-Park" target="_blank" rel="noopener">Where to Park (evening flat rates)</a></td><td>City of Charleston</td><td>n/s</td></tr>
+<tr><td>N36</td><td><a href="https://charleston-sc.gov/150/Residential-Parking-Decals" target="_blank" rel="noopener">Residential Parking Permits (plate scan)</a></td><td>City of Charleston</td><td>n/s</td></tr>
+<tr><td>N37</td><td><a href="https://www.charlestoncvb.com/travel-support/parking/" target="_blank" rel="noopener">Parking (free DASH shuttle)</a></td><td>Charleston Area CVB</td><td>n/s</td></tr>
+<tr><td>N38</td><td><a href="https://www.wilmingtonnc.gov/Connect-With-Us/Read-the-Latest-News/Downtown-Parking-Pilot" target="_blank" rel="noopener">Downtown Parking Pilot: What's Changing</a></td><td>City of Wilmington</td><td>Nov. 2026</td></tr>
+<tr><td>N39</td><td><a href="https://www.wect.com/2026/11/18/wilmington-approves-downtown-parking-pilot-with-7-hourly-rate-residential-blocks/" target="_blank" rel="noopener">Wilmington approves parking pilot with $7 hourly rate</a></td><td>WECT</td><td>Nov. 18, 2026</td></tr>
+<tr><td>N40</td><td><a href="https://www.wilmingtonnc.gov/Services/Parking" target="_blank" rel="noopener">Parking (residential permits, first hour free)</a></td><td>City of Wilmington</td><td>n/s</td></tr>
+</tbody></table>
+</div>
+</details>
+
+</div></section>
+
+<section class="band ch page" id="stakeholders"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Stakeholder engagement</b><br>Authors: Kaylee Matteis, Campbell Raney, Grace Thrower, and Calum Girard</div>
+<h2>Stakeholder engagement</h2>
+</div></div>
+
+<h3 class="sh">Objective</h3>
+<p>Surface concerns and priorities from residents, businesses, and internal departments before committing to solutions.</p>
+<p><b>Key deliverables:</b> Draft resident survey (10 and 48 questions), engagement materials, and stakeholder map.</p>
+
+<h3 class="sh">Stakeholder map</h3>
+<table class="stack"><thead><tr><th>Stakeholder group</th><th>Why they matter</th><th>How we engage</th></tr></thead><tbody>
+<tr><td>Parking Management; Public Works / Traffic Engineering</td><td>Own the data, enforcement and signage that any fix depends on.</td><td>Internal kickoff (Day 2)</td></tr>
+<tr><td>Transportation Planning; HRT liaison</td><td>Link near-term fixes to regional transit and shuttle options.</td><td>Internal kickoff (Day 2)</td></tr>
+<tr><td>Communications/PIO; Finance</td><td>Message consistency; parking runs as an enterprise fund, so revenue effects matter.</td><td>Internal kickoff (Day 2)</td></tr>
+<tr><td>Oceanfront business owners and hoteliers</td><td>Customer and employee parking, deliveries, event-day impacts, construction effects.</td><td>Listening session (Day 4)</td></tr>
+<tr><td>Business and civic associations</td><td>Have publicly pressed for more parking and resident-friendly options.</td><td>Invited to Day 4 session</td></tr>
+<tr><td>Virginia Beach residents (voucher and permit holders)</td><td>Direct users of the new voucher and Seasonal Permit programs.</td><td>Listening session (Day 5) and survey</td></tr>
+<tr><td>Private garage/lot operators; event organizers</td><td>Set competing prices and drive peak-day demand.</td><td>Invite to Day 4; follow-up interviews</td></tr>
+<tr><td>Visitors and accessibility advocates</td><td>Least represented in resident sessions; accessible-parking users have specific rules.</td><td>Survey link at pilot sites; targeted outreach</td></tr>
+</tbody></table>
+
+<h3 class="sh">Session guide</h3>
+
+<p><b>Invitation text (template):</b></p>
+<blockquote style="border-left:3px solid var(--teal);padding-left:16px;color:var(--tx2);font-style:italic;margin:12px 0 20px">The City of Virginia Beach is gathering input on Oceanfront parking and mobility. We're holding short listening sessions to hear what is and isn't working before any changes are designed. Nothing has been decided. Please join us on [date/time/location], or share your input at [survey link].</blockquote>
+
+<p><b>Internal kickoff agenda (Day 2, 60 min):</b></p>
+<ol>
+<li>Purpose, scope and 10-week timeline</li>
+<li>Week 1 data pull: who provides what, and by when</li>
+<li>Atlantic Park construction timeline and expected supply impact</li>
+<li>Current rate structure and signage: what is live, and where legacy rates still appear</li>
+<li>Ground rules for public sessions: listen, record, avoid committing to outcomes</li>
+</ol>
+
+<p><b>Listening-session format (Days 4 &amp; 5, 75 min each):</b></p>
+<table class="stack"><thead><tr><th>Segment</th><th>Description</th><th>Minutes</th></tr></thead><tbody>
+<tr><td>Welcome and ground rules</td><td>Open the session; explain fact-finding purpose.</td><td>10</td></tr>
+<tr><td>Facilitated discussion</td><td>Use the audience question set.</td><td>45</td></tr>
+<tr><td>Open comments</td><td>Floor open to any participant.</td><td>15</td></tr>
+<tr><td>Next steps</td><td>Explain what happens with the input.</td><td>5</td></tr>
+</tbody></table>
+<p class="small muted">A note-taker records themes, not names, unless the participant agrees.</p>
+
+<p><b>Business owners and hoteliers (Day 4):</b></p>
+<ol>
+<li>Where do your customers and employees park, and what do they tell you about it?</li>
+<li>Which days, times or events are hardest? How has Atlantic Park construction changed things?</li>
+<li>How well do current rates and signage get communicated to your guests?</li>
+<li>What would help most: real-time availability, remote lots with shuttles, validation, other?</li>
+</ol>
+
+<p><b>Residents (Day 5):</b></p>
+<ol>
+<li>How has your Oceanfront use changed since the $50 voucher and new rates began?</li>
+<li>What stops you from visiting, or from using the voucher or Seasonal Permit?</li>
+<li>Where do you park when the garages or lots are full, and what happens in nearby neighborhoods?</li>
+<li>Which sources do you trust for rates and availability (signs, city site, apps)?</li>
+</ol>
+
+<h3 class="sh">Resident survey (10 questions)</h3>
+<p class="small muted">Day 3 draft, approximately 5 minutes.</p>
+<ol class="sq">
+<li>Do you live in Virginia Beach, work in the Resort Area, or own a business there?</li>
+<li>How often did you visit the Oceanfront in the past 12 months?</li>
+<li>Did you apply for the $50 resident parking voucher?</li>
+<li>If yes: how easy was registration, did you use the full amount, and where did you use it? If no: what stopped you?</li>
+<li>Do you hold a $100 Seasonal Parking Permit? Does unlimited surface-lot re-entry fit how you park?</li>
+<li>At peak times, about how long does it take you to find a space, and where do you usually end up parking?</li>
+<li>Where do you look for rate and availability information? Has any sign or webpage been confusing?</li>
+<li>Rank your top frustrations: cost, finding a space, distance, signage, payment, neighborhood overflow.</li>
+<li>Which improvements would you use: real-time availability signs, shuttle from remote lots, bike/scooter share, other?</li>
+<li>Open comment, plus optional ZIP code for geographic analysis.</li>
+</ol>
+
+<h3 class="sh">Expanded survey instrument (48 questions)</h3>
+<p class="small muted">For in-person or virtual use. Organized by audience.</p>
+
+<details class="smat" open>
+<summary>Full 48-question instrument</summary>
+<div class="sdoc">
+
+<p class="ql"><b>Core questions (everyone)</b></p>
+<ol class="sq">
+<li>Which best describes you? (Virginia Beach resident / Oceanfront business owner or employee / visitor / event organizer or operator)</li>
+<li>How often did you park in the resort area in the past 12 months? (Weekly or more / a few times a month / a few times a year / not at all)</li>
+<li>When do you usually park there? (Weekday / weekend / event weekends / off-season)</li>
+<li>How easy is it to find parking? (5-point scale, very easy to very difficult)</li>
+<li>How long does it usually take to find a space? (Under 5 min / 5–15 / 15–30 / over 30 / I go elsewhere instead)</li>
+<li>How reasonable are current prices? (5-point scale)</li>
+<li>How clear are the signs, time limits and payment instructions? (5-point scale)</li>
+<li>In the past 12 months, have you been ticketed or towed at the Oceanfront? (Ticket / towed / both / neither)</li>
+<li>If so, what was the main cause? (Unclear sign / confusion paying, e.g. gateless garages / overstayed / app or payment problem / other)</li>
+<li>Have parking problems made you skip or shorten a trip to the Oceanfront? (Never / occasionally / often)</li>
+<li>What one change would improve parking most? (Open text)</li>
+</ol>
+
+<p class="ql"><b>Residents (voucher and permit holders)</b></p>
+<ol class="sq" start="12">
+<li>Did you apply for the $50 resident voucher? (Approved / denied / still waiting / didn't apply / didn't know about it)</li>
+<li>How easy was the application? What, if anything, was hard? (5-point scale + open text)</li>
+<li>Did you use the HONK app to apply the voucher? How easy was it? (5-point scale)</li>
+<li>How long did the $50 last? (One visit / a few visits / most of the year / not used yet)</li>
+<li>Would you pay $25 for a reload? (Yes / no / depends)</li>
+<li>Do you hold a Seasonal Permit or neighborhood permit? How well does it meet your needs? (5-point scale)</li>
+<li>Which 2026 changes affect you most? (Loss of the resident rate / higher monthly garage rates / progressive hourly pricing / app-based payment / none)</li>
+<li>How often do visitors or workers park on your street? (Never to daily)</li>
+<li>Which would help most? (Free or discounted resident parking / more public spaces / better enforcement / shuttles or transit / permit zones / other)</li>
+</ol>
+
+<p class="ql"><b>Visitors and accessibility advocates</b></p>
+<ol class="sq" start="21">
+<li>How did you get to the Oceanfront? (Drove / ride share / bus or shuttle / bike or walk / other)</li>
+<li>Did you know where to park before you arrived? (Yes, used an app or website / yes, from experience / no)</li>
+<li>Do you use accessible parking (placard or plate)? (Yes / no / travel with someone who does)</li>
+<li>If yes: How easy was it to find an accessible space near your destination? (5-point scale)</li>
+<li>Were accessible spaces available, clearly marked and on a usable route? What problems did you hit? (Open text)</li>
+<li>Could you use the payment options without difficulty? (Yes / no, because the app, a phone, a kiosk, or text-to-pay was a barrier)</li>
+<li>Would you use a park-and-ride or shuttle if it were available? (Yes / maybe / no, and why)</li>
+</ol>
+
+<p class="ql"><b>Business owners and hoteliers</b></p>
+<ol class="sq" start="28">
+<li>How does parking affect your customers' visits and your sales?</li>
+<li>Where do your employees park, and what does that cost them?</li>
+<li>How do deliveries and loading work, and what goes wrong?</li>
+<li>What changes during event weekends and construction?</li>
+<li>Have customers reported tickets or towing? What did they say?</li>
+<li>Do progressive rates help turnover in front of your business, or hurt it?</li>
+<li>What short-term fix would you ask for first?</li>
+</ol>
+
+<p class="ql"><b>Civic and business associations</b></p>
+<ol class="sq" start="35">
+<li>What parking outcome do your members most want in the next 12 months?</li>
+<li>Which of your earlier proposals still matter most?</li>
+<li>What would you support as a trade-off, such as paid resident reloads or time limits?</li>
+<li>How should the city report progress to your members?</li>
+</ol>
+
+<p class="ql"><b>Private operators and event organizers</b></p>
+<ol class="sq" start="39">
+<li>How do your prices compare with city rates, and how do you set them?</li>
+<li>When are your lots full, and what drives it?</li>
+<li>Would you coordinate event-day pricing, shared signage, or overflow options with the city?</li>
+<li>For organizers: where do you tell attendees to park, and what complaints do you hear?</li>
+<li>What data would you share to help plan peak days?</li>
+</ol>
+
+<p class="ql"><b>Internal staff</b></p>
+<ol class="sq" start="44">
+<li>Parking Management and Public Works: What ticket, sign-change and tow data can we get, and how current is it?</li>
+<li>Transportation Planning and HRT: Which shuttle or transit options could be piloted quickly?</li>
+<li>Communications: What is the approved plain-language description of the new rates and voucher?</li>
+<li>Finance: How much revenue change can the enterprise fund absorb from any near-term fix?</li>
+</ol>
+
+<p class="ql"><b>Closing</b></p>
+<ol class="sq" start="48">
+<li>Can we contact you for a follow-up? (Optional email)</li>
+</ol>
+
+</div>
+</details>
+
+</div></section>
+
+<!-- AUDIT -->
+<section class="band ch page" id="audit"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Parking Audit &amp; Benchmarking</b></div>
+<h2>New 2026 pricing speeds turnover on ordinary days, but on the Fourth of July visitors stay all day and the closest garages still fill</h2>
+<p class="meta2">Authors: Ava Krug, Owen McGrory, Isa Arango, and Madison Wall<br>November 3, 2026</p>
+</div></div>
+
+<h3 class="sh">Purpose</h3>
+<p>This memo has two objectives: (1) benchmark how comparable coastal destinations manage parking and transportation during peak tourism crowds, and (2) audit Virginia Beach's existing Oceanfront parking prices, parking inventory, and transit infrastructure to manage tourism demands from Memorial Day to Labor Day. Our research serves as the foundation for wider recommendations to improve the utilization of existing municipal infrastructure to respond to influx of tourism demands on parking.</p>
+
+<h3 class="sh">Bottom line</h3>
+<ul class="k">
+<li>Virginia Beach's new 2026 progressive rate system is built to speed up turnover on normal days, but on the Fourth of July most visitors arrive early and stay all day, so pricing alone does not keep the closest garages from filling.</li>
+<li>The strongest peer practice is Ocean City, MD's remote park-and-ride with an event shuttle. Virginia Beach already has the pieces (Convention Center/Sports Center lots and VB Wave trolley) but does not package them as a July 4th program.</li>
+<li>Peer cities also use location-tiered pricing (Wrightsville Beach, Myrtle Beach) and demand-based price adjustments (San Francisco) to push drivers toward under-used spaces.</li>
+</ul>
+
+<h3 class="sh">Background: the Fourth of July problem</h3>
+<p>The Oceanfront Stars &amp; Stripes Celebration is one of the city's largest single-day events. City officials estimated around 100,000 visitors over the holiday weekend in 2018<sup>[8]</sup>. In 2023, every city-owned lot and garage at the Oceanfront was full by roughly 5 p.m., and the city sent drivers to private lots near the Convention Center<sup>[5][21]</sup>. For 2026, the city's own event plan expected the 25th and 31st Street garages to hit capacity<sup>[7]</sup>.</p>
+<p>The city already uses several crowd-control tools on July 4th<sup>[6]</sup>:</p>
+<ul class="k">
+<li>Eastbound I-264 traffic may be turned around at Parks Avenue starting around 7 p.m.</li>
+<li>Atlantic Avenue closes to outbound traffic from about 15th to 25th Street after the fireworks.</li>
+<li>Resident permit-only parking near the Oceanfront is enforced 24 hours a day from July 2 (6 p.m.) to July 6 (6 a.m.).</li>
+<li>A Waze partnership and the VB Go app give drivers real-time traffic and parking information.</li>
+</ul>
+<p>Oceanfront parking runs as an enterprise fund, meaning it must pay for itself without property-tax support<sup>[1]</sup>. Any recommendation that cuts parking revenue needs a way to make it up.</p>
+
+<h3 class="sh">Comparison cities and why we chose them</h3>
+<p>We selected three coastal destinations facing similar challenges with seasonal tourism, peak parking demand, and traffic congestion, along with San Francisco as a supplementary case study of demand-responsive parking management. Although these cities differ in size and scale, each offers relevant practices for evaluating Virginia Beach's parking challenges.</p>
+<div class="scroll" data-title="Comparison cities"><table class="stack"><thead><tr><th>City</th><th>Why it's a useful comparison</th></tr></thead><tbody>
+<tr><td><b>Ocean City, MD</b></td><td>Mid-Atlantic beach resort with a single, highway-fed entry point and large July 4th crowds; runs a city-owned park-and-ride.</td></tr>
+<tr><td><b>Wrightsville Beach, NC</b></td><td>Regional beach town with about 1,800 managed spaces, tiered (premium vs. regular) pricing, and recent public data on how rate changes affected behavior.</td></tr>
+<tr><td><b>Myrtle Beach / North Myrtle Beach, SC</b></td><td>Large Southeast beach-tourism economy that prices oceanfront access higher than spaces farther away.</td></tr>
+<tr><td><b>San Francisco, CA (SFpark)</b></td><td>Not a beach town, but the most-studied U.S. example of demand-based parking pricing, with peer-reviewed results.</td></tr>
+</tbody></table></div>
+
+<h3 class="sh">Benchmarking findings</h3>
+<p><b>Peer case: Ocean City, Maryland.</b> For July 4, 2025, Ocean City charged $6/hour to park directly at its Inlet Lot near the beach and boardwalk, while offering free parking at its 700+ space West Ocean City Park &amp; Ride lot just outside the resort area, with a $4 all-day transit pass during major events to travel into Ocean City and back. Visitors can park without driving into the congested Ocean City resort area, then take the shuttle across. Its holiday communications also described limited parking and post-event delays. This is an operationally comparable coastal example, but does not establish a measured congestion reduction.<sup>[5]</sup></p>
+<div class="scroll" data-title="Peer strategies and fit for Virginia Beach"><table class="stack"><thead><tr><th>Strategy</th><th>City</th><th>How it works</th><th>Reported results</th><th>Fit for VB</th></tr></thead><tbody>
+<tr><td><b>Remote park-and-ride + event shuttle</b></td><td>Ocean City, MD</td><td>West Ocean City Park &amp; Ride offers 700+ free spaces west of the Route 50 bridge<sup>[12]</sup>. The shuttle is free most days; on July 4th weekend and other big events it costs $4 and doubles as an all-day bus pass<sup>[11]</sup>.</td><td>City warns of high rider demand on July 4th, showing the lot is heavily used as a release valve<sup>[13]</sup>.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--teal)"/></svg> <b>High.</b> VB has large inland lots (Convention Center/Sports Center) and existing trolley service.</td></tr>
+<tr><td><b>Splitting the crowd across two sites</b></td><td>Ocean City, MD</td><td>Runs two fireworks displays at the same time, at opposite ends of town<sup>[13]</sup>.</td><td>Spreads arrivals and departures between two areas instead of one.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> VB already has a second show at Mount Trashmore; could promote it harder.</td></tr>
+<tr><td><b>Tiered (premium) pricing</b></td><td>Wrightsville Beach, NC</td><td>About 541 of 1,800 spaces are 'premium' oceanfront spots priced higher than regular spaces<sup>[14]</sup>.</td><td>$7.9M in 2025 parking revenue. After daily rates rose to $30/$35, only 44,000 daily passes sold vs. 555,000 hourly sessions, so the town cut daily rates by $5 for 2026<sup>[15]</sup>.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--teal)"/></svg> <b>High.</b> Garages nearest 24th St. could carry a higher event rate.</td></tr>
+<tr><td><b>Real-time availability + plate-reader enforcement</b></td><td>Wrightsville Beach, NC</td><td>Adding a real-time parking availability map for 2026; uses license-plate recognition for enforcement<sup>[14][15]</sup>.</td><td>Aims to cut circling by sending drivers straight to open spaces.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15A7 7 0 0 0 8 1Z" fill="var(--teal)"/><path d="M8 1A7 7 0 0 1 15 8L8 8Z" fill="var(--teal)"/></svg> <b>Medium-High.</b> VB Go app provides parking availability; live garage counts on I-264 signs would extend it.</td></tr>
+<tr><td><b>Price gradient pushing drivers to lots</b></td><td>Myrtle Beach &amp; North Myrtle Beach, SC</td><td>Myrtle Beach charges $3/hr ($15 daily max) at oceanfront access points and $2/hr in other zones<sup>[16]</sup>. North Myrtle added $2/hr side-street parking to move people into oceanfront lots<sup>[17]</sup>.</td><td>Uses price differences to shift where drivers park.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> Similar logic could protect side streets near Atlantic Ave.</td></tr>
+<tr><td><b>Demand-based pricing</b></td><td>San Francisco, CA</td><td>Prices rise on full blocks and fall on empty ones to hold occupancy near 60-80%<sup>[18][19]</sup>.</td><td>Blocks in the target range rose 31%; time blocks were too full fell 16%; average meter price actually dropped slightly<sup>[18]</sup>. Cruising fell about 50% on the worst blocks<sup>[20]</sup>.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> Could improve parking availability, but high implementation costs and visitor frustration with fluctuating rates may limit feasibility.</td></tr>
+</tbody></table></div>
+
+<h3 class="sh">Existing public parking inventory</h3>
+<div class="fig memofig"><svg id="fig1" role="img" aria-label="Figure 1: schematic corridor diagram of municipal parking from Rudee Loop to 31st Street, performance parks at 17th, 24th and 30th Streets, and the fireworks barge near 24th Street"></svg></div>
+<p class="cap">Figure 1. Schematic corridor diagram, not a navigation map or to scale. Locations and capacity labels from City of Virginia Beach parking pages; event locations from June 30, 2026 city advisory. [1–3]</p>
+<table class="mini" data-title="Published municipal parking spaces"><thead><tr><th>Municipal facility</th><th class="n">Published spaces</th></tr></thead><tbody>
+<tr><td>9th Street Garage</td><td class="n">532</td></tr><tr><td>25th Street Garage</td><td class="n">344</td></tr><tr><td>31st Street Garage</td><td class="n">610</td></tr><tr><td>2nd Street Lot</td><td class="n">101</td></tr><tr><td>Rudee Loop Lot</td><td class="n">152</td></tr><tr><td>4th Street Lot</td><td class="n">65</td></tr>
+</tbody></table>
+<p class="cap">Sources: City parking garage and lot webpages [1–2]. These individually listed capacities sum to 1,804; do not treat that as a reconciled citywide inventory. The garage webpage separately describes more than 1,670 garage spaces, inconsistent with its three facility counts.</p>
+
+<h3 class="sh">Peak-pricing audit: Virginia Beach Oceanfront</h3>
+<p><b>Current rates (2026).</b> City Council approved a new progressive rate system in December 2025, effective April 1, 2026<sup>[1]</sup>:</p>
+<div class="scroll" data-title="Current Oceanfront parking rates (2026)"><table class="stack"><thead><tr><th>Location</th><th>Rate structure</th><th>Daily max</th></tr></thead><tbody>
+<tr><td>Municipal garages &amp; surface lots</td><td>$1 first hour, $2 second hour, $3/hr from hour 3 on</td><td class="nw">$24</td></tr>
+<tr><td>On-street meters</td><td>$1, $2, $3 for hours 1-3; $6/hr for hours 4-5; $7/hr for hours 6-7; $8/hr for 8+</td><td>None listed</td></tr>
+<tr><td>Residents</td><td>$50 free annual voucher (app-based); reload $50 for $25. Old $3-after-5 p.m. discount removed.</td><td>-</td></tr>
+</tbody></table></div>
+<p><b>Previous approach.</b> Before 2026, the city charged a flat $2/hr but switched to a daily flat rate during weekends and special events<sup>[3]</sup>, with peak maximums of $15 to $22<sup>[2]</sup>. For example, Memorial Day weekend 2023 used a $15 flat daily rate<sup>[4]</sup>.</p>
+<div class="scroll" data-title="Peer rate comparison"><table class="stack"><thead><tr><th>City</th><th>Prime-location rate</th><th>Daily cap / pass</th><th>Remote option</th></tr></thead><tbody>
+<tr><td>Virginia Beach (2026)</td><td>$1-$3/hr garages; up to $8/hr on-street</td><td>$24 garages</td><td>No packaged July 4th park-and-ride</td></tr>
+<tr><td>Ocean City, MD</td><td>n/a (park-and-ride focus)</td><td>$4 all-day bus pass</td><td>700+ free spaces + shuttle</td></tr>
+<tr><td>Wrightsville Beach, NC</td><td>$6/hr premium; $5/hr regular</td><td>$30 premium / $25 regular (2026)</td><td>None</td></tr>
+<tr><td>Myrtle Beach, SC</td><td>$3/hr oceanfront access</td><td>$15 (oceanfront access)</td><td>None</td></tr>
+</tbody></table></div>
+<div class="two" style="margin-top:8px">
+<div class="ex"><div class="exl">Figure 2</div>
+<div class="ext">A garage stay is capped at $24 by hour nine, so an all-day Fourth of July visitor faces a known, modest price</div>
+<div class="fig" style="min-height:300px"><svg id="px" role="img" aria-label="Cumulative cost by hours parked: garages reach the $24 cap at hour nine; on-street meters reach $56 at hour ten"></svg></div>
+<p class="cap">Cumulative cost calculated from the published 2026 hourly rates [1].</p>
+</div>
+<div class="ex"><div class="exl">Figure 3</div>
+<div class="ext">Virginia Beach's $24 cap sits mid-pack among peers, and it is the only one without a remote option</div>
+<div class="bars" style="margin-top:20px">
+<div class="bar"><span class="l">Wrightsville premium</span><span class="t"><i class="q" style="width:100%"></i></span><span class="v">$30</span></div>
+<div class="bar"><span class="l">Wrightsville regular</span><span class="t"><i class="q" style="width:83%"></i></span><span class="v">$25</span></div>
+<div class="bar"><span class="l"><b>Virginia Beach garages</b></span><span class="t"><i style="width:80%"></i></span><span class="v">$24</span></div>
+<div class="bar"><span class="l">Myrtle Beach oceanfront</span><span class="t"><i class="q" style="width:50%"></i></span><span class="v">$15</span></div>
+<div class="bar"><span class="l">Ocean City bus pass</span><span class="t"><i class="q" style="width:13%"></i></span><span class="v">$4</span></div>
+</div>
+<p class="cap">Daily maximum or all-day pass. Ocean City pairs its $4 event pass with 700+ free park-and-ride spaces. Myrtle Beach rates date from 2022.</p>
+</div>
+</div>
+<p><b>Audit findings</b></p>
+<ul class="k">
+<li><b>Pricing is tuned for turnover, not surge.</b> The progressive structure discourages long stays, but July 4th visitors stay from midday through the 9:30 p.m. fireworks. A $24 cap is a predictable cost for an all-day stay, so it does little to shift demand away from the closest garages.</li>
+<li><b>Event-day rate is unclear for 2026.</b> We could not confirm whether the old special-event flat rate still applies under the new system. Action: confirm with VB Parking Management.</li>
+<li><b>No location tiering.</b> Garages next to the fireworks site cost the same as garages farther away, unlike Wrightsville Beach's premium spaces or Myrtle Beach's price gradient.</li>
+<li><b>Remote parking is reactive.</b> In 2023, drivers were pointed to Convention Center-area lots only after the Oceanfront filled. Ocean City advertises its park-and-ride ahead of time as the default.</li>
+<li><b>Strengths to keep.</b> Resident permit protection, I-264 diversion, the Waze partnership, and the VB Go app are already in place and match peer practice.</li>
+</ul>
+
+<h3 class="sh">Existing mobility assets to build on</h3>
+<ul class="k">
+<li>VB Wave trolley (Hampton Roads Transit) carried more than 280,000 riders in summer 2025<sup>[9]</sup>.</li>
+<li>Freebee free ride-share pilot provided 91,951 rides in its first year (2022-23), about $5 per ride in city cost<sup>[10]</sup>. Current 2026 status should be confirmed.</li>
+</ul>
+
+<h3 class="sh">Best practices most transferable to Virginia Beach</h3>
+<ol class="k">
+<li><b>July 4th park-and-ride.</b> Use Convention Center/Sports Center lots as the advertised default, with a dedicated VB Wave or contracted shuttle loop to 17th, 24th, and 31st Streets. Model: Ocean City.</li>
+<li><b>Event-day tiered pricing.</b> Charge a higher flat event rate at garages closest to 24th St. and a low or free rate at remote lots, which also protects enterprise-fund revenue. Models: Wrightsville Beach, Myrtle Beach.</li>
+<li><b>Upstream real-time information.</b> Push live garage status to VB Go, Waze, and message signs on I-264 before drivers reach the Oceanfront. Models: Wrightsville Beach, SFpark.</li>
+<li><b>Promote the second site.</b> Market Mount Trashmore as a full alternative to split crowds. Model: Ocean City's two-site fireworks.</li>
+<li><b>Designated rideshare pickup and drop-off zones.</b> Evaluate whether clearly marked rideshare locations outside the busiest Oceanfront streets could reduce vehicle conflicts with pedestrians and improve post-fireworks traffic flow.</li>
+</ol>
+
+<h3 class="sh">Proposed KPIs and next steps</h3>
+<ul class="k">
+<li>Time each municipal garage reaches capacity (2023 baseline: about 5 p.m.)</li>
+<li>Peak occupancy by facility, with a 60-85% target for remote lots</li>
+<li>Park-and-ride boardings and shuttle wait times</li>
+<li>Parking citations and complaints in resident permit zones</li>
+<li>Whether the I-264 diversion is activated, and when</li>
+<li>Event-day parking revenue compared with prior years</li>
+</ul>
+<p>Design options: park-and-ride site selection and signage plan, tiered event rate proposal, and a pre-event communications plan.</p>
+
+<h3 class="sh">Limitations</h3>
+<p>Some figures are older (the 100,000-visitor estimate is from 2018; Myrtle Beach's oceanfront rates are from 2022) and should be updated if newer numbers are available. We did not find published July 4th occupancy counts for Virginia Beach; the baseline dataset should fill that gap.</p>
+
+
+<h3 class="sh nonum">Sources</h3>
+<div class="srcs"><ol>
+<li><a href="https://virginiabeach.gov/connect/blog/new-resident-oceanfront-parking-plan">City of Virginia Beach, Skip the Meter (Dec. 2025)</a></li>
+<li><a href="https://www.wtkr.com/news/in-the-community/virginia-beach/free-parking-period-ending-at-virginia-beach-oceanfront">WTKR, Free parking period ending</a></li>
+<li><a href="https://virginiabeach.gov/connect/news/new-webpage-provides-information-about-ongoing-oceanfront-construction-parking-updates">City of Virginia Beach, Construction and parking updates (2023)</a></li>
+<li><a href="https://digital-release.wavy.com/news/local-news/virginia-beach/vb-city-owned-parking-will-cost-flat-15-daily-rate-this-holiday-weekend/amp">WAVY, Flat $15 holiday rate (2023)</a></li>
+<li><a href="https://13newsnow.com/article/life/holidays/virginia-beach-oceanfront-independence-day-2023/291-6e4a7148-c165-48a0-846e-5cdf89c1014b">13News Now, Independence Day 2023 crowds</a></li>
+<li><a href="https://virginiabeach.gov/connect/blog/fourth-of-july-in-virginia-beach">City of Virginia Beach, Fourth of July 2026</a></li>
+<li><a href="https://virginiabeach.gov/connect/blog/oceanfront-event-season-part1">City of Virginia Beach, 2026 Oceanfront Event Season</a></li>
+<li><a href="https://wydaily.com/latest/local/2018/06/29/here-are-the-july-4-fireworks-shows-on-the-southside-and-some-traffic-info-you-need-to-know/">WYDaily, July 4 fireworks and traffic (2018)</a></li>
+<li><a href="https://www.wtkr.com/transportation/vb-wave-trolley-service-returns-to-virginia-beach-oceanfront-for-42nd-season">WTKR, VB Wave 42nd season</a></li>
+<li><a href="https://tronc-pilot-online-prod.cdn.arcpublishing.com/news/transportation/vp-nw-freebee-renewed-0518-20230520-ml36jo53vfeaxgwmxy6rrzig44-story.html">Virginian-Pilot, Freebee pilot renewed</a></li>
+<li><a href="https://oceancitymd.gov/oc/?p=16009">Town of Ocean City, West Ocean City Park-N-Ride</a></li>
+<li><a href="https://www.oceancity.com/?p=106803">OceanCity.com, Transportation options</a></li>
+<li><a href="https://oceancitymd.gov/oc/travel-advisory-july-4th-fireworks-celebrations-in-the-town-of-ocean-city-3/">Town of Ocean City, July 4th travel advisory (2025)</a></li>
+<li><a href="https://portcitydaily.com/latest-news/2025/01/10/daily-parking-rates-increase-at-wb-despite-some-aldermen-pushback-lifeguard-spots-safe/">Port City Daily, Wrightsville Beach rates (2025)</a></li>
+<li><a href="https://www.wect.com/2026/02/13/wrightsville-beach-lowers-parking-rates-adds-real-time-availability-system">WECT, Wrightsville lowers rates, adds real-time system (2026)</a></li>
+<li><a href="https://www.postandcourier.com/myrtle-beach/news/north-myrtle-beach-considers-parking-fee-hike-sc/article_6496125e-cf2a-11ee-a68c-9bf859d9848b.html">Post and Courier, Myrtle Beach rate summary</a></li>
+<li><a href="https://digital-release.wbtw.com/?p=192935">WBTW, North Myrtle Beach parking changes</a></li>
+<li><a href="https://www.urbanland.uli.org/infrastructure-transit/sfpark-solving-parking-traffic-problems-pricing">Urban Land Institute, SFpark</a></li>
+<li><a href="https://escholarship.org/uc/item/2h76j73j">Pierce and Shoup, Getting the Prices Right (2013)</a></li>
+<li><a href="https://walkerconsultants.com/less-circling-living/">Walker Consultants, Less Circling, More Living</a></li>
+<li><a href="https://digital-release.wavy.com/living-local/holidays/july-4th/parking-is-full-at-the-oceanfront/amp">WAVY, City-owned parking full (July 4, 2023)</a></li>
+</ol></div>
+</div></section>
+
+<!-- CH 4 KPIs -->
+<section class="band ch page" id="kpis"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Goals and KPIs</b><br>Authors: <span class="muted">to come</span></div>
+<h2>Goals and KPIs</h2>
+</div></div>
+<!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
+<div class="slot"><script type="text/markdown" class="md-src">
+This team's deliverable will be added here.
+</script></div>
+</div></section>
+
+<!-- CH 5 FIXES -->
+<section class="band ch page" id="fixes"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Short-term parking fixes</b><br>Authors: <span class="muted">to come</span></div>
+<h2>Short-term parking fixes</h2>
+</div></div>
+<!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
+<div class="slot"><script type="text/markdown" class="md-src">
+This team's deliverable will be added here.
+</script></div>
+</div></section>
+
+<!-- CH 6 MOBILITY -->
+<section class="band ch page" id="mobility"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Mobility and multimodal design</b><br>Authors: <span class="muted">to come</span></div>
+<h2>Mobility and multimodal design</h2>
+</div></div>
+<!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
+<div class="slot"><script type="text/markdown" class="md-src">
+This team's deliverable will be added here.
+</script></div>
+</div></section>
+
+<!-- WEEKS 7-10 -->
+<section class="band ch page" id="w7"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Policy and funding package</b><br>Authors: <span class="muted">to come</span></div>
+<h2>Policy and funding package</h2>
+</div></div>
+<!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
+<div class="slot"><script type="text/markdown" class="md-src">
+This team's deliverable will be added here.
+</script></div>
+</div></section>
+<section class="band ch page" id="w8"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Pilot launch</b><br>Authors: <span class="muted">to come</span></div>
+<h2>Pilot launch</h2>
+</div></div>
+<!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
+<div class="slot"><script type="text/markdown" class="md-src">
+This team's deliverable will be added here.
+</script></div>
+</div></section>
+<section class="band ch page" id="w9"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Communication and feedback</b><br>Authors: <span class="muted">to come</span></div>
+<h2>Communication and feedback</h2>
+</div></div>
+<!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
+<div class="slot"><script type="text/markdown" class="md-src">
+This team's deliverable will be added here.
+</script></div>
+</div></section>
+<section class="band ch page" id="w10"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Evaluation and roadmap</b><br>Authors: <span class="muted">to come</span></div>
+<h2>Evaluation and roadmap</h2>
+</div></div>
+<!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
+<div class="slot"><script type="text/markdown" class="md-src">
+This team's deliverable will be added here.
+</script></div>
+</div></section>
+
+<section class="band ch page" id="parkmap"><div class="wrap">
+<div class="chhead"><div>
+<div class="who"><b>Interactive parking map</b></div>
+<h2>55 public parking locations mapped against restaurant and retail activity</h2>
+</div></div>
+<div class="call"><b>This map was built by one of our teams.</b> It compares parking supply with restaurant and retail activity across 18 commercial areas. Filter by date and pass type, then sort by cost or capacity.<br><a href="https://campbellr1.github.io/vb-parking-map/" style="display:inline-block;margin-top:10px;font-weight:600;padding:10px 0;min-height:44px">Open the parking map →</a></div>
+</div></section>
+
+<section class="band page src-page" id="sources"><div class="wrap">
+<h2 style="margin-bottom:16px">Sources</h2>
+<h3 style="font-size:17px;margin:0 0 12px">Parking Audit &amp; Benchmarking memo</h3><div><ol>
+<li><a href="https://virginiabeach.gov/connect/blog/new-resident-oceanfront-parking-plan">City of Virginia Beach, Skip the Meter (Dec. 2025)</a></li>
+<li><a href="https://www.wtkr.com/news/in-the-community/virginia-beach/free-parking-period-ending-at-virginia-beach-oceanfront">WTKR, Free parking period ending</a></li>
+<li><a href="https://virginiabeach.gov/connect/news/new-webpage-provides-information-about-ongoing-oceanfront-construction-parking-updates">City of Virginia Beach, Construction and parking updates (2023)</a></li>
+<li><a href="https://digital-release.wavy.com/news/local-news/virginia-beach/vb-city-owned-parking-will-cost-flat-15-daily-rate-this-holiday-weekend/amp">WAVY, Flat $15 holiday rate (2023)</a></li>
+<li><a href="https://13newsnow.com/article/life/holidays/virginia-beach-oceanfront-independence-day-2023/291-6e4a7148-c165-48a0-846e-5cdf89c1014b">13News Now, Independence Day 2023 crowds</a></li>
+<li><a href="https://virginiabeach.gov/connect/blog/fourth-of-july-in-virginia-beach">City of Virginia Beach, Fourth of July 2026</a></li>
+<li><a href="https://virginiabeach.gov/connect/blog/oceanfront-event-season-part1">City of Virginia Beach, 2026 Oceanfront Event Season</a></li>
+<li><a href="https://wydaily.com/latest/local/2018/06/29/here-are-the-july-4-fireworks-shows-on-the-southside-and-some-traffic-info-you-need-to-know/">WYDaily, July 4 fireworks and traffic (2018)</a></li>
+<li><a href="https://www.wtkr.com/transportation/vb-wave-trolley-service-returns-to-virginia-beach-oceanfront-for-42nd-season">WTKR, VB Wave 42nd season</a></li>
+<li><a href="https://tronc-pilot-online-prod.cdn.arcpublishing.com/news/transportation/vp-nw-freebee-renewed-0518-20230520-ml36jo53vfeaxgwmxy6rrzig44-story.html">Virginian-Pilot, Freebee pilot renewed</a></li>
+<li><a href="https://oceancitymd.gov/oc/?p=16009">Town of Ocean City, West Ocean City Park-N-Ride</a></li>
+<li><a href="https://www.oceancity.com/?p=106803">OceanCity.com, Transportation options</a></li>
+<li><a href="https://oceancitymd.gov/oc/travel-advisory-july-4th-fireworks-celebrations-in-the-town-of-ocean-city-3/">Town of Ocean City, July 4th travel advisory (2025)</a></li>
+<li><a href="https://portcitydaily.com/latest-news/2025/01/10/daily-parking-rates-increase-at-wb-despite-some-aldermen-pushback-lifeguard-spots-safe/">Port City Daily, Wrightsville Beach rates (2025)</a></li>
+<li><a href="https://www.wect.com/2026/02/13/wrightsville-beach-lowers-parking-rates-adds-real-time-availability-system">WECT, Wrightsville lowers rates, adds real-time system (2026)</a></li>
+<li><a href="https://www.postandcourier.com/myrtle-beach/news/north-myrtle-beach-considers-parking-fee-hike-sc/article_6496125e-cf2a-11ee-a68c-9bf859d9848b.html">Post and Courier, Myrtle Beach rate summary</a></li>
+<li><a href="https://digital-release.wbtw.com/?p=192935">WBTW, North Myrtle Beach parking changes</a></li>
+<li><a href="https://www.urbanland.uli.org/infrastructure-transit/sfpark-solving-parking-traffic-problems-pricing">Urban Land Institute, SFpark</a></li>
+<li><a href="https://escholarship.org/uc/item/2h76j73j">Pierce and Shoup, Getting the Prices Right (2013)</a></li>
+<li><a href="https://walkerconsultants.com/less-circling-living/">Walker Consultants, Less Circling, More Living</a></li>
+<li><a href="https://digital-release.wavy.com/living-local/holidays/july-4th/parking-is-full-at-the-oceanfront/amp">WAVY, City-owned parking full (July 4, 2023)</a></li>
+</ol></div>
+</div></section>
+<div id="pn" class="band"></div>
+<footer class="band site"><div class="wrap"><p class="small" style="margin:0">MMS 450 Capstone Course Consulting Project, Fall 2026. Professor Veraldi.<br>This is a student consulting project and not an official City of Virginia Beach or Duke University site.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+{
+for(const t of document.querySelectorAll("script.md-src")){const d=document.createElement("div");d.className="md";const src=t.textContent.trim();if(window.marked){d.innerHTML=marked.parse(src)}else{d.style.whiteSpace="pre-wrap";d.textContent=src}t.after(d)}
+for(const tb of document.querySelectorAll(".md table"))tb.classList.add("stack");
+
+/* nav dropdowns */
+document.querySelectorAll('.ndrop').forEach(d=>{
+d.addEventListener('click',e=>{if(e.target.closest('.dd2'))return;e.stopPropagation();
+document.querySelectorAll('.ndrop.open').forEach(x=>{if(x!==d)x.classList.remove('open')});
+d.classList.toggle('open')})});
+document.addEventListener('click',()=>document.querySelectorAll('.ndrop.open').forEach(x=>x.classList.remove('open')));
+/* side contents */
+document.querySelectorAll("section.ch.page").forEach(sec=>{const w=sec.querySelector(".wrap"),hd=w.querySelector(".chhead");
+for(const h of w.querySelectorAll("h3"))if(!h.closest(".card,.cards,.tk,.call")&&!h.classList.contains("sh"))h.classList.add("sh");
+const hs=[...w.querySelectorAll("h3.sh")];if(!hs.length)return;
+const tc=document.createElement("nav");tc.className="sidenav";tc.setAttribute("aria-label","On this page");const mn=document.createElement("div");mn.className="main";
+let n=hd.nextSibling;while(n){const nx=n.nextSibling;mn.appendChild(n);n=nx}
+hs.forEach((h,i)=>{h.id=h.id||sec.id+"-"+(i+1)});
+tc.innerHTML="<p>Contents</p>"+(()=>{let c=0;return hs.map(h=>{const n=h.classList.contains('nonum')?'':(++c);return `<a href="#${sec.id}" data-t="${h.id}" data-n="${n}"><span class="sn">${n}</span><span class="sl">${h.textContent.replace(/^Fix \d · /,'')}</span></a>`}).join('')})();
+tc.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+const lay=document.createElement('div');lay.className='pglay';lay.append(mn,tc);w.appendChild(lay);
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tc.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===e.target.id;a.classList.toggle('on',on)});const mb=document.getElementById('mbar');if(mb){const ci=hs.findIndex(h=>h.id===e.target.id);if(ci>=0){mb.querySelector('.mn').textContent=hs[ci].textContent;mb.dataset.ci=ci;mb.dataset.sec=sec.id}}}})},{rootMargin:"-80px 0px -70% 0px"});hs.forEach(h=>io.observe(h))});
+/* memo Figure 1 */
+const f1=document.getElementById("fig1");
+const drawF1=()=>{const W=f1.clientWidth,H=f1.clientHeight;if(!W)return;const n=W<520;
+const top=58,bot=H-22,F={31:0,30.5:.025,30:.05,25:.2,24.5:.225,24:.25,17:.47,9:.7,4:.86,2:.93,0.4:1},y=s=>top+F[s]*(bot-top);
+const lx=n?44:62,gx=lx+(n?18:34),bw=W-(n?120:170),oc=W-(n?78:120);let o=`<rect width="${W}" height="${H}" fill="var(--sand)"/>`;
+o+=`<rect x="${oc}" y="0" width="${W-oc}" height="${H}" fill="light-dark(#d6ecf4,#0b3550)"/>`;
+o+=`<line x1="${bw+16}" x2="${bw+16}" y1="0" y2="${H}" stroke="var(--teal)" stroke-width="3"/>`;
+o+=`<text transform="translate(${bw+30} ${H/2}) rotate(-90)" text-anchor="middle" fill="var(--teal)" font-size="11">Boardwalk / beach</text>`;
+o+=`<text transform="translate(${W-(n?30:50)} ${H/2+40}) rotate(-90)" text-anchor="middle" font-weight="700" fill="var(--teal)" font-size="${n?13:16}">Atlantic Ocean</text>`;
+o+=`<text x="12" y="20" font-weight="700">North ↑</text>`;
+if(!n)o+=`<text x="90" y="20" font-size="12"><tspan fill="var(--navy)">■</tspan> Municipal parking   <tspan fill="#e08a2c">★</tspan> Performance parks   <tspan fill="#d9412b">★</tspan> Fireworks launch</text>`;
+const streets=[[31,"31st St"],[30,"30th St"],[25,"25th St"],[24,"24th St"],[17,"17th St"],[9,"9th St"],[4,"4th St"],[2,"2nd St"]];
+streets.forEach(([s,l])=>{o+=`<line x1="${lx}" x2="${bw}" y1="${y(s)}" y2="${y(s)}" stroke="var(--rule)"/><text x="${lx-6}" y="${y(s)+4}" text-anchor="end" font-size="11">${l}</text>`});
+const fac=[[30.5,"31st St Garage · 610"],[24.5,"25th St Garage · 344"],[9,"9th St Garage · 532"],[4,"4th St Lot · 65"],[2,"2nd St Lot · 101"],[0.4,"Rudee Loop Lot · 152"]];
+fac.forEach(([s,l])=>{const yy=y(s);o+=`<rect x="${gx-7}" y="${yy-7}" width="14" height="14" fill="var(--navy)"/><text x="${gx+14}" y="${yy+4}" font-size="12" font-weight="600">${l}</text>`});
+const star=(cx,cy,r,f)=>{let p="";for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;p+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${p}Z" fill="${f}" stroke="var(--ink)" stroke-width=".6"/>`};
+[30.5,24.5,17].forEach(s=>o+=star(bw-14,y(s),8,"#e08a2c"));
+const fx=(oc+W)/2-(n?14:6);o+=star(fx,y(24.5),10,"#d9412b");
+o+=`<text x="${fx}" y="${y(24.5)-30}" text-anchor="middle" fill="#d9412b" font-size="11">Fireworks barge</text><text x="${fx}" y="${y(24.5)-16}" text-anchor="middle" fill="#d9412b" font-size="11">near 24th St</text>`;
+f1.innerHTML=o};
+if(f1){const roF=new ResizeObserver(drawF1);roF.observe(f1)}
+/* expand tables and figures */
+const ov=document.createElement("div");ov.id="ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.innerHTML='<div class="pn"><div class="hd"><b id="ovt"></b><button class="x" aria-label="Close">×</button></div><div id="ovb"></div></div>';document.body.appendChild(ov);
+let lastBtn=null;const closeOv=()=>{ov.classList.remove("on");document.body.style.overflow="";if(lastBtn)lastBtn.focus()};
+ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest(".x"))closeOv()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("on"))closeOv()});
+const title=el=>{const ex=el.closest(".ex");if(ex&&ex.querySelector(".ext"))return ex.querySelector(".ext").textContent;let p=el.previousElementSibling;while(p){if(p.matches("h3.sh"))return p.textContent;if(p.matches("p")&&p.querySelector("b")&&p.textContent.trim()===p.querySelector("b").textContent.trim())return p.textContent.trim();p=p.previousElementSibling}const h=el.closest(".main")&&[...el.closest(".main").querySelectorAll("h3.sh")].filter(x=>x.compareDocumentPosition(el)&4).pop();return h?h.textContent:"Detail"};
+document.querySelectorAll(".main .scroll, .main table.mini, .main .fig").forEach(el=>{if(el.parentElement.closest(".scroll"))return;
+const b=document.createElement("button");b.className="xp";b.type="button";b.innerHTML='<span aria-hidden="true">⤢</span> Expand';
+if(el.classList.contains("fig")){el.before(b)}else{const sec=el.closest("section");sec._t=(sec._t||0)+1;const f=document.createElement("figure");f.className="tbl"+(el.querySelectorAll("th").length>3?" wide":"");const c=document.createElement("figcaption");const t=document.createElement("span");t.textContent=`Table ${sec._t}. ${el.dataset.title||title(el)}`;c.append(t,b);el.before(f);f.append(c,el);el.dataset.title=t.textContent}
+b.addEventListener("click",()=>{lastBtn=b;document.getElementById("ovt").textContent=el.dataset.title||title(el);const bd=document.getElementById("ovb");bd.innerHTML="";
+const sv=el.querySelector("svg");if(el.classList.contains("fig")&&sv){const c=sv.cloneNode(true);c.removeAttribute("id");c.setAttribute("viewBox",`0 0 ${sv.clientWidth} ${sv.clientHeight}`);c.style.position="static";bd.appendChild(c)}
+else{const c=el.cloneNode(true);c.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));c.querySelectorAll(".stack").forEach(t=>t.classList.remove("stack"));const w=document.createElement("div");w.className="scroll";w.appendChild(c);bd.appendChild(w)}
+ov.classList.add("on");document.body.style.overflow="hidden";ov.querySelector(".x").focus()})});
+/* mock map */
+const mm=document.getElementById("mockmap");if(mm){const seed=s=>{s=s*16807%2147483647;return s/2147483647};let sd=42;const r=()=>{sd=seed(sd);return sd};
+let o='<rect width="800" height="500" fill="light-dark(#dce6f0,#0c1e38)"/>';
+// coastline
+o+='<path d="M620 0 Q640 80 630 160 Q620 250 640 320 Q650 400 630 500 L800 500 L800 0Z" fill="light-dark(#b8d8e8,#0b3550)"/>';
+o+='<path d="M620 0 Q640 80 630 160 Q620 250 640 320 Q650 400 630 500" fill="none" stroke="var(--teal)" stroke-width="2"/>';
+// grid streets
+for(let y=40;y<500;y+=50)o+=`<line x1="60" x2="610" y1="${y}" y2="${y}" stroke="light-dark(#c8d4e0,#1a3050)" stroke-width=".6"/>`;
+for(let x=60;x<620;x+=60)o+=`<line x1="${x}" x2="${x}" y1="40" y2="480" stroke="light-dark(#c8d4e0,#1a3050)" stroke-width=".6"/>`;
+// f&b dots
+const fb=[[140,90],[180,140],[120,200],[200,260],[160,320],[240,180],[300,120],[340,220],[280,340],[400,160],[360,300],[440,260],[480,180],[500,310],[320,400],[180,420],[260,120],[420,380]];
+fb.forEach(([x,y])=>{const sz=4+r()*5;o+=`<circle cx="${x}" cy="${y}" r="${sz}" fill="#d94a2f" opacity=".7"/>`});
+// retail squares
+const rt=[[350,80],[400,100],[360,140],[480,90],[510,130]];
+rt.forEach(([x,y])=>{const sz=5+r()*4;o+=`<rect x="${x-sz/2}" y="${y-sz/2}" width="${sz}" height="${sz}" fill="var(--navy)" opacity=".7"/>`});
+// parking bars
+const pk=[[570,100,40],[570,200,55],[570,300,30],[570,370,25],[550,440,35],[450,440,20],[300,440,45]];
+pk.forEach(([x,y,h])=>o+=`<rect x="${x}" y="${y}" width="8" height="${h}" fill="var(--teal)" opacity=".8"/>`);
+// labels
+o+='<text x="680" y="250" fill="var(--teal)" font-size="14" font-weight="700" transform="rotate(-90 680 250)">Atlantic Ocean</text>';
+o+='<text x="100" y="30" fill="var(--muted)" font-size="11">Resort Area</text>';
+mm.innerHTML=o}
+/* mobile bar */
+const mbar=document.createElement('div');mbar.id='mbar';mbar.innerHTML='<button class="mp" aria-label="Previous section">↑</button><span class="mn"></span><button class="mp" aria-label="Next section">↓</button>';document.body.appendChild(mbar);
+mbar.addEventListener('click',e=>{const b=e.target.closest('.mp');if(!b)return;const sec=document.getElementById(mbar.dataset.sec);if(!sec)return;const hs=[...sec.querySelectorAll('h3.sh')];let ci=parseInt(mbar.dataset.ci||0);ci+=b.textContent==='↑'?-1:1;if(ci>=0&&ci<hs.length)hs[ci].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+/* router */
+const P=[["baseline", 1, "Parking baseline and complaints"], ["stakeholders", 2, "Stakeholder engagement"], ["audit", 3, "Parking Audit & Benchmarking"], ["kpis", 4, "Goals and KPIs"], ["fixes", 5, "Short-term parking fixes"], ["mobility", 6, "Mobility and multimodal design"], ["w7", 7, "Policy and funding package"], ["w8", 8, "Pilot launch"], ["w9", 9, "Communication and feedback"], ["w10", 10, "Evaluation and roadmap"], ["parkmap", "Interactive parking map"]],ids=P.map(p=>p[0]);
+const show=()=>{let h=location.hash.slice(1);const all=["home",...ids,"sources"];if(!all.includes(h))h=all.includes(h.replace(/^benchmarks$/,"audit"))?"audit":"home";
+document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.id===h));document.body.classList.toggle('home',h==='home');document.body.classList.toggle('sources',h==='sources');
+document.querySelectorAll("nav .scroll a").forEach(a=>{if(a.getAttribute("href")==="#"+h){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current")});
+const k=ids.indexOf(h),pn=document.getElementById("pn");
+if(k<0){pn.style.display="none"}else{pn.style.display="";const pr=k>0?P[k-1]:null,nx=k<P.length-1?P[k+1]:null;
+pn.innerHTML='<div class="wrap">'+(pr?`<a href="#${pr[0]}"><span>← Previous</span><b>${pr[2]}</b></a>`:'<a href="#home"><span>← Back to</span><b>Home</b></a>')+(nx?`<a class="nx" href="#${nx[0]}"><span>Next →</span><b>${nx[2]}</b></a>`:'<a class="nx" href="#sources"><span>Next →</span><b>Sources</b></a>')+'</div>';
+const sec=document.getElementById(h);if(!sec.querySelector(".crumb")){const c=document.createElement("div");c.className="crumb";c.innerHTML=`<a href="#home">← All team contributions</a><span>MMS 450 Final Project, Fall 2026</span>`;sec.querySelector(".wrap").prepend(c)}}
+window.scrollTo(0,0)};
+window.addEventListener("hashchange",show);show();
+/* Exhibit 5 benchmark matrix */
+const hb=f=>{const r=8,c=10;let p;if(f>=1)p=`<circle cx="${c}" cy="${c}" r="${r}" fill="currentColor"/>`;else{const a=f*2*Math.PI,x=c+r*Math.sin(a),y=c-r*Math.cos(a);p=`<path d="M${c} ${c}L${c} ${c-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x.toFixed(2)} ${y.toFixed(2)}Z" fill="currentColor"/>`}return `<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>${p}</svg>`};
+const bm=[
+["Remote park-and-ride with event shuttle","Ocean City, MD","700+ free spaces west of the Route 50 bridge; shuttle free most days, $4 all-day pass on July 4th weekend","City warns of high July 4th rider demand: the lot works as a release valve",1,"High","Large inland lots and existing trolley service"],
+["Splitting the crowd across two sites","Ocean City, MD","Two simultaneous fireworks displays at opposite ends of town","Spreads arrivals and departures",.5,"Medium","Second show at Mount Trashmore could be promoted harder"],
+["Tiered premium pricing","Wrightsville Beach, NC","About 541 of 1,800 spaces priced as premium oceanfront","$7.9M 2025 revenue; at $30/$35 daily only 44,000 passes sold vs. 555,000 hourly sessions, so daily rates were cut $5 for 2026",1,"High","Garages nearest 24th St. could carry an event rate"],
+["Real-time availability and plate readers","Wrightsville Beach, NC","Live availability map for 2026; license-plate enforcement","Aims to cut circling",.75,"Medium-high","VB Go plus live counts on I-264 signs"],
+["Price gradient toward lots","Myrtle Beach and North Myrtle, SC","$3/hr ($15 max) at oceanfront access vs. $2/hr elsewhere; $2/hr side streets push drivers into lots","Shifts where drivers park",.5,"Medium","Could protect side streets near Atlantic Ave."],
+["Demand-based pricing","San Francisco (SFpark)","Prices rise on full blocks, fall on empty ones, targeting 60–80% occupancy","In-target blocks up 31%; cruising down about 50% on worst blocks; average price fell slightly",.5,"Medium","Costly to run; fluctuating rates may frustrate visitors"]];
+const bmEl=document.getElementById('bm');if(bmEl)bmEl.innerHTML=bm.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="hb" style="color:var(--teal)">${hb(r[4])}${r[5]}</span><br><span class="small muted">${r[6]}</span></td></tr>`).join('');
+
+/* Exhibit 2 supply bars */
+const sup=[["Plan background (3 garages)",1670],["Garage webpage claim",1670],["City statement (3 garages)",1486],["Sum of 6 listed facilities",1804]];
+const sl=[["Plan background, 3 garages","~1,670",1670],["City statement, 3 garages","1,486",1486],["Six facility pages summed","1,804",1804],["Garages + lots, city statement","1,804",1804]];
+const rows=[["9th St garage",532],["31st St garage",610],["25th St garage",344],["Rudee Loop, 2nd and 4th St lots",318]];
+const mx=1804;
+const sbEl=document.getElementById('supBars');if(sbEl)sbEl.innerHTML=
+[["Three garages, per plan background","~1,670",1670,"q"],["Three garages, per city statement","1,486",1486,"q"],["Three garages, sum of facility pages","1,486",1486,""],["Garages + surface lots, facility pages","1,804",1804,""]]
+.map(r=>`<div class="bar"><span class="l">${r[0]}</span><span class="t"><i class="${r[3]}" style="width:${(r[2]/mx*100).toFixed(1)}%"></i></span><span class="v">${r[1]}</span></div>`).join('');
+
+/* Exhibit 1 corridor */
+const drawCor=cor=>{const W=cor.clientWidth,H=cor.clientHeight,n=W<560;
+const L=n?14:30,R=n?14:30,x=s=>L+(s/33)*(W-L-R);
+const yIn=H*.15,yAve=H*.5,yBw=H*.7,oc=H*.74;let o='';
+o+=`<defs><pattern id="hatch-${cor.id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#ff7a5c"/></pattern></defs>`;
+o+=`<rect x="0" y="${oc}" width="${W}" height="${H-oc}" fill="var(--sea)"/>`;
+o+=`<text class="onsea" x="${W-R}" y="${H-12}" text-anchor="end" fill-opacity=".8">Atlantic Ocean</text>`;
+o+=`<line x1="${L}" x2="${W-R}" y1="${yBw}" y2="${yBw}" stroke="#48c6d6" stroke-width="3"/>`;
+o+=`<text x="${L}" y="${yBw-8}">Boardwalk</text>`;
+o+=`<line x1="${L}" x2="${W-R}" y1="${yAve}" y2="${yAve}" stroke="var(--rule)" stroke-width="2"/>`;
+o+=`<text x="${x(n?13:14)}" y="${yAve-8}" text-anchor="middle" fill-opacity=".8">${n?'Atlantic Ave':'Atlantic Avenue'}</text>`;
+o+=`<text x="${W-R}" y="16" text-anchor="end">North →</text>`;
+[5,10,15,20,25,30].forEach(s=>{o+=`<line x1="${x(s)}" x2="${x(s)}" y1="${yAve-3}" y2="${yAve+3}" stroke="var(--muted)"/>`;if(!n||s%10==0)o+=`<text x="${x(s)}" y="${yAve+20}" text-anchor="middle" fill-opacity=".75">${s}${n?'':'th St'}</text>`});
+/* construction */
+o+=`<rect x="${x(18)}" y="${yAve-26}" width="${x(19.8)-x(18)}" height="24" fill="url(#hatch-${cor.id})"/>`;
+o+=`<text x="${x(18.9)}" y="${yAve+(n?40:42)}" text-anchor="middle" fill="#ff9a80">${n?'−500+ spaces':'Atlantic Park: 500+ spaces removed'}</text>`;
+/* garages */
+const wide=W>=1000,g=[[31,wide?"31st St garage":"31st St",610],[25,wide?"25th St garage":"25th St",344],[9,wide?"9th St garage":"9th St",532],[1.8,wide?"Rudee, 2nd and 4th St lots":"Rudee, 2nd, 4th",318]];
+g.forEach(([s,nm,v])=>{const z=Math.round(10+Math.sqrt(v)*.7),cx=x(s);o+=`<rect x="${cx-z/2}" y="${yAve-z-2}" width="${z}" height="${z}" fill="var(--ink)"/>`;
+const anc=s<4?'start':(s>30?'end':'middle'),tx=s<4?cx-z/2:(s>30?cx+z/2:cx);
+o+=`<text x="${tx}" y="${yAve-z-10}" text-anchor="${anc}" font-weight="600">${v.toLocaleString()}</text>`;
+if(!n)o+=`<text x="${tx}" y="${yAve-z-27}" text-anchor="${anc}" fill-opacity=".75">${nm}</text>`});
+/* inland lots */
+const bx=x(17),bw=x(22.5)-x(17);
+o+=`<rect x="${bx}" y="${yIn-16}" width="${bw}" height="34" fill="#48c6d6"/>`;
+o+=`<text x="${bx+bw/2}" y="${yIn+6}" text-anchor="middle" font-weight="600" fill="#0b2240" style="stroke:none">2,385</text>`;
+o+=`<text x="${bx-10}" y="${yIn-2}" text-anchor="end">${n?'Inland lots':'Convention and Sports Center lots'}</text>`;
+o+=`<text x="${bx-10}" y="${yIn+15}" text-anchor="end" fill-opacity=".75">${n?'~8 blocks':'about eight blocks from the beach'}</text>`;
+const ax=x(21.6);
+o+=`<path d="M${ax} ${yIn+20} L${ax} ${yAve-10}" stroke="#48c6d6" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/><path d="M${ax-6} ${yAve-18} L${ax} ${yAve-8} L${ax+6} ${yAve-18}" stroke="#48c6d6" stroke-width="2.5" fill="none"/>`;
+if(!n)o+=`<text x="${ax+10}" y="${yIn+40}">${wide?"Proposed shuttle, 17th–22nd St":"Proposed shuttle"}</text>`;
+/* stages + fireworks */
+const st=(cx,cy,r,f)=>{let p='';for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${p}Z" fill="${f}"/>`};
+[17,24,31].forEach(s=>o+=st(x(s),yBw,7,'var(--ink)'));
+if(!n)o+=`<text x="${x(17)+12}" y="${yBw+20}">Performance stages</text>`;
+const fy=oc+(H-oc)*.45;o+=st(x(24),fy,11,'#ff7a5c');
+{const ft=n?'Fireworks':'Fireworks barge near 24th St',fr=x(24)+16+ft.length*7.4>W-R;o+=`<text class="onsea" x="${fr?x(24)-16:x(24)+16}" y="${fy+5}" text-anchor="${fr?'end':'start'}">${ft}</text>`}
+cor.innerHTML=o};
+const roC=new ResizeObserver(es=>es.forEach(e=>drawCor(e.target)));["cor"].forEach(i=>{const e=document.getElementById(i);if(e)roC.observe(e)});
+
+/* Exhibit 4 pricing curve */
+const px=document.getElementById('px');
+const gar=[1,3,6,9,12,15,18,21,24,24],ons=[1,3,6,12,18,25,32,40,48,56];
+const drawPx=()=>{const W=px.clientWidth,H=px.clientHeight,n=W<520;
+const m={l:44,r:n?78:110,t:16,b:40};const X=h=>m.l+(h-1)/9*(W-m.l-m.r),Y=v=>H-m.b-v/60*(H-m.t-m.b);let o='';
+[0,20,40,60].forEach(v=>{o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill-opacity=".7">$${v}</text>`});
+for(let h=1;h<=10;h++)if(!n||h%2)o+=`<text x="${X(h)}" y="${H-m.b+20}" text-anchor="middle" fill-opacity=".7">${h}</text>`;
+o+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" fill-opacity=".7">Hours parked</text>`;
+const path=a=>a.map((v,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+o+=`<path d="${path(ons)}" fill="none" stroke="var(--muted)" stroke-width="2.5"/>`;
+o+=`<path d="${path(gar)}" fill="none" stroke="var(--teal)" stroke-width="3.5"/>`;
+o+=`<circle cx="${X(9)}" cy="${Y(24)}" r="5" fill="var(--teal)"/>`;
+o+=`<text x="${X(10)+8}" y="${Y(56)+4}">On-street $56</text>`;
+o+=`<text x="${X(10)+8}" y="${Y(24)+4}" font-weight="600" fill="var(--teal)">Garage $24</text>`;
+if(!n)o+=`<text x="${X(1)}" y="${Y(36)}" fill-opacity=".8">On-street rate doubles to $6/hr at hour 4</text>`;
+px.innerHTML=o};
+if(px){const roP=new ResizeObserver(drawPx);roP.observe(px)}
+
+/* complaint summary bar chart */
+const cc=document.getElementById('complaintChart');
+if(cc){
+const cats=['Cost & Pricing','Neighborhood\nOverflow','Enforcement\n& Ticketing','Availability\n& Supply','Events &\nPeak Season','Construction\nImpacts','Program\nAccess','Workers &\nEmployees','Payment &\nCongestion'];
+const plan=[6,5,5,2,2,1,1,0,0];
+const added=[3,2,1,1,1,2,1,1,1];
+const drawCC=()=>{
+const W=cc.clientWidth,H=280,ml=140,mr=20,mt=24,mb=50,cw=W-ml-mr,ch=H-mt-mb;
+const maxV=10,n=cats.length,bw=Math.min(28,cw/n*.38),gap=cw/n;
+let o=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">`;
+// grid lines
+for(let i=0;i<=maxV;i+=2){const y=mt+ch-ch*(i/maxV);o+=`<line x1="${ml}" y1="${y}" x2="${W-mr}" y2="${y}" stroke="#e0e0e0" stroke-width=".5"/>`;o+=`<text x="${ml-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#888">${i}</text>`}
+// bars
+cats.forEach((c,i)=>{
+const x=ml+gap*i+gap/2;
+const h1=ch*(plan[i]/maxV),h2=ch*(added[i]/maxV);
+const y1=mt+ch-h1;
+o+=`<rect x="${x-bw}" y="${y1}" width="${bw}" height="${h1}" rx="2" fill="#1e3a5f"/>`;
+o+=`<rect x="${x}" y="${mt+ch-h1-h2}" width="${bw}" height="${h2}" rx="2" fill="#3fb8af"/>`;
+// total label
+const total=plan[i]+added[i];
+if(total>0)o+=`<text x="${x}" y="${mt+ch-h1-h2-6}" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a5f">${total}</text>`;
+// category label
+const lines=c.split('\n');
+lines.forEach((ln,li)=>{o+=`<text x="${x}" y="${mt+ch+14+li*13}" text-anchor="middle" font-size="10" fill="#666">${ln}</text>`});
+});
+// legend
+o+=`<rect x="${ml}" y="2" width="12" height="12" rx="2" fill="#1e3a5f"/><text x="${ml+16}" y="12" font-size="11" fill="#444">From plan document (22)</text>`;
+o+=`<rect x="${ml+180}" y="2" width="12" height="12" rx="2" fill="#3fb8af"/><text x="${ml+196}" y="12" font-size="11" fill="#444">Added in research (13)</text>`;
+o+=`</svg>`;
+cc.innerHTML=o};
+drawCC();
+new ResizeObserver(drawCC).observe(cc);
+}
+}
+</script>
+</body>
+</html>
