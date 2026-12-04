@@ -27,7 +27,8 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;line-height:1.12
 h1{font-size:clamp(34px,4.6vw,52px)}
 h2{font-size:clamp(26px,3.2vw,38px)}
 h3{font-size:21px;margin-bottom:8px}
-p{margin:0 0 14px;max-width:68ch}
+p{margin:0 0 14px;max-width:64ch}
+ol.k,ul.k{max-width:64ch}
 a{color:var(--teal)}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
@@ -68,8 +69,17 @@ svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:va
 @media(max-width:600px){.kf div{border-right:0;padding-left:0;border-bottom:1px solid var(--rule)}}
 /* exhibit */
 .ex{margin:28px 0 8px}
+.ex.card{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:20px 24px 16px;margin:18px 0;box-shadow:none}
+/* audit memo always white */
+#audit{background:#fff!important;color:#0b1f45!important;--bg:#fff;--ink:#0b1f45;--muted:#55657a;--rule:#d6dde4;--sand:#f6f1e7;--navy:#215296}
+#audit a{color:var(--teal)}
+#audit .sidenav a{color:#0b1f45}
+#audit .sidenav a:hover{color:#215296}
+#audit .sidenav a.on{color:#215296;border-left-color:#215296}
+#audit th{background:var(--navy);color:#fff}
+/* no side accents on audit tables */
 .exl{font-size:14px;font-weight:600;color:var(--teal);margin-bottom:4px}
-.ext{font-family:Inter,system-ui,sans-serif;font-size:20px;font-weight:600;line-height:1.25;margin-bottom:14px;max-width:60ch}
+.ext{font-family:Inter,system-ui,sans-serif;font-size:18px;font-weight:600;line-height:1.25;margin-bottom:10px;max-width:60ch}
 .src{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
 /* summary */
 .scr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:28px}
@@ -108,10 +118,10 @@ td b{font-weight:600}
 /* bars */
 .bars{display:grid;gap:10px}
 .bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
-.bar .t{height:22px;background:var(--sand)}
+.bar .t{height:22px;background:#edf1f5}
 .bar .t i{display:block;height:100%;background:var(--teal)}
 .bar .t i.c{background:var(--coral)}
-.bar .t i.q{background:var(--rule)}
+.bar .t i.q{background:#94a3b8}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 @media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr) 4.5em}.bar .l{grid-column:1/-1}}
 .stackbar{display:flex;height:34px;margin:8px 0 6px}
@@ -184,9 +194,9 @@ footer.site{background:var(--navy);color:#dce7f5;padding-block:28px}
 .lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;border-left:2px solid var(--rule);font-size:14px}
 .toc p{margin:0 0 8px 14px;font-weight:600;color:var(--muted);font-size:13px}
-.toc a{display:block;padding:7px 10px 7px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--ink);text-decoration:none;line-height:1.3}
-.toc a:hover,.toc a:focus-visible{color:var(--teal);outline:none}
-.toc a.on{border-left-color:var(--teal);color:var(--teal);font-weight:600}
+.toc a{display:block;padding:7px 10px 7px 14px;margin-left:-2px;border-left:2px solid transparent;color:#0b1f45;text-decoration:none;line-height:1.3}
+.toc a:hover,.toc a:focus-visible{color:#215296;outline:none}
+.toc a.on{border-left-color:#215296;color:#215296;font-weight:600}
 h3.sh{font-size:clamp(24px,2.4vw,30px);margin:52px 0 16px;padding-top:22px;border-top:1px solid var(--rule);scroll-margin-top:72px}
 .main>h3.sh:first-child{margin-top:0;border-top:0;padding-top:0}
 .main{padding-bottom:24px}
@@ -219,7 +229,90 @@ h3.sh{font-size:20px;margin:38px 0 12px;padding-top:16px;color:var(--navy)}
 :root[data-theme=dark] h3.sh{color:var(--ink)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) h3.sh{color:var(--ink)}}
 .main>h3.sh::before{content:none}
+/* audit header */
+#audit .crumb{margin-bottom:4px}
+#audit.band{padding-top:clamp(24px,3vw,40px)}
+#audit .chhead{margin-bottom:8px}
+.memo-dl{background:none;border:1px solid #d6dde4;border-radius:6px;padding:6px 16px;font:inherit;font-size:13px;font-weight:600;color:#215296;cursor:pointer;transition:all .15s}
+.memo-dl:hover{background:#f0f5fa;border-color:#215296}
+/* memo hero photo */
+.memo-hero{margin:0;overflow:hidden;border-radius:4px}
+.memo-hero img{width:100%;height:clamp(120px,16vw,220px);object-fit:cover;display:block}
+/* memo hero responsive */
+@media(max-width:480px){
+.memo-hero img{height:120px}
+}
+/* audit headings — consistent rhythm */
+#audit h3.sh{font-family:Inter,system-ui,sans-serif;font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;color:#215296;border-top:0;margin:32px 0 14px;padding:16px 0 0;border-top:1px solid #e8ecf0;scroll-margin-top:80px}
+#audit .memo-body>h3.sh:first-child{margin-top:0;border-top:0;padding-top:0}
+/* bold text stays body color — only headings are navy */
+/* recommendation spacing */
+#audit ol.k>li{margin-bottom:14px;line-height:1.55}
+#audit ul.k>li{line-height:1.55}
+/* figure 4 stats — match stat-bar treatment */
+#audit .kf{border-top:0;background:#f1f5f9;border-radius:6px;padding:14px 18px;margin-top:16px;gap:0}
+#audit .kf div{border-right:0;padding:10px 16px 6px 0}
+#audit .kf div:first-child{padding-left:0}
+#audit .kf strong{font-size:clamp(22px,2.4vw,28px);font-weight:600;color:#1e3a5f}
+/* appendix — compact, rounded */
+#audit .smat{border:1px solid #e8ecf0;border-radius:6px;margin-top:8px;padding:0 16px}
+#audit .smat+.smat{margin-top:6px}
+#audit .smat summary{font-size:13px;padding:10px 0;min-height:36px}
+#audit .smat .sdoc{padding:0 0 14px}
+/* sources — tighter */
+#audit .srcs ol{font-size:12.5px;line-height:1.4}
+#audit .srcs li{margin-bottom:3px}
+/* (phase dividers removed) */
+/* editorial stat bar */
+.stat-bar{display:flex;gap:32px;margin:20px 0 28px;background:#f1f5f9;border-radius:6px;padding:20px 28px}
+.stat-bar .st{flex:1}
+.stat-bar .st .num{font-family:Inter,system-ui,sans-serif;font-size:clamp(24px,2.5vw,32px);font-weight:600;color:#1e3a5f;line-height:1;display:block}
+.stat-bar .st .lbl{font-size:12px;color:#64748b;display:block;margin-top:5px;line-height:1.3}
+@media(max-width:480px){.stat-bar{flex-direction:column;gap:16px;padding:16px 20px}}
+/* (timeline removed) */
+/* standardized figures — consistent card treatment */
+.fig-block,.fig-card{background:#fff;border:1px solid #dde2e7;border-radius:8px;padding:20px 24px 16px;margin:24px 0;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.fig-block .fig-num,.fig-card .fig-num{font-size:11px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
+.fig-block .fig-title,.fig-card .fig-title{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;margin:4px 0 12px;line-height:1.3;color:#0b1f45}
+.fig-block .fig-cap,.fig-card .fig-cap{font-size:12.5px;color:#64748b;margin-top:10px;line-height:1.4}
+.fig-block .fig-src,.fig-card .fig-src{font-size:11.5px;color:#94a3b8;margin-top:4px;font-style:italic}
+/* constrain figures to content width */
+#audit .two{max-width:100%}
+#audit .fig-block,#audit .fig-card{max-width:100%}
+/* peer city cards — side-by-side boxes */
+.peer-panel.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.peer-card{border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.peer-card img{width:100%;height:180px;object-fit:cover;display:block}
+.peer-info{padding:16px 20px 18px}
+.peer-loc{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+.peer-strat{font-size:16px;font-weight:700;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--rule);color:var(--ink)}
+.peer-stats{display:flex;gap:24px;margin-bottom:14px}
+.peer-stats .num{font-size:clamp(26px,2.6vw,34px);font-weight:700;color:var(--teal);line-height:1;display:block}
+.peer-stats .lbl{font-size:11px;color:#64748b;display:block;margin-top:4px}
+.peer-info p{margin:0 0 6px;font-size:14px}
+.peer-fit{background:#f1f5f9;border-radius:6px;padding:10px 14px;margin:10px 0 0;font-size:13px}
+.peer-fit .peer-fit-head{display:flex;justify-content:space-between;gap:4px;margin-bottom:4px}
+.peer-fit b{color:#215296}
+.peer-fit .rating{font-weight:700;color:#215296}
+.peer-fit .peer-fit-desc{font-size:12px;color:#64748b;margin:0}
+@media(max-width:700px){.peer-panel.on{grid-template-columns:1fr}}
+/* peer benchmarking themes */
+.peer-tabs{display:flex;gap:0;border-bottom:1px solid #d6dde4;margin-bottom:20px}
+.peer-tab{background:none;border:none;font:inherit;font-size:13px;font-weight:500;color:#64748b;padding:8px 20px 8px 0;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;outline:none}
+.peer-tab:hover{color:#0b1f45}
+.peer-tab.on{color:#1e3a5f;font-weight:600;border-bottom-color:#215296}
+.peer-tab:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:2px}
+.peer-panel{display:none}
+.peer-city{padding:14px 0;border-bottom:1px solid var(--rule)}
+.peer-city:last-child{border-bottom:0}
+.peer-city p{margin:0 0 6px}
+@media(max-width:600px){.peer-tab{font-size:12px;padding:8px 14px 8px 0}}
+/* supporting materials */
+.smat{border-top:1px solid var(--rule);margin-top:12px}
+.smat summary{font-size:14px;padding:10px 0}
+.smat .sdoc{padding:4px 0 18px}
 .ch .ex{margin:18px 0 6px}
+#audit img:not(.hb):not(.figimg){display:block;margin:18px auto;max-width:min(100%,900px);padding:0 16px;box-sizing:border-box}
 .ch .exl{font-size:12px}
 .ch .ext{font-size:15px;margin-bottom:10px}
 .ch .src{font-size:12px}
@@ -230,6 +323,7 @@ h3.sh{font-size:20px;margin:38px 0 12px;padding-top:16px;color:var(--navy)}
 .ch .kf strong{font-size:26px}
 .ch .call{padding:12px 16px;font-size:14px}
 .ch .bar{font-size:13px}.ch .bar .t{height:16px}
+#audit .bar{font-size:14px}#audit .bar .t{height:20px}#audit .bar .t i{min-width:2px}
 .ch table{max-width:900px}
 td{line-height:1.4}
 table.mini{max-width:460px}
@@ -268,17 +362,17 @@ figure.tbl table,figure.tbl .scroll table{max-width:none;width:100%;margin:0}
 @media(max-width:900px){.toc{background:none;border-top:1px solid var(--rule);padding:10px 0 8px;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.toc p{font-size:12px}.toc a{font-size:13px;padding:4px 0}}
 @media(min-width:700px) and (max-width:900px){.toc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.toc{grid-template-columns:1fr}}
-.pglay{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:36px;align-items:start}
-.sidenav{position:sticky;top:68px;height:fit-content;padding:14px 16px 24px;background:color-mix(in srgb,var(--bg) 65%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 2px 12px rgba(10,30,60,.06);align-self:start}
-.sidenav p{display:none}
-.sidenav a{display:flex;align-items:baseline;gap:0;padding:6px 0;text-decoration:none;color:var(--muted);font-size:13.5px;line-height:1.35;border-left:2px solid transparent;padding-left:12px;margin-left:-2px;transition:color .12s}
-.sidenav a .sn{flex:none;width:1.6em;font-weight:600;font-variant-numeric:tabular-nums}
+.pglay{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+.sidenav{position:sticky;top:68px;height:fit-content;padding:14px 16px 24px;background:#fff;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 2px 12px rgba(10,30,60,.06);align-self:start}
+.sidenav p{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#647184;margin:0 0 8px 0}
+.sidenav a{display:block;padding:6px 0;text-decoration:none;color:#0b1f45;font-size:13.5px;line-height:1.35;border-left:2px solid transparent;padding-left:12px;margin-left:-2px;transition:color .12s}
+.sidenav a .sn{display:none}
 .sidenav a .sl{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.sidenav a:hover,.sidenav a:focus-visible{color:var(--ink);outline:none}
-.sidenav a.on{color:var(--teal);border-left-color:var(--teal);font-weight:600}
+.sidenav a:hover,.sidenav a:focus-visible{color:#215296;outline:none}
+.sidenav a.on{color:#215296;border-left-color:#215296;font-weight:600}
 @media(prefers-reduced-motion:reduce){.sidenav a{transition:none}}
 #mbar{display:none}
-@media(max-width:900px){.pglay{grid-template-columns:1fr;padding-bottom:56px}.sidenav{display:none}
+@media(max-width:900px){.pglay{grid-template-columns:1fr;padding-bottom:16px}.sidenav{position:static;margin-bottom:16px}
 #mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;align-items:center;gap:8px;padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-top:1px solid var(--rule);font-size:13px;font-weight:600}
 #mbar .mn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mbar .mp{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer;border-radius:6px}
@@ -423,6 +517,39 @@ figure.tbl.wide{max-width:min(940px,100%)}
 .sq li{margin-bottom:6px}
 .ql{font-size:14px;margin:16px 0 6px}
 .ql:first-child{margin-top:14px}
+/* print */
+@media print{
+  @page{size:letter;margin:1in .75in}
+  nav,.sidenav,.secpills,.peer-tabs,.cover .waves,footer.site,#close,.mapcta .btn,.btn,.slot,.memo-dl,.crumb,#mbar{display:none!important}
+  body{font-size:11pt;color:#000;background:#fff}
+  .page{display:block!important}
+  .band{padding:16pt 0}
+  h2{font-size:16pt;page-break-after:avoid}
+  h3.sh{font-size:13pt;page-break-after:avoid;border-top:0;margin-top:18pt}
+  #audit .wrap{display:block}
+  .two{display:block}
+  .two>div{margin-bottom:12pt}
+  .fig-block{page-break-inside:avoid;border-top:1pt solid #999;margin:12pt 0}
+  .fig-block .fig-num{color:#333}
+  .fig-block .fig-title{font-size:11pt}
+  .fig-block .fig-cap{font-size:9pt}
+  .stat-bar{border-top:1pt solid #000}
+  .stat-bar .st .num{color:#000;font-size:18pt}
+  .timeline::before{background:#999}
+  .timeline .tl::before{background:#333}
+  .timeline .tl .yr{color:#000}
+  .peer-panel{display:block!important}
+  .peer-tabs{display:none}
+  details{border:0}
+  details[open] summary{font-size:11pt;border-bottom:1pt solid #999}
+  details:not([open]){display:none}
+  .ex.card{border:1pt solid #ccc;box-shadow:none}
+  a{color:#000;text-decoration:none}
+  .srcs a{color:#333;text-decoration:underline}
+  img{max-width:100%!important}
+  table{font-size:9pt}
+  th{background:#333!important;color:#fff!important;font-size:8pt}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -481,7 +608,6 @@ figure.tbl.wide{max-width:min(940px,100%)}
 <!-- CH 2 STAKEHOLDERS -->
 <section class="band ch page" id="baseline"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Parking baseline and complaints</b><br>Authors: Kaylee Matteis, Campbell Raney, Grace Thrower, and Calum Girard</div>
 <h2>Parking baseline and complaints</h2>
 </div></div>
 
@@ -823,7 +949,6 @@ figure.tbl.wide{max-width:min(940px,100%)}
 
 <section class="band ch page" id="stakeholders"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Stakeholder engagement</b><br>Authors: Kaylee Matteis, Campbell Raney, Grace Thrower, and Calum Girard</div>
 <h2>Stakeholder engagement</h2>
 </div></div>
 
@@ -991,204 +1116,400 @@ figure.tbl.wide{max-width:min(940px,100%)}
 
 <!-- AUDIT -->
 <section class="band ch page" id="audit"><div class="wrap">
-<div class="chhead"><div>
-<div class="who"><b>Parking Audit &amp; Benchmarking</b></div>
-<h2>New 2026 pricing speeds turnover on ordinary days, but on the Fourth of July visitors stay all day and the closest garages still fill</h2>
-<p class="meta2">Authors: Ava Krug, Owen McGrory, Isa Arango, and Madison Wall<br>December 3, 2026</p>
-</div></div>
 
-<h3 class="sh">Purpose</h3>
-<p>This memo has two objectives: (1) benchmark how comparable coastal destinations manage parking and transportation during peak tourism crowds, and (2) audit Virginia Beach's existing Oceanfront parking prices, parking inventory, and transit infrastructure to manage tourism demands from Memorial Day to Labor Day. Our research serves as the foundation for wider recommendations to improve the utilization of existing municipal infrastructure to respond to influx of tourism demands on parking. The Fourth of July serves as a peak-demand case study for evaluating strategies that could also be applied to other major events and periods of high seasonal tourism demand.</p>
+<div class="chhead" style="margin-bottom:0"><div>
+<h2 style="margin:0 0 4px">Parking Audit &amp; Benchmarking Memo</h2>
+<p style="font-size:16px;color:var(--muted);margin:0 0 4px">New 2026 pricing encourages turnover, but on the Fourth of July visitors stay all day and the closest garages still fill.</p>
+<p style="font-size:14px;color:var(--muted);margin:0">Ava Krug, Owen McGrory, Isa Arango, and Madison Wall · December 3, 2026</p>
+</div>
+<div class="memo-hero" style="margin:4px 0 0">
+<img src="va-beach-hero.jpg" alt="Virginia Beach Oceanfront" loading="eager">
+</div>
+</div>
 
-<h3 class="sh">Bottom line</h3>
+<h3 class="sh" id="aud-purpose">Purpose</h3>
+<p>This memo has two objectives: (1) benchmark how comparable coastal destinations manage parking and transportation during peak tourism periods and (2) audit Virginia Beach's existing Oceanfront parking prices, inventory, and transit infrastructure. Given the high volume of visitors on the Fourth of July, we focus on this holiday in the memo to identify strategies that could be applied more broadly to manage demand from Memorial Day to Labor Day.</p>
+
+<h3 class="sh" id="aud-summary">Executive summary</h3>
+
+<div class="stat-bar">
+<div class="st"><span class="num">2,810</span><span class="lbl">Audited Oceanfront parking spaces</span></div>
+<div class="st"><span class="num">2,478</span><span class="lbl">Convention Center / Sports Center total inventory</span></div>
+<div class="st"><span class="num">$24</span><span class="lbl">Ordinary municipal garage daily maximum</span></div>
+</div>
+
 <ul class="k">
-<li>Virginia Beach's new 2026 progressive rate system is designed to encourage turnover on ordinary days, but its effect on Fourth of July behavior has not been measured. Most visitors arrive early and stay all day, so pricing alone is unlikely to keep the closest garages from filling.</li>
-<li>The strongest peer practice is Ocean City, MD's remote park-and-ride with an event shuttle. Virginia Beach already has the pieces (Convention Center/Sports Center lots and VB Wave trolley) but does not package them as a July 4th program.</li>
-<li>Peer cities also use location-tiered pricing (Wrightsville Beach, Myrtle Beach) to push drivers toward under-used spaces. Published rates and mapping capabilities do not by themselves establish a measured reduction in circling.</li>
+<li>Virginia Beach's new 2026 progressive rate system is designed to encourage turnover on ordinary days, but pricing alone is unlikely to address the high demand on the Fourth of July.</li>
+<li>The strongest peer practice is the use of remote parking and shuttle services to manage congestion, as demonstrated by Ocean City, MD and Clearwater Beach, FL. Virginia Beach already has the pieces to support a similar program using its Convention Center/Sports Center lots and VB Wave trolley.</li>
+<li>Peer cities such as Wrightsville Beach and Myrtle Beach use location-tiered pricing to encourage drivers to park in under-used spaces. Virginia Beach could also utilize a similar approach to more efficiently distribute parking demand by encouraging visitors to park farther from the Oceanfront.</li>
 </ul>
 
-<h3 class="sh">Background: the Fourth of July problem</h3>
+<h3 class="sh" id="aud-background">Background</h3>
 <p>The Oceanfront Stars &amp; Stripes Celebration is one of the city's largest single-day events. City officials estimated around 100,000 visitors over the holiday weekend in 2018<sup>[8]</sup>. In 2023, every city-owned lot and garage at the Oceanfront was full by roughly 5 p.m., and the city sent drivers to private lots near the Convention Center<sup>[5][21]</sup>. For 2026, the city's own event plan expected the 25th and 31st Street garages to hit capacity<sup>[7]</sup>.</p>
-<p>The City's June 30, 2026 advisory anticipated slow traffic, possible I-264 diversions from about 7 to 11:30 p.m., and outbound Atlantic Avenue restrictions after the 9:30 p.m. fireworks. HRT separately warned that Oceanfront bus and trolley routes could experience delays and impromptu detours. A remote lot therefore needs a dependable way home as well as a way to the event.</p>
-<p>The city already uses several crowd-control tools on July 4th<sup>[6]</sup>:</p>
+<p>Virginia Beach has several strategies to manage traffic and crowd flow on the Fourth of July<sup>[6]</sup>:</p>
 <ul class="k">
 <li>Resident permit-only parking near the Oceanfront is enforced 24 hours a day from July 2 (6 p.m.) to July 6 (6 a.m.).</li>
-<li>Eastbound I-264 traffic may be turned around at Parks Avenue starting around 7 p.m.</li>
-<li>Atlantic Avenue closes to outbound traffic from about 15th to 25th Street after the fireworks.</li>
+<li>Depending on traffic conditions, eastbound I-264 traffic may be diverted at Parks Avenue starting at 7 p.m.</li>
+<li>Atlantic Avenue closes to outbound traffic from 15th to 25th Street after the fireworks.</li>
 <li>A Waze partnership and the VB Go app give drivers real-time traffic and parking information.</li>
 </ul>
-<p>Oceanfront parking runs as an enterprise fund, meaning it must pay for itself without property-tax support<sup>[1]</sup>. Any recommendation that cuts parking revenue needs a way to make it up.</p>
+<p>While these strategies help manage traffic and crowd flow, Hampton Roads Transit (HRT) warned of potential bus and trolley delays and detours during the event. Thus, any remote parking strategy would need to consider the implications of potential delays and detours to ensure reliable transportation to and from the Oceanfront.</p>
 
-<h3 class="sh">Comparison cities and why we chose them</h3>
-<p>We selected five coastal destinations facing similar challenges with seasonal tourism, peak parking demand, and traffic congestion. Although these cities differ in size and scale, each offers relevant practices for evaluating Virginia Beach's parking challenges. Prices below are per vehicle unless identified as transit fares.</p>
-<p class="small muted">Clearwater's evidence concerns spring break, not July 4. Peer practices support the pilot design; Virginia Beach's local outcomes must be measured.</p>
-<div class="scroll" data-title="Comparison cities"><table class="stack"><thead><tr><th>City</th><th>Why it's a useful comparison</th></tr></thead><tbody>
-<tr><td><b>Ocean City, MD</b></td><td>Mid-Atlantic beach resort with a single, highway-fed entry point and large July 4th crowds; runs a city-owned park-and-ride.</td></tr>
-<tr><td><b>Clearwater Beach, FL</b></td><td>Beach access from inland parking. The 2026 spring-break program offered free weekend parking and transit; a later funding report records over 56,000 boardings and a $152,146 city contribution.</td></tr>
-<tr><td><b>Wilmington, NC</b></td><td>Waterfront-event departures. The 2026 July 4 plan listed $10 parking after 4 p.m. at specified decks, free meters, and north/south departure routes. Wilmington and Wrightsville Beach are separate jurisdictions.</td></tr>
-<tr><td><b>Wrightsville Beach, NC</b></td><td>Regional beach town with about 1,800 managed spaces, tiered (premium vs. regular) pricing, and recent public data on how rate changes affected behavior.</td></tr>
-<tr><td><b>Myrtle Beach / North Myrtle Beach, SC</b></td><td>Large Southeast beach-tourism economy that prices oceanfront access higher than spaces farther away. Keep Myrtle Beach and North Myrtle Beach tariffs separate; North Myrtle's daytime payment window (9 a.m.–5 p.m.) is not a comparable price for a full evening of fireworks parking.</td></tr>
+<h3 class="sh" id="aud-benchmarking">Peer benchmarking</h3>
+<p>We selected five coastal destinations that face similar challenges with seasonal tourism, parking demand, and traffic congestion. On July 4, 2025, Ocean City charged $6/hour to park at its Inlet Lot near the beach, while offering free parking at its West Ocean City Park &amp; Ride lot with a $4 all-day shuttle pass per rider.<sup>[11][12][13]</sup></p>
 
-</tbody></table></div>
+<p>Three broad strategies emerged from our research:</p>
 
-<h3 class="sh">Benchmarking findings</h3>
-<p><b>Peer case: Ocean City, Maryland.</b> July 4, 2026 guidance offered free West Ocean City parking and a $4 ride-all-day shuttle fare per standard-fare rider. A 2025 draft municipal inventory lists 695 spaces. The program establishes an operating precedent; event-specific congestion savings remain unverified.<sup>[11][12][13]</sup></p>
-<div class="scroll" data-title="Peer strategies and fit for Virginia Beach"><table class="stack"><thead><tr><th>Strategy</th><th>City</th><th>How it works</th><th>Reported results</th><th>Fit for VB</th></tr></thead><tbody>
-<tr><td><b>Remote park-and-ride + event shuttle</b></td><td>Ocean City, MD</td><td>West Ocean City Park &amp; Ride: 695 published spaces west of the Route 50 bridge<sup>[12]</sup>. The shuttle fare is $4 per rider all day during major events (a per-person transit fare, not a per-vehicle parking rate)<sup>[11]</sup>.</td><td>City warns of high rider demand on July 4th, showing the lot is heavily used as a release valve<sup>[13]</sup>. Event-specific congestion savings remain unverified.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--teal)"/></svg> <b>High.</b> VB has large inland lots (Convention Center/Sports Center) and existing trolley service.</td></tr>
-<tr><td><b>Splitting the crowd across two sites</b></td><td>Ocean City, MD</td><td>Ocean City scheduled simultaneous 9:30 p.m. displays on July 4, 2026 at North Division Street and Northside Park, approximately seven miles apart<sup>[13]</sup>.</td><td>Creates two distinct viewing destinations. The reviewed sources do not measure how many visitors changed destinations or quantify traffic reduction.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> VB already has a separate Mount Trashmore celebration. Promote it as a planned destination with its own access information rather than directing overflow there after the Oceanfront fills.</td></tr>
-<tr><td><b>Funded beach shuttle</b></td><td>Clearwater Beach, FL</td><td>2026 spring-break program offered free weekend parking and transit with 15-minute advertised service. City share capped at $154,325, matched equally by PSTA; actual city contribution was $152,146.</td><td>Over 56,000 boardings reported. The staff report's boarding subtotals are internally inconsistent (56,062 vs. 56,512) and require reconciliation. Boardings show use, not cars removed.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15A7 7 0 0 0 8 1Z" fill="var(--teal)"/><path d="M8 1A7 7 0 0 1 15 8L8 8Z" fill="var(--teal)"/></svg> <b>Medium-High.</b> Supplies an operating and financing precedent. Budget extra service and define who pays.</td></tr>
-<tr><td><b>Tiered (premium) pricing</b></td><td>Wrightsville Beach, NC</td><td>About 541 of 1,800 spaces are 'premium' oceanfront spots priced higher than regular spaces. Non-premium: $5/hr or $25/day; premium: $6/hr or $30/day<sup>[14]</sup>.</td><td>$7.9M in 2025 parking revenue. After daily rates rose to $30/$35, only 44,000 daily passes sold vs. 555,000 hourly sessions, so the town cut daily rates by $5 for 2026<sup>[15]</sup>.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="var(--teal)"/></svg> <b>High.</b> Garages nearest 24th St. could carry a higher event rate.</td></tr>
-<tr><td><b>Real-time availability + plate-reader enforcement</b></td><td>Wrightsville Beach, NC</td><td>Adding a real-time parking availability map for 2026; uses license-plate recognition for enforcement. PivotGO estimates possible availability from payment transactions, not individual vacant spaces<sup>[14][15]</sup>.</td><td>Aims to cut circling by sending drivers straight to open spaces. Published rates and mapping capabilities do not establish a measured reduction in circling.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15A7 7 0 0 0 8 1Z" fill="var(--teal)"/><path d="M8 1A7 7 0 0 1 15 8L8 8Z" fill="var(--teal)"/></svg> <b>Medium-High.</b> VB Go app provides parking availability; live garage counts on I-264 signs would extend it.</td></tr>
-<tr><td><b>Price gradient pushing drivers to lots</b></td><td>Myrtle Beach &amp; North Myrtle Beach, SC</td><td>Myrtle Beach: $3/hr ($15 daily max) at beach access, $2/hr ($10 daily) on secondary streets, $2/hr (no daily cap) in core business district<sup>[16]</sup>. North Myrtle: $4/hr most areas; Seaview Lot $2/hr. Paid hours 9 a.m.–5 p.m., Mar. 1–Oct. 31<sup>[17]</sup>.</td><td>Uses price differences to shift where drivers park. Use duration-specific comparisons: eight hours in Myrtle Beach's core costs $16, more than the $15 beach-access cap; hourly prices alone can mislead.</td><td><svg class="hb" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--teal)" stroke-width="1.5"/><path d="M8 1A7 7 0 0 1 8 15L8 8Z" fill="var(--teal)"/></svg> <b>Medium.</b> Similar logic could protect side streets near Atlantic Ave.</td></tr>
-
-</tbody></table></div>
-
-<h3 class="sh">Existing public parking inventory</h3>
-<div class="fig memofig"><svg id="fig1" role="img" aria-label="Figure 1: schematic corridor diagram of municipal parking from Rudee Loop to 31st Street, performance parks at 17th, 24th and 30th Streets, and the fireworks barge near 24th Street"></svg></div>
-<p class="cap">Figure 1. Schematic corridor diagram, not a navigation map or to scale. Locations and capacity labels from City of Virginia Beach parking pages; event locations from June 30, 2026 city advisory. [1–3]</p>
-<table class="mini" data-title="Published public-space inventory"><thead><tr><th>Facility</th><th class="n">Published spaces</th><th>Planning qualification</th></tr></thead><tbody>
-<tr><td>9th Street Garage</td><td class="n">532</td><td>Traditional municipal garage</td></tr>
-<tr><td>25th Street Garage</td><td class="n">344</td><td>Traditional municipal garage</td></tr>
-<tr><td>31st Street Garage</td><td class="n">610</td><td>Traditional municipal garage</td></tr>
-<tr><td>Baltic Garage, Atlantic Park</td><td class="n">876</td><td>Public only; residential spaces excluded</td></tr>
-<tr><td>20th Street Garage, Atlantic Park</td><td class="n">90</td><td>Public only; residential spaces excluded</td></tr>
-<tr><td>2nd Street Lot</td><td class="n">101</td><td>Published surface-lot count</td></tr>
-<tr><td>Rudee Loop Lot</td><td class="n">152</td><td>Published surface-lot count</td></tr>
-<tr><td>4th Street Lot</td><td class="n">65</td><td>Verify oversized-vehicle allocation</td></tr>
-<tr><td>21st Street Lot</td><td class="n">40</td><td>Year-round paid; verify event allocation</td></tr>
-<tr><td style="border-top:2px solid var(--rule)"><b>Arithmetic subtotal</b></td><td class="n" style="border-top:2px solid var(--rule)"><b>2,810</b></td><td style="border-top:2px solid var(--rule)">Published sum; not event-available supply</td></tr>
-<tr><td>Convention/Sports Center campus</td><td class="n">2,478</td><td>Shared campus; verify event allocation</td></tr>
-</tbody></table>
-<p class="cap">Sources: City parking garage and lot webpages [1–2]. The three traditional garage counts total 1,486, although the City's introductory text says more than 1,670. Confirm the nine-facility subtotal of 2,810 against operator records. Keep the shared campus separate until its event allocation is confirmed. Do not treat the arithmetic subtotal as event-available supply.</p>
-
-<div id="supBars" style="margin:18px 0 24px"></div>
-
-<h3 class="sh">Peak-pricing audit: Virginia Beach Oceanfront</h3>
-<p><b>Current ordinary rates (2026).</b> City Council approved a new progressive rate system in December 2025, effective April 1, 2026<sup>[1]</sup>. Special-event flat pricing remains available; actual July 4 tariffs and transaction records should be obtained before changing prices.</p>
-<div class="scroll" data-title="Ordinary Oceanfront parking rates (2026)"><table class="stack"><thead><tr><th>Facility group</th><th>Posted ordinary schedule</th><th class="n">Eight-hour charge</th></tr></thead><tbody>
-<tr><td>9th / 25th / 31st St garages</td><td>$1 first hour, $2 second, then $3/hour; $24 cap</td><td class="n">$21</td></tr>
-<tr><td>Atlantic Park garages</td><td>Hours 1–7: $1, $2, $3, $4, $4, $5, $5; $24 cap</td><td class="n">$24</td></tr>
-<tr><td>On-street meters</td><td>Hours 1–3: $1, $2, $3; hours 4–5: $6; hours 6–7: $7; hours 8+: $8</td><td class="n">$40</td></tr>
-<tr><td>Convention/Sports Center</td><td>Scheduled from April 1, 2027: $1, $2, $3, $4; $10 cap</td><td class="n">$10</td></tr>
-<tr><td>Residents</td><td colspan="2">$50 annual voucher (app-based); reload $50 for $25. Former $3-after-5 p.m. rate eliminated in 2026.</td></tr>
-</tbody></table></div>
-<p class="small muted">Eight-hour amounts are calculated from the posted facility schedules and the City's meter-rate announcement. The actual July 4 event tariff must be confirmed with Parking Management.</p>
-<p><b>Previous approach.</b> Before 2026, the city charged a flat $2/hr but switched to a daily flat rate during weekends and special events<sup>[3]</sup>, with peak maximums of $15 to $22<sup>[2]</sup>. For example, Memorial Day weekend 2023 used a $15 flat daily rate<sup>[4]</sup>.</p>
-<div class="scroll" data-title="Peer rate comparison"><table class="stack"><thead><tr><th>City</th><th>Prime-location rate</th><th>Daily cap / pass</th><th>Remote option</th></tr></thead><tbody>
-<tr><td>Virginia Beach (2026)</td><td>$1-$3/hr garages; up to $8/hr on-street</td><td>$24 garages</td><td>No packaged July 4th park-and-ride</td></tr>
-<tr><td>Ocean City, MD</td><td>n/a (park-and-ride focus)</td><td>$4/rider all-day transit fare</td><td>695 published spaces + shuttle</td></tr>
-<tr><td>Wrightsville Beach, NC</td><td>$6/hr premium; $5/hr regular</td><td>$30 premium / $25 regular (2026)</td><td>None</td></tr>
-<tr><td>Myrtle Beach, SC</td><td>$3/hr oceanfront access</td><td>$15 (oceanfront access)</td><td>None</td></tr>
-</tbody></table></div>
-<div class="two" style="margin-top:8px">
-<div class="ex"><div class="exl">Figure 2</div>
-<div class="ext">A garage stay is capped at $24 by hour nine, so an all-day Fourth of July visitor faces a known, modest price</div>
-<div class="fig" style="min-height:300px"><svg id="px" role="img" aria-label="Cumulative cost by hours parked: garages reach the $24 cap at hour nine; on-street meters reach $56 at hour ten"></svg></div>
-<p class="cap">Cumulative cost calculated from the published 2026 ordinary hourly rates [1]. Event-specific rates may differ.</p>
+<div class="peer-themes" id="peerThemes">
+<div class="peer-tabs">
+<button class="peer-tab on" data-theme="remote">Remote parking &amp; transit</button>
+<button class="peer-tab" data-theme="pricing">Location-based pricing</button>
+<button class="peer-tab" data-theme="info">Crowd distribution &amp; info</button>
 </div>
-<div class="ex"><div class="exl">Figure 3</div>
-<div class="ext">Virginia Beach's $24 cap sits mid-pack among peers, and it is the only one without a remote option</div>
-<div class="bars" style="margin-top:20px">
-<div class="bar"><span class="l">Wrightsville premium</span><span class="t"><i class="q" style="width:100%"></i></span><span class="v">$30</span></div>
-<div class="bar"><span class="l">Wrightsville regular</span><span class="t"><i class="q" style="width:83%"></i></span><span class="v">$25</span></div>
-<div class="bar"><span class="l"><b>Virginia Beach garages</b></span><span class="t"><i style="width:80%"></i></span><span class="v">$24</span></div>
-<div class="bar"><span class="l">Myrtle Beach oceanfront</span><span class="t"><i class="q" style="width:50%"></i></span><span class="v">$15</span></div>
-<div class="bar"><span class="l">Ocean City transit fare</span><span class="t"><i class="q" style="width:13%"></i></span><span class="v">$4/rider</span></div>
+
+<div class="peer-panel on" data-theme="remote">
+<div class="peer-card">
+<img src="oc-bridge.jpg" alt="Aerial view of bridge connecting inland parking to Ocean City, Maryland" loading="lazy">
+<div class="peer-info">
+<p class="peer-loc">Ocean City, MD</p>
+<p class="peer-strat">Remote parking and event shuttle</p>
+<div class="peer-stats">
+<div><span class="num">695</span><span class="lbl">Parking spaces</span></div>
+<div><span class="num">$4</span><span class="lbl">All-day fare / rider</span></div>
 </div>
-<p class="cap">Daily maximum or all-day pass. Ocean City's $4 fare is per rider, not per vehicle; it pairs with free remote parking. Myrtle Beach rates date from 2022.</p>
+<p>Remote parking provides an alternative to congested beachfront facilities during major events.<sup>[12]</sup> High rider demand on July 4th.<sup>[13]</sup></p>
+<div class="peer-fit"><div class="peer-fit-head"><b>Fit for VB</b> <span class="rating">High</span></div><p class="peer-fit-desc">Existing inland lots and trolley infrastructure.</p></div>
 </div>
 </div>
+<div class="peer-card">
+<img src="clearwater-trolley.jpg" alt="Jolley Trolley in Clearwater Beach, Florida" loading="lazy">
+<div class="peer-info">
+<p class="peer-loc">Clearwater Beach, FL</p>
+<p class="peer-strat">Subsidized beach shuttle</p>
+<div class="peer-stats">
+<div><span class="num">56,000+</span><span class="lbl">Boardings</span></div>
+<div><span class="num">15 min</span><span class="lbl">Service frequency</span></div>
+</div>
+<p>Free weekend parking and transit, supported by shared city and transit agency funding.</p>
+<div class="peer-fit"><div class="peer-fit-head"><b>Fit for VB</b> <span class="rating">Medium–High</span></div><p class="peer-fit-desc">Operating and financing precedent.</p></div>
+</div>
+</div>
+</div>
+
+<div class="peer-panel" data-theme="pricing">
+<div class="peer-card">
+<img src="wrightsville-aerial.jpg" alt="Aerial view of Wrightsville Beach, North Carolina" loading="lazy">
+<div class="peer-info">
+<p class="peer-loc">Wrightsville Beach, NC</p>
+<p class="peer-strat">Tiered (premium) pricing</p>
+<div class="peer-stats">
+<div><span class="num">541</span><span class="lbl">Premium spaces</span></div>
+<div><span class="num">$30</span><span class="lbl">Premium daily max</span></div>
+</div>
+<p>541 of 1,800 spaces designated premium at $6/hr or $30/day vs. $5/hr or $25/day for regular.<sup>[14]</sup> $7.9M 2025 revenue; daily rates cut $5 for 2026.<sup>[15]</sup></p>
+<div class="peer-fit"><div class="peer-fit-head"><b>Fit for VB</b> <span class="rating">High</span></div><p class="peer-fit-desc">Garages nearest 24th St. could carry a higher event rate.</p></div>
+</div>
+</div>
+<div class="peer-card">
+<img src="myrtle-beach.jpg" alt="Myrtle Beach boardwalk and SkyWheel, South Carolina" loading="lazy">
+<div class="peer-info">
+<p class="peer-loc">Myrtle Beach / N. Myrtle Beach, SC</p>
+<p class="peer-strat">Location-based pricing</p>
+<div class="peer-stats">
+<div><span class="num">$15</span><span class="lbl">Beach access daily max</span></div>
+<div><span class="num">$10</span><span class="lbl">Secondary street daily max</span></div>
+</div>
+<p>Myrtle Beach: $3/hr, $15/day at beach access; $2/hr, $10/day secondary streets.<sup>[16]</sup> N. Myrtle: $4/hr most areas.<sup>[17]</sup></p>
+<div class="peer-fit"><div class="peer-fit-head"><b>Fit for VB</b> <span class="rating">Medium</span></div><p class="peer-fit-desc">Could protect side streets near Atlantic Ave.</p></div>
+</div>
+</div>
+</div>
+
+<div class="peer-panel" data-theme="info">
+<div class="peer-card">
+<img src="oc-fireworks.jpg" alt="Fireworks over the beach at Ocean City, Maryland" loading="lazy">
+<div class="peer-info">
+<p class="peer-loc">Ocean City, MD</p>
+<p class="peer-strat">Splitting the crowd across two sites</p>
+<p>Simultaneous July 4th fireworks at North Division St. and Northside Park, approximately seven miles apart.<sup>[13]</sup> No measured traffic reduction.</p>
+<div class="peer-fit"><div class="peer-fit-head"><b>Fit for VB</b> <span class="rating">Medium</span></div><p class="peer-fit-desc">VB already has a separate Mount Trashmore celebration.</p></div>
+</div>
+</div>
+<div class="peer-card">
+<img src="wrightsville-streets.jpg" alt="Aerial view of Wrightsville Beach coastal street network" loading="lazy">
+<div class="peer-info">
+<p class="peer-loc">Wrightsville Beach, NC</p>
+<p class="peer-strat">Real-time parking availability</p>
+<p>Real-time parking map for 2026; license-plate enforcement. PivotGO estimates availability from payment transactions.<sup>[14][15]</sup></p>
+<div class="peer-fit"><div class="peer-fit-head"><b>Fit for VB</b> <span class="rating">Medium–High</span></div><p class="peer-fit-desc">VB Go already provides availability; I-264 signs could extend it.</p></div>
+</div>
+</div>
+</div>
+</div>
+
+<details class="smat">
+<summary>View full benchmarking table</summary>
+<div class="sdoc">
+<div class="scroll" data-title="Peer strategies and fit for Virginia Beach">
+<table class="stack">
+<thead>
+<tr><th>Strategy</th><th>City</th><th>Findings</th><th>Fit for VB</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Remote parking and event shuttle</b></td><td>Ocean City, MD</td><td>695 published spaces at the West Ocean City Park &amp; Ride; $4 all-day shuttle fare per rider during major events<sup>[12]</sup>. High rider demand on July 4th<sup>[13]</sup>.</td><td><b>High.</b> VB has large inland lots and existing trolley service.</td></tr>
+<tr><td><b>Splitting the crowd across two sites</b></td><td>Ocean City, MD</td><td>Simultaneous July 4th fireworks at North Division St. and Northside Park, approximately seven miles apart<sup>[13]</sup>. No measured traffic reduction.</td><td><b>Medium.</b> VB already has a separate Mount Trashmore celebration.</td></tr>
+<tr><td><b>Subsidized beach shuttle</b></td><td>Clearwater Beach, FL</td><td>Free weekend parking and transit with 15-minute service. Over 56,000 boardings; city contribution $152,146, matched by PSTA. Boarding figures require reconciliation.</td><td><b>Medium-High.</b> Supplies an operating and financing precedent.</td></tr>
+<tr><td><b>Tiered (premium) pricing</b></td><td>Wrightsville Beach, NC</td><td>541 of 1,800 spaces designated premium. Regular: $5/hr or $25/day; premium: $6/hr or $30/day<sup>[14]</sup>. $7.9M 2025 revenue; daily rates cut $5 for 2026<sup>[15]</sup>.</td><td><b>High.</b> Garages nearest 24th St. could carry a higher event rate.</td></tr>
+<tr><td><b>Real-time availability</b></td><td>Wrightsville Beach, NC</td><td>Real-time parking map for 2026; license-plate enforcement. PivotGO estimates availability from payment transactions<sup>[14][15]</sup>.</td><td><b>Medium-High.</b> VB Go already provides availability; I-264 signs could extend it.</td></tr>
+<tr><td><b>Location-based pricing</b></td><td>Myrtle Beach / N. Myrtle Beach, SC</td><td>Myrtle Beach: $3/hr, $15/day at beach access; $2/hr, $10/day secondary streets<sup>[16]</sup>. N. Myrtle: $4/hr most areas<sup>[17]</sup>. Eight hours in the core costs $16, more than the $15 cap.</td><td><b>Medium.</b> Could protect side streets near Atlantic Ave.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+
+<h3 class="sh" id="aud-audit">Virginia Beach parking audit</h3>
+<p>Virginia Beach has approximately 2,810 public off-street parking spaces across the Oceanfront facilities included in our audit. Atlantic Park accounts for approximately one-third of this inventory and is distinguished from traditional municipal garages because it serves a mixed-use development and operates under a separate pricing structure. The Convention Center and Sports Center campus offers additional parking capacity equivalent to approximately 88% of the listed Oceanfront inventory, highlighting the potential to redistribute parking demand inland during major events.</p>
+
+<div class="fig-block">
+<div class="fig-num">Figure 1</div>
+<div class="fig-title">Existing public parking inventory</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0">
+<div style="background:#f1f5f9;border-radius:6px;padding:14px 18px">
+<div style="font-size:clamp(28px,3vw,36px);font-weight:700;color:#1e3a5f;line-height:1">2,810</div>
+<div style="font-size:13px;color:#94a3b8;margin-top:4px">Oceanfront spaces</div>
+</div>
+<div style="background:#f1f5f9;border-radius:6px;padding:14px 18px">
+<div style="font-size:clamp(28px,3vw,36px);font-weight:700;color:#1e3a5f;line-height:1">2,478</div>
+<div style="font-size:13px;color:#94a3b8;margin-top:4px">Convention / Sports Center total inventory</div>
+</div>
+</div>
+
+<p style="font-size:12px;color:#94a3b8;margin:16px 0 6px;border-bottom:1px solid #e8ecf0;padding-bottom:4px">Oceanfront inventory breakdown</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px">
+<div>
+<div style="font-size:clamp(22px,2.4vw,28px);font-weight:700;color:#1e3a5f;line-height:1">1,486</div>
+<div style="font-size:12px;color:#94a3b8;margin-top:3px">Municipal garages</div>
+</div>
+<div>
+<div style="font-size:clamp(22px,2.4vw,28px);font-weight:700;color:#1e3a5f;line-height:1">966</div>
+<div style="font-size:12px;color:#94a3b8;margin-top:3px">Atlantic Park garages</div>
+</div>
+<div>
+<div style="font-size:clamp(22px,2.4vw,28px);font-weight:700;color:#1e3a5f;line-height:1">358</div>
+<div style="font-size:12px;color:#94a3b8;margin-top:3px">Municipal surface lots</div>
+</div>
+</div>
+
+<svg id="fig1" style="display:block;width:100%;height:460px" role="img" aria-label="Oceanfront parking schematic"></svg>
+
+<p class="fig-cap">Schematic diagram of public parking facilities relative to Fourth of July event locations. Not to scale.</p>
+<p class="fig-src">Sources: [1–3]</p>
+</div>
+
+<p>Effective April 1, 2026, Virginia Beach introduced a progressive pricing structure to encourage parking turnover<sup>[1]</sup>. Rather than charging a flat hourly rate, the city increases the hourly charge as the length of stay increases. Some facilities have a daily maximum. Rates vary by parking facility:</p>
+<ul class="k">
+  <li><b>Traditional municipal garages and surface lots:</b> $1 for the first hour, $2 for the second hour, and $3 per hour thereafter, with a daily maximum of $24.</li>
+  <li><b>Atlantic Park garages:</b> $1, $2, and $3 for the first three hours, respectively; $4 per hour for hours 4–5; and $5 per hour thereafter, with a $24 daily maximum.</li>
+  <li><b>On-street parking:</b> $1, $2, and $3 for the first three hours, respectively; $6 per hour for hours 4–5; $7 per hour for hours 6–7; and $8 per hour thereafter.</li>
+  <li><b>Convention Center / Sports Center:</b> Currently free. Beginning April 1, 2027, hourly rates are scheduled to increase by $1 each hour, starting at $1 for the first hour and reaching the $10 daily maximum after four hours.</li>
+</ul>
+
+<div class="two" style="margin-top:18px;align-items:stretch">
+<div class="fig-card">
+  <div class="fig-num">Figure 2</div>
+  <div class="fig-title">Cumulative parking cost by facility type</div>
+  <p class="small muted" style="margin-bottom:4px">Hover or tap an hour to compare costs across facilities.</p>
+  <div class="fig" style="min-height:300px!important">
+    <svg id="px" role="img" aria-label="Cumulative parking costs by facility type and length of stay"></svg>
+  </div>
+  <p class="fig-cap">Calculated from published ordinary rates. Dashed line = scheduled 2027 inland rates. Special-event rates may differ.</p>
+</div>
+
+<div class="fig-card">
+  <div class="fig-num">Figure 3</div>
+  <div class="fig-title">Peer daily parking maximums</div>
+
+  <div class="bars" style="margin-top:12px">
+    <div class="bar">
+      <span class="l">Wrightsville — premium</span>
+      <span class="t"><i class="q" style="width:100%"></i></span>
+      <span class="v">$30</span>
+    </div>
+    <div class="bar">
+      <span class="l">Wrightsville — regular</span>
+      <span class="t"><i class="q" style="width:83.33%"></i></span>
+      <span class="v">$25</span>
+    </div>
+    <div class="bar">
+      <span class="l"><b>Virginia Beach</b></span>
+      <span class="t"><i style="width:80%"></i></span>
+      <span class="v"><b>$24</b></span>
+    </div>
+    <div class="bar">
+      <span class="l">Myrtle Beach</span>
+      <span class="t"><i class="q" style="width:50%"></i></span>
+      <span class="v">$15</span>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid #dde2e7;margin-top:18px;padding-top:12px">
+    <p style="font-size:13px;font-weight:600;margin-bottom:8px">Ocean City alternative</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div>
+        <div style="font-size:24px;font-weight:700;color:var(--teal);line-height:1.2">Free</div>
+        <div class="small muted">Remote parking</div>
+      </div>
+      <div>
+        <div style="font-size:24px;font-weight:700;color:var(--teal);line-height:1.2">$4</div>
+        <div class="small muted">Transit pass / rider</div>
+      </div>
+    </div>
+  </div>
+  <p class="fig-cap">Published ordinary rates. Special-event rates may differ.</p>
+</div>
+</div>
+
 <p><b>Audit findings</b></p>
 <ul class="k">
-<li><b>Pricing is designed for turnover, not surge.</b> The progressive structure is intended to discourage long stays, but July 4th visitors stay from midday through the 9:30 p.m. fireworks. A $24 cap is a predictable cost for an all-day stay, so it does little to shift demand away from the closest garages. The performance of progressive pricing during this event remains to be measured.</li>
-<li><b>Event-day rate is unconfirmed.</b> Special-event flat pricing remains available, but we could not confirm the actual July 4 tariff under the new system. Obtain actual tariffs and transaction records before changing prices.</li>
-<li><b>No location tiering.</b> Garages next to the fireworks site cost the same as garages farther away, unlike Wrightsville Beach's premium spaces or Myrtle Beach's price gradient.</li>
-<li><b>Remote parking is reactive.</b> In 2023, drivers were pointed to Convention Center-area lots only after the Oceanfront filled. Ocean City advertises its park-and-ride ahead of time as the default.</li>
-<li><b>Strengths to keep.</b> Resident permit protection, I-264 diversion, the Waze partnership, and the VB Go app are already in place and match peer practice.</li>
+  <li><b>Pricing is designed for turnover, not peak demand.</b> The $24 daily maximum may limit the effectiveness of progressive pricing during events where visitors intend to stay all day.</li>
+  <li><b>Uniform municipal garage pricing.</b> Traditional municipal garages charge the same rates regardless of their proximity to event locations, unlike the location-based pricing used by Wrightsville Beach and Myrtle Beach.</li>
+  <li><b>Reactive use of remote parking.</b> In 2023, drivers were directed to Convention Center-area lots only after Oceanfront facilities filled. Ocean City promotes its park-and-ride service in advance.</li>
+  <li><b>Enterprise-fund constraint.</b> Proposed pricing changes must consider their impact on parking revenue, since Oceanfront parking must be financially self-sustaining without property-tax support<sup>[1]</sup>.</li>
 </ul>
 
-<h3 class="sh">Existing mobility assets to build on</h3>
+<p><b>Existing mobility assets.</b> Virginia Beach has existing transportation infrastructure that could support a remote parking strategy:</p>
 <ul class="k">
-<li>VB Wave trolley (Hampton Roads Transit) reported summer ridership on routes 30, 31 and 35 of 174,212 (2023), 277,724 (2024, +59.4%), and 281,507 (2025, +1.4%)<sup>[9]</sup>. Seasonal ridership includes repeated trips; it does not establish unique visitors, cars displaced or available seats after fireworks.</li>
-<li>Freebee free ride-share pilot provided 91,951 rides in its first year (2022-23), about $5 per ride in city cost<sup>[10]</sup>. The Freebee pilot ended October 31, 2024 and is not treated as an available July 4 shuttle resource.</li>
+  <li><b>VB Wave trolley:</b> Operated by Hampton Roads Transit, summer ridership across routes 30, 31, and 35 increased from 174,212 in 2023 to 277,724 in 2024 and 281,507 in 2025, representing approximately 62% growth over two years<sup>[9]</sup>.</li>
+  <li><b>Freebee rideshare pilot:</b> The city's former free rideshare program provided 91,951 rides in its first year (2022–23), at a cost of approximately $5 per ride to the city<sup>[10]</sup>. The pilot ended October 31, 2024, but provides a local precedent for subsidized transportation.</li>
 </ul>
 
-<h3 class="sh">Best practices most transferable to Virginia Beach</h3>
+<h3 class="sh" id="aud-recs">Recommendations and feasibility</h3>
+<p>Based on our benchmarking and audit findings, we identified five strategies most transferable to Virginia Beach and evaluated the feasibility of a park-and-ride program.</p>
+
 <ol class="k">
-<li><b>July 4th park-and-ride.</b> Use Convention Center/Sports Center lots as the advertised default, with a dedicated VB Wave or contracted shuttle to the Oceanfront. Start with one remote boarding area and one approved transfer point with a safe, accessible walking connection; add stops only if the timed route demonstrates sufficient capacity. Model: Ocean City.</li>
-<li><b>Event-day tiered pricing.</b> Charge a higher flat event rate at garages closest to 24th St. and a low or free rate at remote lots, which also protects enterprise-fund revenue. Evaluate the event-specific price relationship between close-in parking and the remote offer using observed July 4 occupancy, length of stay and revenue. Models: Wrightsville Beach, Myrtle Beach.</li>
-<li><b>Upstream real-time information.</b> Push live garage status to VB Go, Waze, and message signs on I-264 before drivers reach the Oceanfront. Model: Wrightsville Beach.</li>
-<li><b>Promote the second site.</b> Virginia Beach already offers a separate Mount Trashmore celebration. Its June 30, 2026 advisory warned of limited parking, a $20 cash charge and possible Edwin Drive closures. Promote it to appropriate audiences as a planned destination with its own access information — treat it as another capacity-constrained event, rather than directing overflow there after the Oceanfront fills. Model: Ocean City's two-site fireworks (simultaneous displays approximately seven miles apart).</li>
-<li><b>Designated rideshare pickup and drop-off zones.</b> Mark rideshare loading separately from shuttle queues and pedestrian crossings to reduce vehicle conflicts and improve post-fireworks traffic flow.</li>
+  <li><b>Park-and-ride service.</b> Offer free parking at the Convention Center and Sports Center lots during major events from Memorial Day through Labor Day, with a proposed $4 all-day shuttle pass per rider to access the Oceanfront. Models: Ocean City and Clearwater Beach.</li>
+  <li><b>Event-day tiered pricing.</b> Charge higher rates at parking facilities closest to major event locations and lower rates at facilities farther away to better distribute parking demand. Models: Wrightsville Beach and Myrtle Beach.</li>
+  <li><b>Real-time parking information.</b> Expand parking availability signage along I-264 and launch park-and-ride times on the VB Go app to direct visitors to available parking before they reach the Oceanfront. Model: Wrightsville Beach.</li>
+  <li><b>Promote alternative event locations.</b> Promote the existing Mount Trashmore celebration as an alternative Fourth of July destination to help distribute crowds. Model: Ocean City.</li>
+  <li><b>Designated rideshare zones.</b> Establish designated pickup and drop-off locations to reduce conflicts between vehicles, shuttles, and pedestrians.</li>
 </ol>
 
-<h3 class="sh">Preliminary feasibility assessment</h3>
-<p>The following assessment uses planning inputs and assumptions, not confirmed operational capacity. Operations should proceed only after usable parking, a closure-compatible route, return-trip capacity, an affordable total trip price and a capped funding agreement are confirmed.</p>
+<p><b>Operational feasibility.</b> The Convention Center and Sports Center's existing parking inventory and VB Wave trolley infrastructure provide a foundation for a park-and-ride program. Additional shuttle service during major events could accommodate increased passenger demand. Shuttle frequency, traffic diversions, and return-trip capacity following the fireworks are important considerations in determining the scale of the program.</p>
 
-<p><b>Parking availability.</b> The Convention Center's January 2026 user guide identifies 2,478 spaces shared with the Sports Center. This is a campus total, not an allocation available to this project. Obtain a signed block of spaces after accounting for concurrent events, reserved areas, accessible parking, bus loading and staff operations.</p>
+<p><b>Visitor affordability.</b> The City currently schedules paid Convention Center/Sports Center parking to begin April 1, 2027, with a $10 ordinary daily maximum and possible special-event rates. HRT's current fare is $2 each way or $4.50 all day; children 17 and under ride free with a paying adult. For comparison purposes, the analysis below uses a proposed $4 all-day shuttle fare per rider, modeled on Ocean City's event-day pricing, rather than HRT's existing fare structure. A remote lot cannot be assumed to remain free next July. With free remote parking, groups of one to five fare-paying passengers save money compared to the $24 Oceanfront garage maximum. With a $10 remote parking fee, only groups of one to three save money.</p>
 
-<p><b>Route and return-trip capacity.</b> Regular 2026 VB Wave schedules advertise approximately 15-, 20- and 30-minute service on routes 30, 31 and 35. These frequencies are not an event-service commitment. Procure additional vehicles and drivers, confirm accessible boarding and stage the return operation before fireworks end. Select the transfer location with police after testing closure scenarios.</p>
-<p>The following illustration shows how route time controls the number of cars that can be admitted. Assumptions: 2.5 shuttle users per parked car; 25 usable passenger places per vehicle; all users returning within a two-hour clearing period. These are planning inputs, not observed demand or an approved service standard.</p>
-<table class="stack"><thead><tr><th class="n">Cars admitted</th><th class="n">Return passengers</th><th class="n">Vehicles at 30-min cycle</th><th class="n">Vehicles at 45-min cycle</th></tr></thead><tbody>
-<tr><td class="n">250</td><td class="n">625</td><td class="n">7</td><td class="n">10</td></tr>
-<tr><td class="n">400</td><td class="n">1,000</td><td class="n">10</td><td class="n">15</td></tr>
-</tbody></table>
-<p class="small muted">Calculation: round up [(cars × 2.5 × cycle minutes) ÷ (25 × 120)]. A cycle includes outbound and return travel, loading and turnaround. This aggregate capacity check excludes spare vehicles and disruption recovery; the operator must validate dispatch timing, usable loads and queue space.</p>
-<p>Set the parking admission limit from the slower tested cycle, the approved clearing period and the contracted fleet. Publish the return boarding location, last departure and accessible-service arrangements. Monitor queues and retain a funded backup vehicle/driver plan.</p>
+<div class="fig-block" id="fareComparison" style="max-width:640px">
+  <div class="fig-num">Figure 4</div>
+  <div class="fig-title">Remote parking fees influence the affordability of park-and-ride service</div>
 
-<p><b>Visitor affordability.</b> The City currently schedules paid Convention Center/Sports Center parking to begin April 1, 2027, with a $10 ordinary daily maximum and possible special-event rates. HRT's current fare is $2 each way or $4.50 all day; children 17 and under ride free with a paying adult. A remote lot cannot be assumed to remain free next July.</p>
-<table class="stack"><thead><tr><th>Illustrative party</th><th class="n">$10 parking + two one-way rides</th><th class="n">$10 parking + day fares</th></tr></thead><tbody>
-<tr><td>Two fare-paying adults</td><td class="n">$18 total</td><td class="n">$19 total</td></tr>
-<tr><td>Four fare-paying adults</td><td class="n">$26 total</td><td class="n">$28 total</td></tr>
-</tbody></table>
-<p class="small muted">Research-team arithmetic using current HRT fares and the scheduled ordinary lot cap. Excludes discounts and event overrides. The current ordinary Oceanfront garage cap is $24; the actual July 4 tariff must be confirmed.</p>
-<p>Test a shuttle subsidy or parking-and-shuttle bundle that gives the intended visitor groups a clear total-price advantage. Confirm the close-in event tariff and resident-voucher treatment before selecting a pilot price. Compare cost and convenience together, including the walk and the expected return queue.</p>
+  <div style="max-width:760px;margin:18px auto">
+   <label style="display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:14px;cursor:pointer">
+   <input type="checkbox" id="farePaidParking"
+      style="accent-color:var(--teal);width:16px;height:16px">
+   Include $10 remote parking fee
+   </label>
 
-<p><b>Financial feasibility.</b> Virginia Beach describes Oceanfront parking as an enterprise fund that must support its facilities without real estate or personal property taxes. The pilot therefore needs an explicit funding source. Clearwater's approved 2026 agreement capped its city share at $154,325, matched equally by PSTA; its later report put the actual city contribution at $152,146. This is a funding precedent, not a Virginia Beach price quote or an HRT commitment.</p>
-<p>The costed proposal should identify vehicle-hours and driver time; loading and traffic staff; lot preparation; accessible operations; signage and data collection; contingency; and any parking income displaced by the offer. Offset these costs only with attributable additional receipts, fare revenue actually retained by the City, and confirmed outside contributions. Record each cost or revenue item once.</p>
+    <label for="farePassengers" style="display:flex;justify-content:space-between;font-weight:600">
+      Fare-paying passengers per vehicle
+      <span id="fareCount">4</span>
+    </label>
 
-<h3 class="sh">Proposed KPIs and next steps</h3>
+    <input id="farePassengers" type="range"
+      min="1" max="8" step="1" value="4"
+      style="width:100%;accent-color:var(--teal);margin:12px 0">
+
+    <div class="kf" style="margin-top:12px">
+      <div>
+        <strong id="fareRemote" style="color:var(--teal)">$16</strong>
+        <span>Park-and-ride</span>
+      </div>
+      <div>
+        <strong>$24</strong>
+        <span>Oceanfront garage</span>
+      </div>
+      <div>
+        <strong id="fareSavings">$8</strong>
+        <span id="fareSavingsLabel">Visitor savings</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend" style="max-width:760px;margin:20px auto 0">
+    <span><i style="background:var(--teal)"></i>Park-and-ride</span>
+    <span><i style="background:var(--navy)"></i>Oceanfront garage</span>
+  </div>
+
+  <div class="fig memofig" style="min-height:340px!important">
+    <svg id="fareGraph" role="img"
+      aria-label="Parking and shuttle cost comparison by number of passengers">
+    </svg>
+  </div>
+
+  <p id="fareInsight" style="margin:10px auto;text-align:center;font-weight:600" aria-live="polite"></p>
+
+  <p class="fig-cap">Illustrative cost comparison assuming a proposed $4 all-day shuttle pass per rider and the City's $24 daily garage maximum. Toggle between free remote parking (savings for groups of 1–5) and a $10 parking fee (savings for groups of 1–3), assuming one vehicle per group.</p>
+</div>
+
+<p><b>Financial feasibility.</b> Clearwater Beach's 2026 spring-break shuttle program provides a relevant funding precedent, with operating costs shared equally between the city and its regional transit authority. Clearwater's actual contribution was $152,146 (City of Clearwater retrospective report, 2026). Virginia Beach could explore a similar funding partnership with HRT and evaluate whether additional revenue from premium event-day parking could help offset shuttle operating costs.</p>
+
+<p>Overall, Virginia Beach's existing parking and transit infrastructure provides a foundation for a park-and-ride program. Free remote parking, low-cost shuttle service, and location-based parking prices could work together to redistribute parking demand during peak tourism periods. The scale of the program would depend on available parking, shuttle capacity, visitor demand, and funding.</p>
+
+<h3 class="sh" id="aud-kpis">Suggested KPIs and next steps</h3>
+<p>Based on our benchmarking and audit findings, we identified the following performance measures to evaluate the effectiveness of the proposed parking and mobility strategies:</p>
 <ul class="k">
-<li>Time each municipal garage reaches capacity (2023 baseline: about 5 p.m.)</li>
-<li>Peak occupancy by facility, with a 60-85% target for remote lots</li>
-<li>Park-and-ride boardings and shuttle wait times</li>
-<li>Parking citations and complaints in resident permit zones</li>
-<li>Whether the I-264 diversion is activated, and when</li>
-<li>Event-day parking revenue compared with prior years</li>
-<li>Remote vehicle count and passenger boardings (counted separately)</li>
-<li>Arrival and return waits, maximum queue length, accessible boarding performance</li>
-<li>Route cycle time and final passenger clearance</li>
-<li>Net City cost against the approved funding ceiling</li>
+  <li>Time each municipal garage reaches capacity</li>
+  <li>Peak parking occupancy by facility</li>
+  <li>Remote parking utilization and shuttle ridership</li>
+  <li>Shuttle wait times, route reliability, and accessibility</li>
+  <li>Parking citations and complaints in resident permit zones</li>
+  <li>Traffic congestion and activation of the I-264 diversion</li>
+  <li>Event-day parking revenue and net program operating costs</li>
+</ul>
+<p><b>Coordinate with the following teams to build on our findings:</b></p>
+<ul class="k">
+  <li><b>Mobility Design Team:</b> Evaluate remote parking capacity and shuttle service requirements.</li>
+  <li><b>Funding Package Team:</b> Assess the feasibility of subsidized shuttle service and tiered event-day pricing.</li>
+  <li><b>Goals and KPIs Team:</b> Integrate our suggested performance measures into the broader evaluation framework.</li>
 </ul>
 
-<p><b>Data required before launch:</b></p>
-<table class="stack"><thead><tr><th>Owner</th><th>Records to obtain</th><th>Decision supported</th></tr></thead><tbody>
-<tr><td>Parking Management / garage operators</td><td>July 4, 2023–2026 entries, exits and occupancy by facility and 15-minute interval; hourly/flat tariffs, revenue, voucher use and reserved spaces.</td><td>Reconciled supply, fill times, demand by duration and net revenue exposure.</td></tr>
-<tr><td>HRT / selected operator</td><td>July 4 boardings by route, direction, hour and stop; passenger loads, denied boardings, vehicle-hours, actual running times and full summer 2026 totals.</td><td>Fleet size, return capacity and the true operating cost.</td></tr>
-<tr><td>Convention / Sports Center</td><td>July 2027 bookings, contractual parking commitments, loading areas and public/accessible-space allocation.</td><td>A signed, usable block of remote parking.</td></tr>
-<tr><td>Police / Traffic Engineering / VDOT</td><td>Actual diversion times, closure logs, queue measurements, incident records and feasible shuttle access.</td><td>Route reliability, safe loading and upstream information.</td></tr>
-<tr><td>Finance / procurement</td><td>Operator quote, proposed contribution agreement, incremental labor and lot costs, attributable revenue effects.</td><td>A funding ceiling and responsibility for any shortfall.</td></tr>
-</tbody></table>
+<h3 class="sh" id="aud-limits">Limitations</h3>
+<p>Our analysis is limited by the availability of current, event-specific parking and transportation data. Some figures, such as the 2018 holiday weekend estimate of 100,000 visitors, may not reflect current demand. We were unable to identify published Fourth of July parking occupancy counts for Virginia Beach. Additionally, published parking inventories do not necessarily reflect available capacity during major events.</p>
+<p>Reported results from peer cities should also be interpreted with caution. Clearwater Beach's reported ridership figures vary slightly across sources, so we use the estimate of over 56,000 boardings. These figures represent total boardings throughout the spring-break program, rather than unique riders or vehicles removed from the road. The effectiveness of similar strategies during Virginia Beach's Fourth of July celebration remains uncertain.</p>
+<p>While existing parking and transit infrastructure provides a foundation for a park-and-ride program, further analysis is needed to determine available parking capacity, shuttle service requirements, visitor demand, and operating costs. Discontinued transit programs, including Virginia Beach's Freebee pilot and Myrtle Beach's Entertainment Shuttle, provide historical context but are not considered available resources.</p>
+<p>The proposed pricing and service strategies are illustrative and would require coordination with the City and Hampton Roads Transit before implementation. A pilot program would help evaluate operational and financial feasibility before broader adoption.</p>
+<p class="small muted">Research cutoff: December 3, 2026. Sources include municipal governments, public transit agencies, and official planning documents.</p>
 
-<p><b>Decision milestones:</b></p>
-<table class="stack"><thead><tr><th>Proposed deadline</th><th>Accountable lead</th><th>Required decision or deliverable</th></tr></thead><tbody>
-<tr><td>January–February 2027</td><td>Parking Management + venues</td><td>Reconcile space counts and event bookings; obtain historical parking and transit records.</td></tr>
-<tr><td>March–April 2027</td><td>HRT/operator + Traffic Engineering + police</td><td>Cost and time the route; approve loading, accessibility, staffing and closure contingencies.</td></tr>
-<tr><td>By May 31, 2027</td><td>City project sponsor + Finance</td><td>Approve the admission cap, full-trip price, funding ceiling and service thresholds; otherwise defer.</td></tr>
-<tr><td>June / July 4 / by July 31</td><td>Joint operating team / Parking Management</td><td>Dry run and publish guidance; operate the pilot; report results and a recommendation on repetition.</td></tr>
-</tbody></table>
+<h3 class="sh nonum" id="aud-appendix">Appendix</h3>
 
-<p>Design options: park-and-ride site selection and signage plan, tiered event rate proposal, and a pre-event communications plan. Use one consistent pre-event page and coordinated venue, hotel, VB Go and roadside messages showing the total price, lot status, walking connection and return plan.</p>
+<details class="smat">
+  <summary>Shuttle fleet sizing</summary>
+  <div class="sdoc">
+   <p>The following table shows how route cycle time controls the number of vehicles needed to clear a given number of parked cars. Assumptions: 2.5 shuttle users per parked car; 25 usable passenger places per vehicle; all users returning within a two-hour clearing period.</p>
+   <table class="stack"><thead><tr><th class="n">Cars admitted</th><th class="n">Return passengers</th><th class="n">Vehicles at 30-min cycle</th><th class="n">Vehicles at 45-min cycle</th></tr></thead><tbody>
+   <tr><td class="n">250</td><td class="n">625</td><td class="n">7</td><td class="n">10</td></tr>
+   <tr><td class="n">400</td><td class="n">1,000</td><td class="n">10</td><td class="n">15</td></tr>
+   </tbody></table>
+   <p class="small muted">Calculation: round up [(cars × 2.5 × cycle minutes) ÷ (25 × 120)]. A cycle includes outbound and return travel, loading and turnaround. These are planning inputs, not observed demand or an approved service standard.</p>
+  </div>
+</details>
 
-<h3 class="sh">Limitations</h3>
-<p>Some figures are older (the 100,000-visitor estimate is from 2018) and should be updated if newer numbers are available. We did not find published July 4th occupancy counts for Virginia Beach; the baseline dataset should fill that gap.</p>
-<p><b>Evidence qualifications.</b> Clearwater's retrospective reports 56,062 boardings, while its PSTA and Jolley Trolley figures (20,004 and 36,508) sum to 56,512. This memo uses the defensible description "over 56,000" and requests reconciliation. These are repeated boarding events over spring break, not a count of unique people or July 4 users.</p>
-<p>Virginia Beach's Freebee pilot ended October 31, 2024. Coast RTA says its Myrtle Beach Entertainment Shuttle ceased in June 2026. Wilmington's Port City Trolley schedule excludes Independence Day. None is treated as an available July 4 shuttle resource in this recommendation.</p>
-<p>Self-reported substitution should be labeled as such; total boardings alone cannot establish cars removed. A successful pilot must meet its service commitments and funding ceiling and provide enough evidence to justify repetition.</p>
-<p class="small muted">Research cutoff: December 3, 2026. Sources are municipal governments, public transit agencies and an official planning repository. Historical observations, current policies, future scheduled changes and proposed pilot assumptions are identified separately throughout the memo.</p>
+<details class="smat">
+  <summary>Data requirements</summary>
+  <div class="sdoc">
+   <table class="stack"><thead><tr><th>Owner</th><th>Records to obtain</th><th>Decision supported</th></tr></thead><tbody>
+   <tr><td>Parking Management / garage operators</td><td>July 4, 2023–2026 entries, exits and occupancy by facility and 15-minute interval; hourly/flat tariffs, revenue, voucher use and reserved spaces.</td><td>Reconciled supply, fill times, demand by duration and net revenue exposure.</td></tr>
+   <tr><td>HRT / selected operator</td><td>July 4 boardings by route, direction, hour and stop; passenger loads, denied boardings, vehicle-hours, actual running times and full summer 2026 totals.</td><td>Fleet size, return capacity and the true operating cost.</td></tr>
+   <tr><td>Convention / Sports Center</td><td>July 2027 bookings, contractual parking commitments, loading areas and public/accessible-space allocation.</td><td>A signed, usable block of remote parking.</td></tr>
+   <tr><td>Police / Traffic Engineering / VDOT</td><td>Actual diversion times, closure logs, queue measurements, incident records and feasible shuttle access.</td><td>Route reliability, safe loading and upstream information.</td></tr>
+   <tr><td>Finance / procurement</td><td>Operator quote, proposed contribution agreement, incremental labor and lot costs, attributable revenue effects.</td><td>A funding ceiling and responsibility for any shortfall.</td></tr>
+   </tbody></table>
+  </div>
+</details>
 
 
-<h3 class="sh nonum">Sources</h3>
+<h3 class="sh nonum" id="aud-sources">Sources</h3>
 <div class="srcs"><ol>
 <li><a href="https://virginiabeach.gov/connect/blog/new-resident-oceanfront-parking-plan">City of Virginia Beach, Skip the Meter (Dec. 2025)</a></li>
 <li><a href="https://www.wtkr.com/news/in-the-community/virginia-beach/free-parking-period-ending-at-virginia-beach-oceanfront">WTKR, Free parking period ending</a></li>
@@ -1209,13 +1530,13 @@ figure.tbl.wide{max-width:min(940px,100%)}
 <li><a href="https://digital-release.wbtw.com/?p=192935">WBTW, North Myrtle Beach parking changes</a></li>
 <li><a href="https://digital-release.wavy.com/living-local/holidays/july-4th/parking-is-full-at-the-oceanfront/amp">WAVY, City-owned parking full (July 4, 2023)</a></li>
 </ol></div>
+</div><!-- /memo-body -->
 </div></section>
 
 
 <!-- CH 4 KPIs -->
 <section class="band ch page" id="kpis"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Goals and KPIs</b><br>Authors: <span class="muted">to come</span></div>
 <h2>Goals and KPIs</h2>
 </div></div>
 <!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
@@ -1227,7 +1548,6 @@ This team's deliverable will be added here.
 <!-- CH 5 FIXES -->
 <section class="band ch page" id="fixes"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Short-term parking fixes</b><br>Authors: <span class="muted">to come</span></div>
 <h2>Short-term parking fixes</h2>
 </div></div>
 <!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
@@ -1239,7 +1559,6 @@ This team's deliverable will be added here.
 <!-- CH 6 MOBILITY -->
 <section class="band ch page" id="mobility"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Mobility and multimodal design</b><br>Authors: Kemi, Lauren, Owen, and Eloise</div>
 <h2>Rethinking peak transportation in Virginia Beach</h2>
 <p class="meta2">Week 6 deliverable: A shuttle-based mobility strategy funded through a Special Service District and managed by a Business Improvement District.</p>
 </div></div>
@@ -1327,7 +1646,6 @@ This team's deliverable will be added here.
 <!-- WEEKS 7-10 -->
 <section class="band ch page" id="w7"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Policy and funding package</b><br>Authors: <span class="muted">to come</span></div>
 <h2>Policy and funding package</h2>
 </div></div>
 <!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
@@ -1337,7 +1655,6 @@ This team's deliverable will be added here.
 </div></section>
 <section class="band ch page" id="w8"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Pilot launch</b><br>Authors: <span class="muted">to come</span></div>
 <h2>Pilot launch</h2>
 </div></div>
 <!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
@@ -1347,7 +1664,6 @@ This team's deliverable will be added here.
 </div></section>
 <section class="band ch page" id="w9"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Communication and feedback</b><br>Authors: <span class="muted">to come</span></div>
 <h2>Communication and feedback</h2>
 </div></div>
 <!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
@@ -1357,7 +1673,6 @@ This team's deliverable will be added here.
 </div></section>
 <section class="band ch page" id="w10"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Evaluation and roadmap</b><br>Authors: <span class="muted">to come</span></div>
 <h2>Evaluation and roadmap</h2>
 </div></div>
 <!-- PASTE THIS TEAM'S DELIVERABLE: replace the text between the script tags below (plain text or markdown: **bold**, - bullets, ### headings, | tables |). -->
@@ -1368,7 +1683,6 @@ This team's deliverable will be added here.
 
 <section class="band ch page" id="parkmap"><div class="wrap">
 <div class="chhead"><div>
-<div class="who"><b>Interactive parking map</b></div>
 <h2>55 public parking locations mapped against restaurant and retail activity</h2>
 </div></div>
 <div class="call"><b>This map was built by one of our teams.</b> It compares parking supply with restaurant and retail activity across 18 commercial areas. Filter by date and pass type, then sort by cost or capacity.<br><a href="https://campbellr1.github.io/vb-parking-map/" style="display:inline-block;margin-top:10px;font-weight:600;padding:10px 0;min-height:44px">Open the parking map →</a></div>
@@ -1421,29 +1735,333 @@ let n=hd.nextSibling;while(n){const nx=n.nextSibling;mn.appendChild(n);n=nx}
 hs.forEach((h,i)=>{h.id=h.id||sec.id+"-"+(i+1)});
 tc.innerHTML="<p>Contents</p>"+(()=>{let c=0;return hs.map(h=>{const n=h.classList.contains('nonum')?'':(++c);return `<a href="#${sec.id}" data-t="${h.id}" data-n="${n}"><span class="sn">${n}</span><span class="sl">${h.textContent.replace(/^Fix \d · /,'')}</span></a>`}).join('')})();
 tc.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.getElementById(a.dataset.t).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
-const lay=document.createElement('div');lay.className='pglay';lay.append(mn,tc);w.appendChild(lay);
+const lay=document.createElement('div');lay.className='pglay';lay.append(tc,mn);w.appendChild(lay);
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tc.querySelectorAll('a').forEach(a=>{const on=a.dataset.t===e.target.id;a.classList.toggle('on',on)});const mb=document.getElementById('mbar');if(mb){const ci=hs.findIndex(h=>h.id===e.target.id);if(ci>=0){mb.querySelector('.mn').textContent=hs[ci].textContent;mb.dataset.ci=ci;mb.dataset.sec=sec.id}}}})},{rootMargin:"-80px 0px -70% 0px"});hs.forEach(h=>io.observe(h))});
 /* memo Figure 1 */
-const f1=document.getElementById("fig1");
-const drawF1=()=>{const W=f1.clientWidth,H=f1.clientHeight;if(!W)return;const n=W<520;
-const top=58,bot=H-22,F={31:0,30.5:.025,30:.05,25:.2,24.5:.225,24:.25,17:.47,9:.7,4:.86,2:.93,0.4:1},y=s=>top+F[s]*(bot-top);
-const lx=n?44:62,gx=lx+(n?18:34),bw=W-(n?120:170),oc=W-(n?78:120);let o=`<rect width="${W}" height="${H}" fill="var(--sand)"/>`;
-o+=`<rect x="${oc}" y="0" width="${W-oc}" height="${H}" fill="light-dark(#d6ecf4,#0b3550)"/>`;
-o+=`<line x1="${bw+16}" x2="${bw+16}" y1="0" y2="${H}" stroke="var(--teal)" stroke-width="3"/>`;
-o+=`<text transform="translate(${bw+30} ${H/2}) rotate(-90)" text-anchor="middle" fill="var(--teal)" font-size="11">Boardwalk / beach</text>`;
-o+=`<text transform="translate(${W-(n?30:50)} ${H/2+40}) rotate(-90)" text-anchor="middle" font-weight="700" fill="var(--teal)" font-size="${n?13:16}">Atlantic Ocean</text>`;
-o+=`<text x="12" y="20" font-weight="700">North ↑</text>`;
-if(!n)o+=`<text x="90" y="20" font-size="12"><tspan fill="var(--navy)">■</tspan> Municipal parking   <tspan fill="#e08a2c">★</tspan> Performance parks   <tspan fill="#d9412b">★</tspan> Fireworks launch</text>`;
-const streets=[[31,"31st St"],[30,"30th St"],[25,"25th St"],[24,"24th St"],[17,"17th St"],[9,"9th St"],[4,"4th St"],[2,"2nd St"]];
-streets.forEach(([s,l])=>{o+=`<line x1="${lx}" x2="${bw}" y1="${y(s)}" y2="${y(s)}" stroke="var(--rule)"/><text x="${lx-6}" y="${y(s)+4}" text-anchor="end" font-size="11">${l}</text>`});
-const fac=[[30.5,"31st St Garage · 610"],[24.5,"25th St Garage · 344"],[9,"9th St Garage · 532"],[4,"4th St Lot · 65"],[2,"2nd St Lot · 101"],[0.4,"Rudee Loop Lot · 152"]];
-fac.forEach(([s,l])=>{const yy=y(s);o+=`<rect x="${gx-7}" y="${yy-7}" width="14" height="14" fill="var(--navy)"/><text x="${gx+14}" y="${yy+4}" font-size="12" font-weight="600">${l}</text>`});
-const star=(cx,cy,r,f)=>{let p="";for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;p+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${p}Z" fill="${f}" stroke="var(--ink)" stroke-width=".6"/>`};
-[30.5,24.5,17].forEach(s=>o+=star(bw-14,y(s),8,"#e08a2c"));
-const fx=(oc+W)/2-(n?14:6);o+=star(fx,y(24.5),10,"#d9412b");
-o+=`<text x="${fx}" y="${y(24.5)-30}" text-anchor="middle" fill="#d9412b" font-size="11">Fireworks barge</text><text x="${fx}" y="${y(24.5)-16}" text-anchor="middle" fill="#d9412b" font-size="11">near 24th St</text>`;
-f1.innerHTML=o};
-if(f1){const roF=new ResizeObserver(drawF1);roF.observe(f1)}
+/* memo Figure 1 */
+const f1 = document.getElementById("fig1");
+
+const drawF1 = () => {
+  const W = f1.clientWidth;
+  const H = f1.clientHeight;
+  if (!W || !H) return;
+
+  const n = W < 520;
+  const top = 75;
+  const bot = H - 20;
+
+  // Schematic street positions, north to south
+  const F = {
+    31: 0,
+    30.5: .025,
+    30: .05,
+    25: .15,
+    24.5: .175,
+    24: .20,
+    21: .30,
+    20: .37,
+    19: .44,
+    17: .57,
+    9: .72,
+    4: .86,
+    2: .93,
+    0.4: 1
+  };
+
+  const y = s => top + F[s] * (bot - top);
+
+  const lx = n ? 44 : 62;
+  const gx = lx + (n ? 18 : 34);
+  const bw = W - (n ? 100 : 170);
+  const oc = W - (n ? 65 : 120);
+  const fs = n ? 10 : 12;
+
+  let o = `<rect width="${W}" height="${H}" fill="var(--sand)"/>`;
+
+  // Ocean and boardwalk
+  o += `<rect x="${oc}" y="0" width="${W-oc}" height="${H}" fill="light-dark(#d6ecf4,#0b3550)"/>`;
+
+  o += `<line x1="${bw+16}" x2="${bw+16}" y1="0" y2="${H}" stroke="var(--teal)" stroke-width="3"/>`;
+
+  o += `<text transform="translate(${bw+30} ${H/2}) rotate(-90)" text-anchor="middle" fill="var(--teal)" font-size="11">Boardwalk / beach</text>`;
+
+  o += `<text transform="translate(${W-(n?18:50)} ${H/2+40}) rotate(-90)" text-anchor="middle" font-weight="700" fill="var(--teal)" font-size="${n?11:16}">Atlantic Ocean</text>`;
+
+  // Orientation and legend
+  o += `<text x="12" y="20" font-weight="700">North ↑</text>`;
+
+  o += `<text x="12" y="40" font-size="${fs}">
+    <tspan fill="var(--navy)">■</tspan> Municipal parking
+    <tspan fill="var(--teal)"> ■</tspan> Atlantic Park
+  </text>`;
+
+  o += `<text x="12" y="58" font-size="${fs}">
+    <tspan fill="#e08a2c">★</tspan> Performance parks
+    <tspan fill="#d9412b"> ★</tspan> Fireworks
+  </text>`;
+
+  // Street grid
+  const streets = [
+    [31,"31st St"],
+    [30,"30th St"],
+    [25,"25th St"],
+    [24,"24th St"],
+    [21,"21st St"],
+    [20,"20th St"],
+    [19,"19th St"],
+    [17,"17th St"],
+    [9,"9th St"],
+    [4,"4th St"],
+    [2,"2nd St"]
+  ];
+
+  streets.forEach(([s,l]) => {
+    o += `<line x1="${lx}" x2="${bw}" y1="${y(s)}" y2="${y(s)}" stroke="var(--rule)"/>`;
+
+    o += `<text x="${lx-6}" y="${y(s)+4}" text-anchor="end" font-size="11">${l}</text>`;
+  });
+
+  // Traditional municipal garages and surface lots
+  const fac = [
+    [30.5,"31st St Garage · 610"],
+    [24.5,"25th St Garage · 344"],
+    [21,"21st St Lot · 40"],
+    [9,"9th St Garage · 532"],
+    [4,"4th St Lot · 65"],
+    [2,"2nd St Lot · 101"],
+    [0.4,"Rudee Loop Lot · 152"]
+  ];
+
+  fac.forEach(([s,l]) => {
+    const yy = y(s);
+
+    o += `<rect x="${gx-7}" y="${yy-7}" width="14" height="14" fill="var(--navy)"/>`;
+
+    o += `<text x="${gx+14}" y="${yy+4}" font-size="${fs}" font-weight="600">${l}</text>`;
+  });
+
+  // Atlantic Park garages
+  const atlantic = [
+    [20,"20th St Garage · 90"],
+    [19,"Baltic Garage · 876"]
+  ];
+
+  atlantic.forEach(([s,l]) => {
+    const yy = y(s);
+
+    o += `<rect x="${gx-7}" y="${yy-7}" width="14" height="14" fill="var(--teal)"/>`;
+
+    o += `<text x="${gx+14}" y="${yy+4}" font-size="${fs}" font-weight="600" fill="var(--teal)">${l}</text>`;
+  });
+
+  // Event markers
+  const star = (cx,cy,r,f) => {
+    let p = "";
+
+    for (let i=0; i<10; i++) {
+      const a = i*Math.PI/5-Math.PI/2;
+      const rr = i%2 ? r*.45 : r;
+
+      p += (i?"L":"M") +
+        (cx+rr*Math.cos(a)).toFixed(1) + " " +
+        (cy+rr*Math.sin(a)).toFixed(1);
+    }
+
+    return `<path d="${p}Z" fill="${f}" stroke="var(--ink)" stroke-width=".6"/>`;
+  };
+
+  [30,24,17].forEach(s => {
+    o += star(bw-14,y(s),8,"#e08a2c");
+  });
+
+  // Fireworks launch near 24th Street
+  const fx = (oc+W)/2;
+
+  o += star(fx,y(24),10,"#d9412b");
+
+  o += `<text x="${fx}" y="${y(24)-28}" text-anchor="middle" fill="#d9412b" font-size="${n?9:11}">Fireworks</text>`;
+
+  o += `<text x="${fx}" y="${y(24)-15}" text-anchor="middle" fill="#d9412b" font-size="${n?9:11}">near 24th St</text>`;
+
+  f1.innerHTML = o;
+};
+
+if (f1) {
+  const roF = new ResizeObserver(drawF1);
+  roF.observe(f1);
+}
+
+/* Figure 4: Park-and-ride affordability */
+(function () {
+  const svg = document.getElementById('fareGraph');
+  const slider = document.getElementById('farePassengers');
+  const checkbox = document.getElementById('farePaidParking');
+
+  if (!svg || !slider || !checkbox) return;
+
+  function drawFareGraph() {
+    const n = Number(slider.value);
+    const parkingFee = checkbox.checked ? 10 : 0;
+    const price = i => i * 4 + parkingFee;
+    const remote = price(n);
+    const savings = 24 - remote;
+    const breakEven = (24 - parkingFee) / 4;
+
+    document.getElementById('fareCount').textContent = n;
+    document.getElementById('fareRemote').textContent = '$' + remote;
+
+    const savingsEl = document.getElementById('fareSavings');
+    savingsEl.textContent = '$' + Math.abs(savings);
+    savingsEl.style.color = savings < 0
+      ? 'var(--coral)'
+      : 'var(--teal)';
+
+    document.getElementById('fareSavingsLabel').textContent =
+      savings < 0 ? 'Additional cost' : 'Visitor savings';
+
+    document.getElementById('fareInsight').textContent =
+      savings > 0
+        ? `A group of ${n} would save $${savings} by using park-and-ride.`
+        : savings === 0
+          ? 'Both options cost $24.'
+          : `A group of ${n} would pay $${-savings} more to use park-and-ride.`;
+
+    const W = 680, H = 340;
+    const L = 48, R = 640, T = 48, B = 285;
+
+    const x = i => L + (i - 1) * (R - L) / 7;
+    const y = v => B - v / 48 * (B - T);
+
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    let html = '';
+
+    // Savings region
+    html += `<polygon
+      points="${x(1)},${y(price(1))}
+              ${x(breakEven)},${y(24)}
+              ${x(1)},${y(24)}"
+      fill="var(--teal)" opacity=".10"/>`;
+
+    // Additional cost region
+    html += `<polygon
+      points="${x(breakEven)},${y(24)}
+              ${x(8)},${y(price(8))}
+              ${x(8)},${y(24)}"
+      fill="var(--coral)" opacity=".10"/>`;
+
+    // Gridlines and dollar labels
+    for (let v = 0; v <= 48; v += 8) {
+      html += `
+        <line x1="${L}" x2="${R}"
+          y1="${y(v)}" y2="${y(v)}"
+          stroke="var(--rule)"/>
+        <text x="${L - 10}" y="${y(v) + 4}"
+          text-anchor="end">$${v}</text>`;
+    }
+
+    // Selected passenger guide
+    html += `<line
+      x1="${x(n)}" x2="${x(n)}"
+      y1="${T}" y2="${B}"
+      stroke="var(--muted)"
+      stroke-dasharray="4 4"/>`;
+
+    // Oceanfront garage price
+    html += `<line
+      x1="${L}" x2="${R}"
+      y1="${y(24)}" y2="${y(24)}"
+      stroke="var(--navy)" stroke-width="3"/>`;
+
+    // Park-and-ride price
+    html += `<line
+      x1="${x(1)}" x2="${x(8)}"
+      y1="${y(price(1))}" y2="${y(price(8))}"
+      stroke="var(--teal)" stroke-width="3"/>`;
+
+    // Passenger labels and points
+    for (let i = 1; i <= 8; i++) {
+      html += `
+        <text x="${x(i)}" y="${B + 22}"
+          text-anchor="middle"
+          font-weight="${i === n ? 700 : 400}">${i}</text>
+
+        <circle cx="${x(i)}" cy="${y(price(i))}"
+          r="${i === n ? 7 : 4}"
+          fill="var(--teal)"/>
+
+        <rect x="${x(i) - 18}" y="${T}"
+          width="36" height="${B - T}"
+          fill="transparent"
+          data-passengers="${i}"
+          style="cursor:pointer">
+          <title>${i} passengers: $${price(i)}</title>
+        </rect>`;
+    }
+
+    // Selected garage cost
+    html += `<circle cx="${x(n)}" cy="${y(24)}"
+      r="6" fill="var(--navy)"/>`;
+
+    // Break-even point
+    html += `
+      <circle cx="${x(breakEven)}" cy="${y(24)}"
+        r="6" fill="var(--coral)"/>
+
+      <path d="M${x(breakEven)} ${y(24) - 9}
+        V35 H${x(breakEven) - 15}"
+        stroke="var(--coral)" fill="none"/>
+
+      <text x="${x(breakEven) - 20}" y="20"
+        text-anchor="end" font-weight="600"
+        style="fill:var(--coral)">Break-even point</text>
+
+      <text x="${x(breakEven) - 20}" y="36"
+        text-anchor="end"
+        style="fill:var(--coral)">${checkbox.checked ? 'Between 3 and 4 riders' : '6 riders'}</text>`;
+
+    // Axis title
+    html += `<text x="${(L + R) / 2}" y="${H - 8}"
+      text-anchor="middle">Fare-paying passengers per vehicle</text>`;
+
+    svg.innerHTML = html;
+
+    svg.querySelectorAll('[data-passengers]').forEach(el => {
+      function selectPassenger() {
+        if (slider.value === el.dataset.passengers) return;
+        slider.value = el.dataset.passengers;
+        drawFareGraph();
+      }
+
+      el.addEventListener('pointerenter', selectPassenger);
+      el.addEventListener('click', selectPassenger);
+    });
+  }
+
+  slider.addEventListener('input', drawFareGraph);
+  checkbox.addEventListener('change', drawFareGraph);
+
+  drawFareGraph();
+})();
+
+/* peer themes tabs */
+(function(){
+  const box=document.getElementById('peerThemes');
+  if(!box)return;
+  const tabs=[...box.querySelectorAll('.peer-tab')];
+  const panels=[...box.querySelectorAll('.peer-panel')];
+  tabs.forEach(t=>{t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('on'));
+    panels.forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    const p=box.querySelector('.peer-panel[data-theme="'+t.dataset.theme+'"]');
+    if(p)p.classList.add('on');
+  })});
+})();
+
+/* audit first heading — no top border */
+(function(){const h=document.querySelector('#audit .memo-body>h3.sh:first-child')||document.querySelector('#audit h3.sh');if(h){h.style.borderTop='none';h.style.paddingTop='0';h.style.marginTop='0'}})();
+
 /* expand tables and figures */
 const ov=document.createElement("div");ov.id="ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.innerHTML='<div class="pn"><div class="hd"><b id="ovt"></b><button class="x" aria-label="Close">×</button></div><div id="ovb"></div></div>';document.body.appendChild(ov);
 let lastBtn=null;const closeOv=()=>{ov.classList.remove("on");document.body.style.overflow="";if(lastBtn)lastBtn.focus()};
@@ -1503,15 +2121,6 @@ const bm=[
 ["Price gradient toward lots","Myrtle Beach and North Myrtle, SC","$3/hr ($15 max) at oceanfront access vs. $2/hr elsewhere; $2/hr side streets push drivers into lots","Shifts where drivers park",.5,"Medium","Could protect side streets near Atlantic Ave."]];
 const bmEl=document.getElementById('bm');if(bmEl)bmEl.innerHTML=bm.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="hb" style="color:var(--teal)">${hb(r[4])}${r[5]}</span><br><span class="small muted">${r[6]}</span></td></tr>`).join('');
 
-/* Exhibit 2 supply bars */
-const sup=[["Plan background (3 garages)",1670],["Garage webpage claim",1670],["City statement (3 garages)",1486],["Sum of 6 listed facilities",1804]];
-const sl=[["Plan background, 3 garages","~1,670",1670],["City statement, 3 garages","1,486",1486],["Six facility pages summed","1,804",1804],["Garages + lots, city statement","1,804",1804]];
-const rows=[["9th St garage",532],["31st St garage",610],["25th St garage",344],["Rudee Loop, 2nd and 4th St lots",318]];
-const mx=1804;
-const sbEl=document.getElementById('supBars');if(sbEl)sbEl.innerHTML=
-[["Three garages, per plan background","~1,670",1670,"q"],["Three garages, per city statement","1,486",1486,"q"],["Three garages, sum of facility pages","1,486",1486,""],["Garages + surface lots, facility pages","1,804",1804,""]]
-.map(r=>`<div class="bar"><span class="l">${r[0]}</span><span class="t"><i class="${r[3]}" style="width:${(r[2]/mx*100).toFixed(1)}%"></i></span><span class="v">${r[1]}</span></div>`).join('');
-
 /* Exhibit 1 corridor */
 const drawCor=cor=>{const W=cor.clientWidth,H=cor.clientHeight,n=W<560;
 const L=n?14:30,R=n?14:30,x=s=>L+(s/33)*(W-L-R);
@@ -1553,22 +2162,155 @@ cor.innerHTML=o};
 const roC=new ResizeObserver(es=>es.forEach(e=>drawCor(e.target)));["cor"].forEach(i=>{const e=document.getElementById(i);if(e)roC.observe(e)});
 
 /* Exhibit 4 pricing curve */
-const px=document.getElementById('px');
-const gar=[1,3,6,9,12,15,18,21,24,24],ons=[1,3,6,12,18,25,32,40,48,56];
-const drawPx=()=>{const W=px.clientWidth,H=px.clientHeight,n=W<520;
-const m={l:44,r:n?78:110,t:16,b:40};const X=h=>m.l+(h-1)/9*(W-m.l-m.r),Y=v=>H-m.b-v/60*(H-m.t-m.b);let o='';
-[0,20,40,60].forEach(v=>{o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill-opacity=".7">$${v}</text>`});
-for(let h=1;h<=10;h++)if(!n||h%2)o+=`<text x="${X(h)}" y="${H-m.b+20}" text-anchor="middle" fill-opacity=".7">${h}</text>`;
-o+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" fill-opacity=".7">Hours parked</text>`;
-const path=a=>a.map((v,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(v).toFixed(1)).join('');
-o+=`<path d="${path(ons)}" fill="none" stroke="var(--muted)" stroke-width="2.5"/>`;
-o+=`<path d="${path(gar)}" fill="none" stroke="var(--teal)" stroke-width="3.5"/>`;
-o+=`<circle cx="${X(9)}" cy="${Y(24)}" r="5" fill="var(--teal)"/>`;
-o+=`<text x="${X(10)+8}" y="${Y(56)+4}">On-street $56</text>`;
-o+=`<text x="${X(10)+8}" y="${Y(24)+4}" font-weight="600" fill="var(--teal)">Garage $24</text>`;
-if(!n)o+=`<text x="${X(1)}" y="${Y(36)}" fill-opacity=".8">On-street rate doubles to $6/hr at hour 4</text>`;
-px.innerHTML=o};
-if(px){const roP=new ResizeObserver(drawPx);roP.observe(px)}
+
+/* Figure 2: Progressive parking costs */
+const px = document.getElementById('px');
+
+const parkingRates = [
+  {
+    name: "Traditional garages and lots",
+    color: "var(--navy)",
+    values: [1,3,6,9,12,15,18,21,24,24]
+  },
+  {
+    name: "Atlantic Park garages",
+    color: "var(--teal)",
+    values: [1,3,6,10,14,19,24,24,24,24]
+  },
+  {
+    name: "On-street parking",
+    color: "#D97860",
+    values: [1,3,6,12,18,25,32,40,48,56]
+  },
+  {
+    name: "Inland parking (2027)",
+    color: "var(--muted)",
+    values: [1,3,6,10,10,10,10,10,10,10],
+    dashed: true
+  }
+];
+
+let selectedHour = 8;
+
+const drawPx = () => {
+  const W = px.clientWidth;
+  const H = px.clientHeight;
+  if (!W || !H) return;
+
+  px.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  const m = {l:44, r:24, t:20, b:155};
+
+  const X = h => m.l + (h-1)/9*(W-m.l-m.r);
+  const Y = v => H-m.b-v/60*(H-m.t-m.b);
+
+  let o = '';
+
+  // Horizontal gridlines and dollar labels
+  for (let v=0; v<=60; v+=10) {
+    o += `<line x1="${m.l}" x2="${W-m.r}"
+      y1="${Y(v)}" y2="${Y(v)}"
+      stroke="var(--rule)"/>`;
+
+    o += `<text x="${m.l-8}" y="${Y(v)+4}"
+      text-anchor="end">$${v}</text>`;
+  }
+
+  // Hour labels
+  for (let h=1; h<=10; h++) {
+    o += `<text x="${X(h)}" y="${H-m.b+20}"
+      text-anchor="middle">${h}</text>`;
+  }
+
+  o += `<text x="${(m.l+W-m.r)/2}"
+    y="${H-m.b+40}"
+    text-anchor="middle">Hours parked</text>`;
+
+  // Selected hour
+  o += `<line x1="${X(selectedHour)}"
+    x2="${X(selectedHour)}"
+    y1="${m.t}" y2="${Y(0)}"
+    stroke="var(--muted)"
+    stroke-dasharray="3 3"/>`;
+
+  // Pricing curves
+  parkingRates.forEach(s => {
+    const path = s.values.map((v,i) =>
+      (i ? 'L' : 'M') + X(i+1) + ' ' + Y(v)
+    ).join(' ');
+
+    o += `<path d="${path}" fill="none"
+      stroke="${s.color}" stroke-width="2.5"
+      stroke-dasharray="${s.dashed ? '6 4' : 'none'}"/>`;
+
+    s.values.forEach((v,i) => {
+      o += `<circle cx="${X(i+1)}" cy="${Y(v)}"
+        r="${i+1===selectedHour ? 5 : 2.5}"
+        fill="${s.color}"/>`;
+    });
+  });
+
+  // Interactive cost comparison
+  o += `<text x="12" y="${H-92}" font-weight="700">
+    Total after ${selectedHour} ${selectedHour===1 ? 'hour' : 'hours'}
+    </text>`;
+
+  parkingRates.forEach((s,i) => {
+    const yy = H-70+i*20;
+
+    o += `<line x1="12" x2="28"
+      y1="${yy-4}" y2="${yy-4}"
+      stroke="${s.color}" stroke-width="3"
+      stroke-dasharray="${s.dashed ? '5 3' : 'none'}"/>`;
+
+    o += `<text x="36" y="${yy}"
+      font-size="12">${s.name}</text>`;
+
+    o += `<text x="${W-12}" y="${yy}"
+      text-anchor="end" font-weight="700">
+      $${s.values[selectedHour-1]}</text>`;
+  });
+
+  px.innerHTML = o;
+};
+
+if (px) {
+  const selectHour = e => {
+    const rect = px.getBoundingClientRect();
+    const x = e.clientX-rect.left;
+    const y = e.clientY-rect.top;
+
+    if (y > rect.height-155) return;
+
+    selectedHour = Math.max(
+      1,
+      Math.min(10, Math.round((x-44)/(rect.width-68)*9)+1)
+    );
+
+    drawPx();
+  };
+
+  px.addEventListener('pointermove', selectHour);
+  px.addEventListener('click', selectHour);
+  px.setAttribute('tabindex','0');
+
+  px.addEventListener('keydown', e => {
+    if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
+      e.preventDefault();
+
+      selectedHour = Math.max(
+        1,
+        Math.min(10, selectedHour+(e.key==='ArrowRight' ? 1 : -1))
+      );
+
+      drawPx();
+    }
+  });
+
+  const roP = new ResizeObserver(drawPx);
+  roP.observe(px);
+  drawPx();
+}
 
 /* complaint summary bar chart */
 const cc=document.getElementById('complaintChart');
